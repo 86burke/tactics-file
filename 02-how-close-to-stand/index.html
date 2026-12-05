@@ -226,6 +226,11 @@ function build(segs){let tc=0,prevCam=segs[0].cam,prevCl=0;const warp=[],cam=[],
   return{len:tc,warp,cam,close,S,vo,caps:cs,sfx}}
 const on=(S,n,tc,a=0,b=0,f=.3)=>{const s=S[n];return s?ramp(tc,s[0]+a,s[0]+a+f,s[1]-b-f,s[1]-b):0};
 const at=(S,n,tc)=>S[n]?tc-S[n][0]:-1;
+/* ---- decision options: new order each time a lesson opens. Fixed order for the video and the render check (?fixed) ---- */
+const SHUFFLE=!window.__VIDEO&&!/[?&]fixed(&|$)/.test(location.search);
+function perm(n){const p=[...Array(n).keys()];if(SHUFFLE)for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p}
+const optList=(list,hi,why,p)=>`<span class="opts">${p.map((k,i)=>`<span class="${hi==null?'':(k===hi?'right':'dim')}"><i>${'ABC'[i]}</i>${list[k]}${why&&why[k]?`<em>${why[k]}</em>`:''}</span>`).join('')}</span>`;
+const shufQ=(opts,p)=>p.map((k,i)=>[opts[k][0].replace(/^[A-C] · /,'ABC'[i]+' · '),opts[k][1],opts[k][2]]);
 const DUR={"V1": 3.11, "V2": 5.76, "V3": 4.14, "V4": 5.18, "V5": 4.39, "V6": 4.25, "V7": 3.31, "V8": 5.63, "V9": 1.47, "V10": 5.23, "V11": 4.1, "V12": 5.29, "V13": 7.13, "V14": 6.49, "V15": 4.14, "V16a": 2.84, "V16b": 3.16, "V17a": 2.94, "V17b": 3.8, "V18": 2.26, "V19a": 1.75, "V19b": 0.79, "V19c": 0.77, "V19d": 0.68, "V20a": 3.97, "V20b": 1.41, "V21": 2.26};
 const cams={
  W:  {p:[12,41.5,24], l:[13,9.5,0],  F:1650,ox:640,oy:520,pov:0},
@@ -243,7 +248,7 @@ const cams={
  OTS:{p:[7.8,12.2,4.4],l:[8.6,4.4,1.0],F:1250,ox:620,oy:560,pov:0},
  CI: orb(6.8,7.0,1.2,12.5,-100,16,1700,640,610)
 };
-const people={J:{lb:'25 JACK',team:'b',jack:1},D:{lb:'4 RB',team:'b'},K:{lb:'1 GK',team:'b'},M:{lb:'8 LM',team:'b'},
+const people={J:{lb:'25 JACK',team:'b',jack:1},D:{lb:'4 CB',team:'b'},K:{lb:'1 GK',team:'b'},M:{lb:'11 LM',team:'b'},
  A:{lb:'7',team:'r'},S:{lb:'9',team:'r'},R:{lb:'10',team:'r'}};
 
 
@@ -380,7 +385,7 @@ const REPLAY={len:G0+17.8/GR+.4,warp:[[0,0],[G0,0],[G0+17.8/GR,17.8]],cam:[[0,'G
 const SCN=[];let T=3.2;
 for(const [sc,seg] of [[WRONG,WSEG],[REC,QSEG],[RIGHT,RSEG]]){SCN.push({sc,seg,t0:T});T+=sc.len}
 const tRep=T;T+=REPLAY.len;const tRecap=T,tMission=tRecap+7.4,END=tMission+6.2;
-const OPT=(list,hi,why)=>`<span class="opts">${list.map((o,i)=>`<span class="${hi==null?'':(i===hi?'right':'dim')}"><i>${'ABC'[i]}</i>${o}${why&&why[i]?`<em>${why[i]}</em>`:''}</span>`).join('')}</span>`;
+const P1=perm(3),P2=perm(3),OPT=(list,hi,why)=>optList(list,hi,why,list===O1?P1:P2);
 const O1=['Stay tight on him','Drop back to 3 big steps','Chase the ball'],O2=['Wait behind him','Step in front + take it','Back off'];
 const sub=x=>x.replace('%OPTS1%',OPT(O1)).replace('%OPTS1R%',OPT(O1,1,['He spins in behind you',0,'Your man is wide open'])).replace('%OPTS2%',OPT(O2)).replace('%OPTS2R%',OPT(O2,1,['You missed your chance',0,'He gets time to turn']));
 const CAPS=[{t0:0,t1:3.2,k:'info',kk:'Clip 2',w:'Watch',x:'How close to stand. Wrong way first, then the right way.'}];
@@ -403,13 +408,13 @@ const over={
 const S1=SCN[2].t0;
 const quizzes=[
  {at:S1+RSEG.S.dec1[0]+.5+DUR.V16a+.15,resume:S1+RSEG.S.dec1[1]-.05,q:"Decision 1: The ball went back, far away. Where do you go?",
-  opts:[['A · Stay tight on him',0,'Too close. With the ball far away, he can spin and run in behind you.'],
+  opts:shufQ([['A · Stay tight on him',0,'Too close. With the ball far away, he can spin and run in behind you.'],
    ['B · Drop back to 3 big steps',1,'Right! Ball far, rubber band out. Stay goal-side.'],
-   ['C · Chase the ball',0,'Then your man is wide open. Stay with your man.']]},
+   ['C · Chase the ball',0,'Then your man is wide open. Stay with your man.']],P1)},
  {at:S1+RSEG.S.dec2[0]+.4+DUR.V17a+.15,resume:S1+RSEG.S.dec2[1]-.05,q:"Decision 2: The pass is slow and you're one step away. Now what?",
-  opts:[['A · Wait behind him',0,'Safe, but you missed your chance. The pass was slow enough to win.'],
+  opts:shufQ([['A · Wait behind him',0,'Safe, but you missed your chance. The pass was slow enough to win.'],
    ['B · Step in front and take it',1,'Yes! Go around him, not through his back, and take the ball.'],
-   ['C · Back off',0,'Backing off gives him time to turn and face you.']]}];
+   ['C · Back off',0,'Backing off gives him time to turn and face you.']],P2)}];
 const mission=['Stay goal-side of your man','Change your distance as the ball moves','Get tight before the pass arrives','Make your man pass backward at least once'];
 return{cams,people,WRONG,RIGHT,T0,END,CAPS,over,SCENES,OVERLAYS,quizzes,mission,VO,SFX,videoLS:1.3,toastTop:880};
 })();
@@ -426,7 +431,7 @@ function setCam(c){ // world axes: X=field x, Y=height, Z=field y
   const p=[c.p[0],c.p[2],c.p[1]],l=[c.l[0],c.l[2],c.l[1]];
   const f=nrm([l[0]-p[0],l[1]-p[1],l[2]-p[2]]),r=nrm([-f[2],0,f[0]]);
   const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
-  C={p,f,r,u,F:c.F,ox:c.ox,oy:c.oy,pov:c.pov};
+  C={p,f,r,u,F:c.F,ox:c.ox,oy:c.oy,pov:c.pov,gk:c.gk};
 }
 function cam(x,y,h=0){const d=[x-C.p[0],h-C.p[1],y-C.p[2]];return[dot(d,C.r),dot(d,C.u),dot(d,C.f)]}
 const toS=c=>[C.ox+C.F*c[0]/c[2],C.oy-C.F*c[1]/c[2],C.F/c[2]];
@@ -506,7 +511,7 @@ function figure(x,y,team,jack,lunge,op){
   return{s,top:[fx,fy-h*1.08],bot:bp?[fx,bp[1]+30*LS]:null};
 }
 /* ---------- rigs: articulated close-up bodies (local frame [right,forward,up], height 1) ---------- */
-const RH=3.3;
+const RH=CLIP.figH||3.3;
 const v3={add:(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],len:a=>Math.hypot(a[0],a[1],a[2]),dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]};
 const POSES={
  stand:{r:0,f:()=>({ph:.52,pf:0,lean:.04,tw:0,fl:[-.07,0,0],fr:[.07,0,0],hl:[-.15,.02,.30],hr:[.15,.02,.30]})},
@@ -517,6 +522,11 @@ const POSES={
  jockey:{r:10,g:{L:.6,fl:[-.16,-.1],fr:[.13,.12],lift:.05},f:p=>{const s=Math.sin(p),q=Math.max(0,s),n=Math.max(0,-s);return{ph:.39+.012*s,pf:-.02,lean:.34,tw:0,fl:[-.16-.06*q,-.1,.045*q],fr:[.13-.06*n,.12,.045*n],hl:[-.26,.05,.40],hr:[.23,.12,.40]}}},
  lunge:{r:0,f:()=>({ph:.33,pf:.2,lean:.46,tw:-.15,fl:[-.1,-.1,.02],fr:[.12,.7,.03],hl:[-.34,-.1,.62],hr:[.26,.2,.5]})},
  stuck:{r:0,f:()=>({ph:.29,pf:.22,lean:.4,tw:-.5,fl:[-.12,-.14,.05],fr:[.15,.62,0],hl:[-.36,-.2,.66],hr:[.3,.05,.56]})},
+ crouch:{r:0,f:()=>({ph:.27,pf:.02,lean:.72,tw:0,fl:[-.13,-.1,0],fr:[.12,0,0],hl:[-.13,.2,.13],hr:[.13,.22,.13]})},
+ pistols:{r:0,f:()=>({ph:.45,pf:0,lean:.12,tw:0,fl:[-.12,-.04,0],fr:[.12,.04,0],hl:[-.46,.3,.66],hr:[.46,.3,.66]})},
+ head:{r:0,f:()=>({ph:.5,pf:0,lean:-.05,tw:0,fl:[-.1,0,0],fr:[.1,.05,0],hl:[-.22,0,.55],hr:[.22,0,.55]})},
+ clear:{r:0,f:()=>({ph:.44,pf:.08,lean:.12,tw:.2,fl:[-.1,-.06,0],fr:[.12,.42,.22],hl:[-.34,-.06,.6],hr:[.3,.06,.56]})},
+ block:{r:0,f:()=>({ph:.42,pf:0,lean:.18,tw:0,fl:[-.14,-.02,0],fr:[.14,.02,0],hl:[-.12,.04,.5],hr:[.12,.04,.5]})},
  shield:{r:0,f:()=>({ph:.42,pf:-.02,lean:.22,tw:0,fl:[-.15,-.04,0],fr:[.15,.04,0],hl:[-.32,-.12,.5],hr:[.3,-.1,.5]})},
  turn:{r:0,f:()=>({ph:.46,pf:-.04,lean:.05,tw:.3,fl:[-.12,.05,0],fr:[.1,-.12,0],hl:[-.24,-.05,.42],hr:[.24,.05,.42]})},
  touch:{r:0,f:()=>({ph:.49,pf:.04,lean:.14,tw:.1,fl:[-.07,-.08,0],fr:[.06,.3,.035],hl:[-.24,-.06,.4],hr:[.2,.1,.38]})},
@@ -591,10 +601,10 @@ function callout(w,dx,dy,txt,kind,o){const p=pr(w[0],w[1],w[2]);if(!p||o<=0)retu
 function bigText(txt,x,y,size,col,o){return o>0?`<g opacity="${o}"><text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="800" fill="${col}" font-family="Saira Condensed,Inter,sans-serif" filter="url(#glow)">${txt}</text><text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="800" fill="${col}" font-family="Saira Condensed,Inter,sans-serif">${txt}</text></g>`:''}
 function badge(n,o,label="#7'S OPTIONS"){if(o<=0)return'';const col=n>1?RED:NEON;
   return `<g opacity="${o}"><rect x="850" y="40" width="300" height="190" rx="8" fill="#000" fill-opacity=".85" stroke="${col}" stroke-width="4"/><text x="1000" y="86" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Chakra Petch,Inter,sans-serif" letter-spacing="3">${label}</text><text x="1000" y="208" text-anchor="middle" font-size="130" font-weight="800" fill="${col}" font-family="Saira Condensed,Inter,sans-serif">${n}</text></g>`}
-function compass(anchor,o){if(o<=0)return'';const a=pr(anchor[0],anchor[1]);if(!a)return'';const out=[[22,23.5,'OUR GOAL',NEON],[2,anchor[1],'SIDELINE','#fff']].map(([x,y,txt,col])=>{
+function compass(anchor,o){if(o<=0)return'';const a=pr(anchor[0],anchor[1]);if(!a)return'';const out=[[...(CLIP.goalXY||[22,23.5]),(CLIP.goalLabel||'OUR GOAL'),NEON],[(CLIP.sideX==null?2:CLIP.sideX),anchor[1],'SIDELINE','#fff']].map(([x,y,txt,col])=>{
    const d=[x-anchor[0],y-anchor[1]],L=Math.hypot(...d)||1,b=pr(anchor[0]+d[0]/L*2,anchor[1]+d[1]/L*2);if(!b)return'';let v=[b[0]-a[0],b[1]-a[1]];const l=Math.hypot(...v)||1;v=[v[0]/l,v[1]/l];
    const cx=200,cy=250,e=[cx+v[0]*82,cy+v[1]*82],ang=Math.atan2(v[1],v[0]),H=22;
-   return `<path d="M${cx} ${cy}L${fx1(e[0])} ${fx1(e[1])}" stroke="${col}" stroke-width="7" stroke-linecap="round"/><path d="M${fx1(e[0]+v[0]*14)} ${fx1(e[1]+v[1]*14)}L${fx1(e[0]-H*Math.cos(ang-.5))} ${fx1(e[1]-H*Math.sin(ang-.5))}L${fx1(e[0]-H*Math.cos(ang+.5))} ${fx1(e[1]-H*Math.sin(ang+.5))}Z" fill="${col}"/><text x="${fx1(cx+v[0]*128)}" y="${fx1(cy+v[1]*128+10)}" text-anchor="middle" font-size="26" font-weight="700" fill="${col}" font-family="Chakra Petch,Inter,sans-serif" letter-spacing="1">${txt}</text>`}).join('');
+   return `<path d="M${cx} ${cy}L${fx1(e[0])} ${fx1(e[1])}" stroke="${col}" stroke-width="7" stroke-linecap="round"/><path d="M${fx1(e[0]+v[0]*14)} ${fx1(e[1]+v[1]*14)}L${fx1(e[0]-H*Math.cos(ang-.5))} ${fx1(e[1]-H*Math.sin(ang-.5))}L${fx1(e[0]-H*Math.cos(ang+.5))} ${fx1(e[1]-H*Math.sin(ang+.5))}Z" fill="${col}"/><text x="${fx1(Math.max(95,cx+v[0]*128))}" y="${fx1(cy+v[1]*128+10)}" text-anchor="middle" font-size="26" font-weight="700" fill="${col}" font-family="Chakra Petch,Inter,sans-serif" letter-spacing="1">${txt}</text>`}).join('');
   return `<g opacity="${o}"><circle cx="200" cy="250" r="104" fill="#000" fill-opacity=".72" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="200" cy="250" r="8" fill="#fff"/>${out}</g>`}
 function footprints(J,o){if(!J||o<=0)return'';let s='';for(const S of['L','R']){const a=J['an'+S],t=J['to'+S],d=[t[0]-a[0],t[1]-a[1]],L=Math.hypot(...d)||1,u=[d[0]/L,d[1]/L],n=[-u[1],u[0]],c=[a[0]+u[0]*.15,a[1]+u[1]*.15],ln=.55,w=.2;
    s+=poly([[c[0]-u[0]*ln/2-n[0]*w,c[1]-u[1]*ln/2-n[1]*w],[c[0]+u[0]*ln/2-n[0]*w*.8,c[1]+u[1]*ln/2-n[1]*w*.8],[c[0]+u[0]*ln/2+n[0]*w*.8,c[1]+u[1]*ln/2+n[1]*w*.8],[c[0]-u[0]*ln/2+n[0]*w,c[1]-u[1]*ln/2+n[1]*w]],`fill="${NEON}" fill-opacity="${.45*o}" stroke="${NEON}" stroke-opacity="${o}" stroke-width="3"`)}return s}
@@ -620,7 +630,7 @@ function fade(t,a,b){return Math.max(0,Math.min(1,(t-a)/.3,(b-t)/.3))}
 function warp(sc,tc){const w=sc.warp;for(let i=1;i<w.length;i++)if(tc<=w[i][0]){const a=w[i-1],b=w[i];return a[1]+(b[1]-a[1])*((tc-a[0])/(b[0]-a[0]||1))}return w[w.length-1][1]+(tc-w[w.length-1][0])}
 function camAt(sc,tc){const k=sc.cam;let a=k[0],b=k[0];for(let i=1;i<k.length;i++){if(tc<=k[i][0]){a=k[i-1];b=k[i];break}a=b=k[i]}
   const A=CAMS[a[1]],B=CAMS[b[1]],u=a===b?0:ease(Math.min(1,Math.max(0,(tc-a[0])/(b[0]-a[0]))));
-  const L=(x,y)=>x+(y-x)*u;return{p:A.p.map((v,i)=>L(v,B.p[i])),l:A.l.map((v,i)=>L(v,B.l[i])),F:L(A.F,B.F),ox:L(A.ox,B.ox),oy:L(A.oy,B.oy),pov:L(A.pov,B.pov)}}
+  const L=(x,y)=>x+(y-x)*u;return{p:A.p.map((v,i)=>L(v,B.p[i])),l:A.l.map((v,i)=>L(v,B.l[i])),F:L(A.F,B.F),ox:L(A.ox,B.ox),oy:L(A.oy,B.oy),pov:L(A.pov,B.pov),gk:(B.pov>=A.pov?B.gk:A.gk)}}
 function arrow(pts,col,o,dash){const sp=pts.map(p=>pr(p[0],p[1],.05)).filter(Boolean);if(sp.length<2)return'';const n=sp.length,a=sp[n-2],b=sp[n-1],ang=Math.atan2(b[1]-a[1],b[0]-a[0]),L=24;
   return `<g opacity="${o}"><path d="M${sp.map(p=>fx1(p[0])+' '+fx1(p[1])).join('L')}" stroke="${col}" stroke-width="6" fill="none" ${dash?'stroke-dasharray="16 12"':''} stroke-linecap="round"/><path d="M${fx1(b[0])} ${fx1(b[1])}L${fx1(b[0]-L*Math.cos(ang-.45))} ${fx1(b[1]-L*Math.sin(ang-.45))}L${fx1(b[0]-L*Math.cos(ang+.45))} ${fx1(b[1]-L*Math.sin(ang+.45))}Z" fill="${col}"/></g>`}
 function lane(a,b,col,o,w=1.1){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2;
@@ -653,10 +663,10 @@ function renderAt(T){
   for(const [k,z] of order){const p=P[k],q=pos[k];
     if(!ballDone&&z<bz){ps+=ballSvg();ballDone=true}
     let lunge=0;if(p.jack&&live&&sc.lunge&&sc.lunge[1]&&t>sc.lunge[0]&&t<sc.lunge[1]&&bp){const jp=pr(q[0],q[1]);lunge=jp&&bp[0]<jp[0]?-22:22}
-    let op=(k==='A'&&pov>0)?1-.75*pov:1;
-    if(RJ[k]){if(z>1.2&&!(k==='A'&&pov>.5))ps+=`<g opacity="${fx1(Math.min(1,cl*1.6))}">${drawRig(RJ[k],p.team,p.jack&&p.lb.split(' ')[0])}</g>`;op*=Math.max(0,1-cl*1.6);if(op<=.01)continue}
+    let op=((k===(C.gk||'A')||k===CLIP.povKey)&&pov>0)?1-.75*pov:1;
+    if(RJ[k]){if(z>1.2&&!((k===(C.gk||'A')||k===CLIP.povKey)&&pov>.5))ps+=`<g opacity="${fx1(Math.min(1,cl*1.6))}">${drawRig(RJ[k],p.team,p.jack&&p.lb.split(' ')[0])}</g>`;op*=Math.max(0,1-cl*1.6);if(op<=.01)continue}
     else op*=1-.9*cl;
-    if(z<(pov>.5?6:3.2)||op<=.01)continue;
+    if(z<(pov>(CLIP.povNear||.5)?(CLIP.povSkip||6):3.2)||op<=.01)continue;
     const fgr=figure(q[0],q[1],p.team,p.jack,lunge,op);if(!fgr)continue;ps+=fgr.s;
     if(p.jack){if(fgr.bot)ts+=tag(fgr.bot[0],fgr.bot[1],p.lb,'jack',op)}else ts+=tag(fgr.top[0],fgr.top[1],p.lb,p.team==='b'?'b':'w',op)}
   if(!ballDone)ps+=ballSvg();

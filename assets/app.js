@@ -15,19 +15,32 @@ const LESSONS = [
    d:`One-on-one defending. Close fast, slow down, stay side-on, and wait for the bad touch.`, cue:`Close → Control → Pounce`},
   {n:'02', t:`How close to stand`, cat:'Defending', href:'02-how-close-to-stand/', img:'assets/clip2-tight.png', dur:'2:16', badge:'Ready',
    d:`Ball far, ball closer, pass coming. Where to be, and why tight on his back means he can't turn.`, cue:`The closer the ball, the tighter the band`},
-  {n:'03', t:`Ball and man`, cat:'Defending'},
-  {n:'04', t:`Cover your partner`, cat:'Defending'},
-  {n:'05', t:`Corners are alive`, cat:'Set pieces'},
-  {n:'06A', t:`Goal kicks: read and pick`, cat:'Set pieces'},
-  {n:'06B', t:`After the kick`, cat:'Set pieces'},
-  {n:'07', t:`High and wide`, cat:'Attacking'},
-  {n:'08', t:`Track back`, cat:'Defending'},
-  {n:'09', t:`Check and turn`, cat:'Attacking'},
-  {n:'10', t:`End line or inside`, cat:'Attacking'},
-  {n:'11', t:`Back-post run`, cat:'Attacking'},
-  {n:'12', t:`Pass and move`, cat:'Attacking'},
-  {n:'13', t:`Get open`, cat:'Attacking'},
-  {n:'14', t:`The rotation`, cat:'Team shape'}
+  {n:'03', t:`Ball and man`, cat:'Defending', href:'03-ball-and-man/', dur:'1:49', badge:'New',
+   d:`Point one finger at the ball and one at your man. Can’t see both? Step back.`, cue:`Pistols up.`},
+  {n:'04', t:`Cover your partner`, cat:'Defending', href:'04-cover-your-partner/', dur:'2:02', badge:'New',
+   d:`Take away his pass so you know what he’ll do. Then be there to stop the shot.`, cue:`Take away the pass first.`},
+  {n:'05', t:`Corners are alive`, cat:'Set pieces', href:'05-corners-are-alive/', dur:'1:44', badge:'New',
+   d:`Keep moving on corners. If someone runs across you, call a teammate and follow the danger.`, cue:`Corners are alive.`},
+  {n:'6A', t:`Goal kicks: read and pick`, cat:'Set pieces', href:'06a-goal-kicks-read-and-pick/', dur:'2:17', badge:'New', dec:4,
+   d:`Scan far to near before you stand up.`, cue:`Decide before you stand up.`},
+  {n:'6B', t:`After the kick`, cat:'Set pieces', href:'06b-after-the-kick/', dur:'1:57', badge:'New', dec:4,
+   d:`See the field before the ball gets to you.`, cue:`In our box: no tricks.`},
+  {n:'07', t:`High and wide`, cat:'Attacking', href:'07-high-and-wide/', dur:'1:32', badge:'New',
+   d:`Our ball: get high and wide. Make the field big.`, cue:`High and wide.`},
+  {n:'08', t:`Track back`, cat:'Defending', href:'08-track-back/', dur:'1:34', badge:'New',
+   d:`Their ball: sprint back. Our ball: go again.`, cue:`Switch on.`},
+  {n:'09', t:`Check and turn`, cat:'Attacking', href:'09-check-and-turn/', dur:'1:31', badge:'New',
+   d:`Make space before the ball comes.`, cue:`Move before the pass.`},
+  {n:'10', t:`End line or inside`, cat:'Attacking', href:'10-end-line-or-inside/', dur:'1:28', badge:'New',
+   d:`Read where your defender stands, then take the open door.`, cue:`Take the open door.`},
+  {n:'11', t:`Back-post run`, cat:'Attacking', href:'11-back-post-run/', dur:'1:28', badge:'New',
+   d:`Ball on the other wing? Get to the back post.`, cue:`Arrive late, arrive fast.`},
+  {n:'12', t:`Pass and move`, cat:'Attacking', href:'12-pass-and-move/', dur:'1:41', badge:'New',
+   d:`Every time you pass, move.`, cue:`Never pass and watch.`},
+  {n:'13', t:`Get open`, cat:'Attacking', href:'13-get-open/', dur:'1:40', badge:'New',
+   d:`Get out of the shadow.`, cue:`If he can’t see you, he can’t pass to you.`},
+  {n:'14', t:`The rotation`, cat:'Team shape', href:'14-the-rotation/', dur:'1:48', badge:'New',
+   d:`Move, fill, cover.`, cue:`One always back.`}
 ];
 const READY = LESSONS.filter(l => l.href);
 
@@ -39,12 +52,77 @@ const MISSIONS = [
   {id:'02', lesson:1, key:`jack-mission-Clip 2: How Close to Stand (v2)`, title:`Rubber band`,
    recap:`Ball far: 3 big steps. Ball close: 1 big step. Pass coming: get tight.`,
    ask:`Did your man have to pass backward because you were tight on him?`,
-   items:[`Stay goal-side of your man`,`Change your distance as the ball moves`,`Get tight before the pass arrives`,`Make your man pass backward at least once`]}
+   items:[`Stay goal-side of your man`,`Change your distance as the ball moves`,`Get tight before the pass arrives`,`Make your man pass backward at least once`]},
+  {id:'03', lesson:2, key:`jack-mission-Clip 3: Ball and man (v2)`, title:`Pistols up`,
+   recap:`Point one finger at the ball and one at your man. Can’t see both? Step back.`,
+   ask:`Did you check your shoulder and find your man before he could sneak behind you?`,
+   items:[`Point at the ball and your man`,`Check your shoulder every few seconds`,`Never turn your back on your man`,`Attack the cross before he does`]},
+  {id:'04', lesson:3, key:`jack-mission-Clip 4: Cover your partner (v2)`, title:`Cover your partner`,
+   recap:`Take away his pass so you know what he’ll do. Then be there to stop the shot.`,
+   ask:`Did you shift over when your partner stepped up, and take away the pass first?`,
+   items:[`Shift when your partner steps up`,`Take away the pass first`,`Block shots side-on`,`Talk to your partner`]},
+  {id:'05', lesson:4, key:`jack-mission-Clip 5: Corners are alive (v2)`, title:`Corners are alive`,
+   recap:`Keep moving on corners. If someone runs across you, call a teammate and follow the danger.`,
+   ask:`Did you call out a run and follow the dangerous runner on a corner?`,
+   items:[`Move on every corner`,`Call out a run you see`,`Follow the dangerous runner`,`Clear it high and wide`]},
+  {id:'6A', lesson:5, key:`jack-mission-Clip 6A: Goal kicks: read and pick (v2)`, title:`Read, then pick`,
+   recap:`Scan far to near before you stand up.`,
+   ask:`Did you scan far to near and decide before you stood up?`,
+   items:[`Scan far to near on every goal kick`,`Decide before you stand up`,`Never play the keeper with a rusher waiting`,`Spot when the middle is open`]},
+  {id:'6B', lesson:6, key:`jack-mission-Clip 6B: After the kick (v2)`, title:`Out wide`,
+   recap:`See the field before the ball gets to you.`,
+   ask:`Did you stand sideways and sprint wide after you passed?`,
+   items:[`Stand sideways when you receive`,`One touch when pressed`,`Sprint wide right after you pass`,`Clear it in our box`]},
+  {id:'07', lesson:7, key:`jack-mission-Clip 7: High and wide (v2)`, title:`High and wide`,
+   recap:`Our ball: get high and wide. Make the field big.`,
+   ask:`Did your defender have to follow you out wide?`,
+   items:[`Touch the chalk when we have the ball`,`Stay level with their last defender`,`Count how often your man follows you`,`Run at your defender when you have space`]},
+  {id:'08', lesson:8, key:`jack-mission-Clip 8: Track back (v2)`, title:`Switch on`,
+   recap:`Their ball: sprint back. Our ball: go again.`,
+   ask:`Did you sprint back the second we lost the ball?`,
+   items:[`Sprint back the second we lose it`,`Stop level with the ball`,`Track your man, not the ball`,`Sprint back up when we win it`]},
+  {id:'09', lesson:9, key:`jack-mission-Clip 9: Check and turn (v2)`, title:`Check and turn`,
+   recap:`Make space before the ball comes.`,
+   ask:`Did you take your man deep, then check back to get open?`,
+   items:[`Walk your man away before you check`,`Sprint toward the ball to get open`,`Open your body to the line`,`First touch forward`]},
+  {id:'10', lesson:10, key:`jack-mission-Clip 10: End line or inside (v2)`, title:`Pick the door`,
+   recap:`Read where your defender stands, then take the open door.`,
+   ask:`Did you look where your defender was standing and take the open door?`,
+   items:[`Look where your defender stands before you dribble`,`Take the open door`,`Get to the end line once`,`Cut it back on the ground`]},
+  {id:'11', lesson:11, key:`jack-mission-Clip 11: Back-post run (v2)`, title:`Back post`,
+   recap:`Ball on the other wing? Get to the back post.`,
+   ask:`Did you get to the back post when the ball was on the other wing?`,
+   items:[`Come inside when the ball is on the other wing`,`Get to the back post once`,`Arrive late and fast`,`Stay out of your defender’s sight`]},
+  {id:'12', lesson:12, key:`jack-mission-Clip 12: Pass and Move (v2)`, title:`Pass and move`,
+   recap:`Every time you pass, move.`,
+   ask:`How many give-and-goes did you play?`,
+   items:[`Take 3 steps after every pass`,`Move where the passer can see you`,`First touch forward when it comes back`,`Count your give-and-goes`]},
+  {id:'13', lesson:13, key:`jack-mission-Clip 13: Get Open (v2)`, title:`Get open`,
+   recap:`Get out of the shadow.`,
+   ask:`How many times did you step out of a shadow?`,
+   items:[`Can I see his eyes? Ask before every pass`,`Step out of the shadow`,`Call for it: “Here!”`,`Stand side-on to receive`]},
+  {id:'14', lesson:14, key:`jack-mission-Clip 14: The Rotation (v2)`, title:`The rotation`,
+   recap:`Move, fill, cover.`,
+   ask:`Which rotation did you use most?`,
+   items:[`Call out who’s back every time we have it`,`Fill the space when a teammate drops`,`Go back when you’re stuck`,`Which rotation did you use most?`]}
 ];
 
 const ASK = [
   [`What are the 3 cues? (Close, control, pounce.)`,`When you close him down, when do you slow down?`,`Show me your stance: where are your knees, hips and feet?`,`Which foot is forward when you're side-on, and why?`,`When is it OK to tackle? (When the ball gets away from his foot.)`,`If he gets past you, what do you do?`],
-  [`When the ball is far away, how far from your man do you stand?`,`What do you do when the ball gets closer?`,`Where do you go when the pass is coming to him?`,`Why is it good if he can't turn around?`,`You always stand between your man and what?`,`When is it OK to step in front and take the ball?`]
+  [`When the ball is far away, how far from your man do you stand?`,`What do you do when the ball gets closer?`,`Where do you go when the pass is coming to him?`,`Why is it good if he can't turn around?`,`You always stand between your man and what?`,`When is it OK to step in front and take the ball?`],
+  [`Where do you stand: between your man and what?`,`What does pistols up mean?`,`How often should you check your shoulder?`,`If you can only see the ball, what do you do?`,`The cross is coming. Who should get there first?`,`If you lose your man, what do you do?`],
+  [`When your partner steps up, where do you go?`,`What does split the space mean?`,`When #11 beats your partner, what is your first step?`,`Why take away the pass first?`,`How do you block a shot?`,`If you get it wrong, where do you sprint?`],
+  [`On a corner, where is your spot?`,`Why should you never stand still on a corner?`,`Someone runs across you. What do you say?`,`Who do you follow?`,`How do you clear the ball?`,`If the ball gets past you, what do you do?`],
+  [`Where do you scan first: far or near?`,`When do you decide what to do?`,`Why is the keeper your last choice?`,`If #9 is lined up on the keeper, what do you do?`,`If they guard both defenders, what does the keeper do?`,`Three of them on the edge of the box. What is the trap?`],
+  [`How should you stand when the keeper passes to you?`,`Someone is sprinting at you as the ball arrives. What do you do?`,`After you pass to the keeper, where do you go?`,`In our own box with nobody open, what do you do?`,`Why is a pass back across our box dangerous?`,`If you lose it, what do you do?`],
+  [`When we have the ball, where do you go?`,`What does touch the chalk mean?`,`How high should you be?`,`Why does it help if your defender follows you?`,`You get the ball with space. What do you do?`,`If we lose it, what do you do?`],
+  [`We just lost the ball. What do you do?`,`How far back do you go?`,`Who do you track: the ball or your man?`,`Why not go all the way into our box?`,`When we win it back, what do you do?`,`If you are late, should you still sprint back?`],
+  [`Your defender is tight on you. What do you do first?`,`What does check mean?`,`How should your body face when you check?`,`Where does your first touch go?`,`If your defender does not follow you deep, what do you do?`,`If we lose it, what do you do?`],
+  [`Before you dribble, what do you look at?`,`Your defender is on your inside. Which way do you go?`,`Your defender is on your outside. Which way?`,`At the end line, what is the best pass?`,`Why on the ground?`,`If you lose it, what do you do?`],
+  [`The ball is on the other wing. Where do you go?`,`Where should you wait?`,`Why should your defender not see you?`,`When do you run in?`,`Why late and fast?`,`If the ball gets cleared, what do you do?`],
+  [`After you passed, did you stand or move?`,`Where did you go so the passer could see you?`,`When it came back, was your first touch forward?`],
+  [`Could you see the passer’s eyes when you wanted the ball?`,`When you were in a shadow, which way did you step?`,`Did you call for it?`],
+  [`When a teammate dropped, did you fill his space?`,`When someone was stuck, did you give him a pass back?`,`Who was the one always back?`]
 ];
 
 /* Decision Lab. Questions, options and feedback are the lessons' own words.
@@ -105,7 +183,7 @@ function shell() {
     `<a class="logo" href="${url('')}"><span>${LOGO}</span><span><b>TACTICS FILE</b><small>See the game differently</small></span></a>
      <nav class="nav" aria-label="Sections">${NAV.map(([id, label, href]) =>
        `<a href="${url(href)}"${id === PAGE ? ' aria-current="page"' : ''}>${icon(id)}<span>${label}</span></a>`).join('')}</nav>
-     <div class="pilot"><div class="k">Pilot edition</div><p>Defending series. ${READY.length} lessons ready, more on the way.</p><small>No accounts. Nothing collected.</small></div>`;
+     <div class="pilot"><div class="k">Pilot edition</div><p>${READY.length} lessons ready${READY.length < LESSONS.length ? ', more on the way' : ''}.</p><small>No accounts. Nothing collected.</small></div>`;
   const here = NAV.find(n => n[0] === PAGE);
   if (top) top.innerHTML =
     `<div class="crumb">Tactics File <span aria-hidden="true">/</span> <b>${BODY.dataset.crumb || (here ? here[1] : '')}</b></div>
@@ -148,7 +226,7 @@ function bindMissions() {
 }
 const lessonCard = l => l.href
   ? `<a class="card lcard" href="${url(l.href)}" data-cat="${l.cat}" data-ready="1">
-      <div class="th"><img src="${url(l.img)}" alt="" loading="lazy"><span class="num">Clip ${l.n}</span><span class="badge ${l.badge === 'Updated' ? 'new' : 'ready'}">${l.badge}</span></div>
+      <div class="th">${l.img ? `<img src="${url(l.img)}" alt="" loading="lazy">` : `<span class="ph">${l.n}</span>`}<span class="num">Clip ${l.n}</span><span class="badge ${l.badge === 'Ready' ? 'ready' : 'new'}">${l.badge}</span></div>
       <div class="bd"><span class="k cat">${l.cat} · ${l.dur}</span><h3>${l.t}</h3><p>${l.d}</p></div></a>`
   : `<div class="card lcard soon" data-cat="${l.cat}">
       <div class="th"><span class="ph">${l.n}</span><span class="num">Clip ${l.n}</span><span class="badge">Coming soon</span></div>
@@ -194,10 +272,10 @@ PAGES.hq = () => {
 
 PAGES.library = () => {
   const cats = ['All', ...new Set(LESSONS.map(l => l.cat)), 'Ready now'];
-  return `${head('Lesson library', 'Every clip, one place', `${LESSONS.length} lessons planned. ${READY.length} are ready now, the rest are on the way.`)}
+  return `${head('Lesson library', 'Every clip, one place', READY.length < LESSONS.length ? `${LESSONS.length} lessons planned. ${READY.length} are ready now, the rest are on the way.` : `All ${LESSONS.length} lessons, ready to watch.`)}
   <div class="filters" role="group" aria-label="Filter lessons">${cats.map((c, i) => `<button type="button" data-f="${c}" aria-pressed="${i === 0}">${c}</button>`).join('')}</div>
   <div class="lib">${LESSONS.map(lessonCard).join('')}</div>
-  <p class="note">Groups are a rough guide while the later clips are still being made.</p>`;
+  <p class="note">Groups are a rough guide.</p>`;
 };
 function bindLibrary() {
   const bs = $$('.filters button');
@@ -208,12 +286,12 @@ function bindLibrary() {
   }));
 }
 
-PAGES.training = () => `${head('Training room', `Today's session`, 'About ten minutes. Pick one clip, do the three steps, then talk about it.')}
+PAGES.training = () => `${head('Training room', `Today's session`, 'About ten minutes. Pick one clip, do the steps, then talk about it.')}
   ${READY.map((l, i) => `<section class="card session" aria-labelledby="s${i}">
     <div class="sh"><div><div class="k">Session · Clip ${l.n}</div><h2 id="s${i}">${l.t}</h2><p class="muted" style="margin:4px 0 0">${l.cue}</p></div><span class="chip plain">About 10 min</span></div>
     <ol class="steps3">
-      <li><a href="${url(l.href)}"><b>Watch the clip</b><small>${l.dur}, with two pauses where you make the call.</small></a></li>
-      <li><a href="${url('decisions/#' + DEC.find(d => d.clip === i).id)}"><b>Decision Lab</b><small>The same two calls, drawn from above. Try every option.</small></a></li>
+      <li><a href="${url(l.href)}"><b>Watch the clip</b><small>${l.dur}, with ${['', 'one', 'two', 'three', 'four'][l.dec || 2]} pauses where you make the call.</small></a></li>
+      ${DEC.some(d => d.clip === i) ? `<li><a href="${url('decisions/#' + DEC.find(d => d.clip === i).id)}"><b>Decision Lab</b><small>The same two calls, drawn from above. Try every option.</small></a></li>` : ''}
       <li><a href="${url('missions/#m' + MISSIONS[i].id)}"><b>Pick a mission</b><small>Choose one thing to try in your next game. Tick it after.</small></a></li>
     </ol></section>`).join('')}
   <section class="card panelpad"><div class="k">For the grown-up</div><h2>Talk beats clicks</h2>
