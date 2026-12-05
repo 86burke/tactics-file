@@ -1,37 +1,76 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clip 1 stance: A or B?</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c100e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:">
+<title>Stance check · Tactics File</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%230c100e' stroke='%23a5f34d' stroke-width='3'/%3E%3Ccircle cx='16' cy='19' r='5' fill='none' stroke='%23a5f34d' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/app.css">
 <style>
- body{margin:0;background:#0d0f0d;color:#eef1ee;font:16px/1.45 system-ui,sans-serif}
- main{max-width:1240px;margin:0 auto;padding:20px}
- h1{font-size:26px;margin:0 0 4px} .sub{color:#9a9e9a;margin:0 0 20px}
- .row{margin:0 0 28px} .row h2{font-size:18px;margin:0 0 8px;color:#8cff4b}
- .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
- figure{margin:0;background:#000;border:1px solid #2a2e2a;border-radius:8px;overflow:hidden}
- figure img{display:block;width:100%} figcaption{padding:6px 10px;font-weight:700;font-size:20px}
- .ask{background:#161a16;border-left:4px solid #8cff4b;padding:10px 14px;margin:8px 0 0;border-radius:4px}
- details{margin-top:28px;color:#9a9e9a} @media(max-width:700px){.pair{grid-template-columns:1fr}}
-</style></head><body><main>
-<h1>Which picture shows the stance better, A or B?</h1>
-<p class="sub">Same moment from the same play, drawn two ways. Look at both, then answer out loud. There's no wrong answer.</p>
+ .rows{display:grid;gap:30px}
+ .row{padding:22px}
+ .row h2{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+ .row h2 i{font-style:normal;font-size:13px;font-weight:900;color:#071003;background:var(--green);border-radius:6px;padding:5px 9px}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .pair figure{margin:0;position:relative;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#000}
+ .pair img{width:100%;aspect-ratio:592/320;object-fit:cover}
+ .pair figcaption{position:absolute;left:10px;top:10px;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:22px;background:rgb(0 0 0/.8);border:2px solid var(--text)}
+ .ask{margin:14px 0 0;display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border-left:4px solid var(--green);border-radius:0 8px 8px 0;padding:12px 14px;font-size:16px}
+ .ask b{flex:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-top:4px}
+ details.key{margin:24px 0 10px;padding:16px 20px;color:#c8d2c9}
+ details.key summary{cursor:pointer;font-weight:750;color:var(--text)}
+ details.key p{margin:12px 0 0}
+ .back{display:inline-block;color:var(--green);font-weight:700;text-decoration:none;margin-bottom:14px}
+ @media (max-width:700px){.pair{grid-template-columns:1fr}.row{padding:16px}}
+</style>
+</head><body data-page="parents" data-base="../" data-crumb="Parent / coach · Stance check" data-static="1">
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+<aside class="side" id="side"><noscript><p><a href="../">Tactics File</a></p></noscript></aside>
+<div class="main">
+<header class="top" id="top"></header>
+<main class="content" id="main" tabindex="-1">
+  <a class="back" href="../parents/">← Parent / coach</a>
+  <div class="pagehead"><div><div class="k">Quick check · Clip 01</div><h1>Which stance looks better?</h1>
+    <p class="lede">Same moment from the same play, drawn two ways. Look at both, pick one, and say why out loud. There's no wrong answer.</p></div></div>
 
-<section class="row"><h2>1 · Slow down</h2>
- <div class="pair"><figure><img src="new-1-slow.png" alt="Version A"><figcaption>A</figcaption></figure>
- <figure><img src="old-1-slow.png" alt="Version B"><figcaption>B</figcaption></figure></div>
- <p class="ask">Show me this stance yourself. Where are your knees, hips and feet?</p></section>
+  <div class="rows">
+    <section class="card row" aria-labelledby="r1">
+      <h2 id="r1"><i>1</i>Slow down</h2>
+      <div class="pair">
+        <figure><img src="new-1-slow.png" alt="Version A"><figcaption>A</figcaption></figure>
+        <figure><img src="old-1-slow.png" alt="Version B"><figcaption>B</figcaption></figure>
+      </div>
+      <p class="ask"><b>Ask</b><span>Show me this stance yourself. Where are your knees, hips and feet?</span></p>
+    </section>
 
-<section class="row"><h2>2 · Side-on</h2>
- <div class="pair"><figure><img src="old-2-side.png" alt="Version A"><figcaption>A</figcaption></figure>
- <figure><img src="new-2-side.png" alt="Version B"><figcaption>B</figcaption></figure></div>
- <p class="ask">Which foot is forward, and why that one?</p></section>
+    <section class="card row" aria-labelledby="r2">
+      <h2 id="r2"><i>2</i>Side-on</h2>
+      <div class="pair">
+        <figure><img src="old-2-side.png" alt="Version A"><figcaption>A</figcaption></figure>
+        <figure><img src="new-2-side.png" alt="Version B"><figcaption>B</figcaption></figure>
+      </div>
+      <p class="ask"><b>Ask</b><span>Which foot is forward, and why that one?</span></p>
+    </section>
 
-<section class="row"><h2>3 · Jockey</h2>
- <div class="pair"><figure><img src="new-3-jockey.png" alt="Version A"><figcaption>A</figcaption></figure>
- <figure><img src="old-3-jockey.png" alt="Version B"><figcaption>B</figcaption></figure></div>
- <p class="ask">What are his arms doing? What would yours do?</p></section>
+    <section class="card row" aria-labelledby="r3">
+      <h2 id="r3"><i>3</i>Jockey</h2>
+      <div class="pair">
+        <figure><img src="new-3-jockey.png" alt="Version A"><figcaption>A</figcaption></figure>
+        <figure><img src="old-3-jockey.png" alt="Version B"><figcaption>B</figcaption></figure>
+      </div>
+      <p class="ask"><b>Ask</b><span>What are his arms doing? What would yours do?</span></p>
+    </section>
+  </div>
 
-<details><summary>For the parent: which is new?</summary>
-<p>New = 1A, 2B, 3A. A and B are swapped in row 2 so "always pick A" doesn't look like a preference.
-Write down what Jack says in his own words, which version he picks for each row, and whether he can show
-the stance. Those are observations from one child, not proof the new version teaches better.</p></details>
-</main></body></html>
+  <details class="card key"><summary>For the parent: which is new?</summary>
+    <p>New = 1A, 2B, 3A. A and B are swapped in row 2 so "always pick A" doesn't look like a preference.
+    Write down what he says in his own words, which version he picks for each row, and whether he can show the stance.
+    Those are observations from one child, not proof the new version teaches better.</p>
+  </details>
+</main>
+<footer class="foot">Tactics File · Pilot edition · No accounts · No tracking · Mission ticks stay on this device</footer>
+</div></div>
+<script src="../assets/app.js"></script>
+</body></html>
