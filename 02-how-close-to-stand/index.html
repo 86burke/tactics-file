@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clip 2: How Close to Stand (v2)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='27 -33 214 214'%3E%3Crect x='27' y='-33' width='214' height='214' rx='44' fill='%230c100e'/%3E%3Cg fill='none' stroke='%23a5f34d' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M41 129V40h60l24-21h102v110z' stroke-width='7'/%3E%3Crect x='68' y='56' width='130' height='54' stroke-width='2.5'/%3E%3Cpath d='M133 56v54' stroke-width='2.5'/%3E%3Ccircle cx='133' cy='83' r='11' stroke-width='2.5'/%3E%3Cpath d='M82 100l28-21 18 19 54-34M166 64h17v16' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='82' cy='100' r='5.5' fill='%23a5f34d'/%3E%3C/svg%3E">
 <style>
 /* VOICE: a modern tactics-reel breakdown, talking plainly to a 10-year-old.
    IDEA: the dark 3D "tactics file" reel: black pitch, glowing neon players, boxed labels.
@@ -23,6 +24,31 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,Inter,s
 </style>
 </head>
 <body>
+
+<style>
+/* Site bar: a way back to the Tactics File site. Hidden when the lesson is opened as a file. */
+.tf{border-bottom:1px solid var(--line);background:#0c100e}
+.tf .in{max-width:1180px;margin:0 auto;padding:8px max(4vw,14px);display:flex;align-items:center;gap:12px}
+.tf a{color:var(--ink);text-decoration:none;font:600 15px/1.2 Inter,"Segoe UI",system-ui,sans-serif}
+.tf .logo{display:block;padding:4px 0}.tf .logo svg{display:block;width:46px;height:29px}
+.tf .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:9px;border:1px solid #3a463b;font-weight:750}
+.tf .back:hover{border-color:#a5f34d;color:#a5f34d}
+.tf nav{display:flex;gap:2px;margin-left:auto}
+.tf nav a{padding:10px 10px;border-radius:8px;color:#c8d2c9;white-space:nowrap;font-size:14px}
+.tf nav a:hover{background:#141b16;color:var(--ink)}
+.tf a:focus-visible{outline:3px solid #a5f34d;outline-offset:2px}
+@media(max-width:1060px){.tf nav{display:none}}
+.video .tf{display:none}
+</style>
+<header class="tf" id="tf"><div class="in">
+  <a class="logo" href="../" aria-label="Tactics File home"><svg viewBox="33 11 202 126" aria-hidden="true" fill="none" stroke="#a5f34d" stroke-linecap="round" stroke-linejoin="round"><path d="M41 129V40h60l24-21h102v110z" stroke-width="7"/><rect x="68" y="56" width="130" height="54" stroke-width="2.5"/><path d="M133 56v54" stroke-width="2.5"/><circle cx="133" cy="83" r="11" stroke-width="2.5"/><path d="M82 100l28-21 18 19 54-34M166 64h17v16" stroke-width="5"/><circle cx="82" cy="100" r="5.5" fill="#a5f34d" stroke="none"/></svg></a>
+  <a class="back" id="tfback" href="../library/">← Back</a>
+  <nav aria-label="Sections"><a href="../">Player HQ</a><a href="../library/">Lesson library</a><a href="../training/">Training room</a><a href="../decisions/">Decision Lab</a><a href="../missions/">Game-day missions</a><a href="../development/">My development</a><a href="../parents/">Parent / coach</a></nav>
+</div></header>
+<script>{const bar=document.getElementById('tf');if(location.protocol==='file:')bar.hidden=true;
+ // Back returns to the page you came from on this site; otherwise it goes to the lesson library.
+ document.getElementById('tfback').onclick=e=>{let r=null;try{r=new URL(document.referrer)}catch(x){}
+  if(r&&r.origin===location.origin&&r.pathname!==location.pathname&&history.length>1){e.preventDefault();history.back()}}}</script>
 
 <style>
 .wrap{max-width:1180px;margin:0 auto;padding:20px max(4vw,14px) 0}
@@ -661,20 +687,29 @@ let playing=false,speed=1,lastTs=0;
 const playB=document.getElementById('play'),scrub=document.getElementById('scrub'),auto=document.getElementById('auto');
 scrub.max=END;
 const vo=document.getElementById('vo'),voB=document.getElementById('voice'),QS=CLIP.quizzes||(CLIP.quiz?[CLIP.quiz]:[]),qEl=document.getElementById('quiz');let voOn=true,curQ=null;
-function audSync(){if(!vo||VIDEO)return;if(playing&&voOn){vo.playbackRate=speed;if(Math.abs(vo.currentTime-curT)>.3)vo.currentTime=curT;if(vo.paused)vo.play().catch(()=>{})}else if(!vo.paused)vo.pause()}
-function setT(v){curT=Math.max(0,Math.min(END,v));scrub.value=curT;for(const q of QS)if(curT<q.at-.5)q.done=false;renderAt(curT)}
-function play(on){playing=on;playB.textContent=on?'Pause':(curT>=END?'Replay':'Play');if(on){if(curT>=END)setT(0);if(qEl)qEl.hidden=true;lastTs=performance.now();requestAnimationFrame(tick)}audSync()}
+/* While the narration plays, it sets the clock and the picture follows it. The audio is only
+   moved when someone jumps (play, steps, timeline, after a decision). Moving it every time the two
+   drifted apart made phones re-seek over and over, which is what made the sound choppy. */
+let needSeek=true,parked=-1,held=0;
+function audSync(){if(!vo||VIDEO)return;if(playing&&voOn){vo.playbackRate=speed;if(needSeek||(vo.paused&&Math.abs(vo.currentTime-curT)>.05)){vo.currentTime=curT;needSeek=false}if(vo.paused)vo.play().catch(()=>{})}else if(!vo.paused)vo.pause()}
+function setT(v,live){curT=Math.max(0,Math.min(END,v));scrub.value=curT;if(!live){needSeek=true;parked=-1}for(const q of QS)if(curT<q.at-.5)q.done=false;renderAt(curT)}
+function play(on){const p=parked;parked=-1;
+  if(on&&p>=0&&p<CAPS.length-1)setT(CAPS[p+1].t0+.001); // stopped at the end of a step: Play starts the next one
+  playing=on;playB.textContent=on?'Pause':(curT>=END?'Replay':'Play');if(on){if(curT>=END)setT(0);if(qEl)qEl.hidden=true;held=0;lastTs=performance.now();requestAnimationFrame(tick)}audSync()}
 function showQuiz(Q){if(!qEl)return;curQ=Q;qEl.hidden=false;qEl.querySelector('.q').textContent=Q.q;const fb=qEl.querySelector('.fb');fb.textContent='';fb.className='fb';
   qEl.querySelector('.opts').innerHTML=Q.opts.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');qEl.scrollIntoView({block:'nearest',behavior:'smooth'})}
 if(qEl){const box=qEl.querySelector('.opts');
   box.onclick=e=>{const b=e.target.closest('button');if(!b||!curQ)return;const Q=curQ,o=Q.opts[+b.dataset.i],fb=qEl.querySelector('.fb');
     fb.textContent=o[2];fb.className='fb '+(o[1]?'good':'bad');b.className=o[1]?'good':'bad';
     if(o[1]){Q.done=true;box.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{qEl.hidden=true;setT(Q.resume);play(true)},1800)}}}
-function tick(ts){if(!playing)return;const dt=Math.min(.1,(ts-lastTs)/1000)*speed;lastTs=ts;
-  const i=CAPS.findIndex(c=>curT>=c.t0&&curT<c.t1);const nT=curT+dt;
+function tick(ts){if(!playing)return;const real=Math.max(0,Math.min(.1,(ts-lastTs)/1000));lastTs=ts; // never run the clock backwards
+  const i=CAPS.findIndex(c=>curT>=c.t0&&curT<c.t1);let nT=curT+real*speed;
+  if(vo&&!VIDEO&&voOn&&!vo.paused&&!vo.ended){
+    if(vo.seeking||vo.readyState<3){if((held+=real)<2)nT=curT}            // wait for the narration, but not forever
+    else{held=0;const a=vo.currentTime;if(Math.abs(a-curT)<1)nT=Math.max(curT,a);else needSeek=true}}
   for(const Q of QS)if(!Q.done&&curT<Q.at&&nT>=Q.at){setT(Q.at);play(false);showQuiz(Q);return}
-  if(auto.checked&&i>=0&&i<CAPS.length-1&&nT>=CAPS[i].t1){setT(CAPS[i].t1-.001);play(false);return}
-  setT(nT);if(curT>=END){play(false);return}audSync();requestAnimationFrame(tick)}
+  if(auto.checked&&i>=0&&i<CAPS.length-1&&nT>=CAPS[i].t1){setT(CAPS[i].t1-.001);play(false);parked=i;return}
+  setT(nT,true);if(curT>=END){play(false);return}audSync();requestAnimationFrame(tick)}
 function stepTo(d){let i=CAPS.findIndex(c=>curT>=c.t0&&curT<c.t1);if(i<0)i=CAPS.length-1;
   if(d<0&&curT-CAPS[i].t0>.6)d=0;i=Math.max(0,Math.min(CAPS.length-1,i+d));setT(CAPS[i].t0+.001)}
 if(!VIDEO){
