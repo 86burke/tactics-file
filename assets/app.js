@@ -222,6 +222,7 @@ function missionCard(i, opts) {
     ${opts.reset ? `<button class="reset" type="button">Clear these ticks</button>` : ''}
   </section>`;
 }
+const DRAWS = [];   // redraw mission cards after the game card ticks an item
 function bindMissions() {
   $$('.mission[data-m]').forEach(el => {
     const m = MISSIONS[+el.dataset.m];
@@ -239,8 +240,88 @@ function bindMissions() {
     });
     const r = $('.reset', el);
     if (r) r.addEventListener('click', () => { if (confirm(`Clear the ticks for Mission ${m.id}?`)) { save(m.key, {}); draw(); } });
-    draw();
+    DRAWS.push(draw); draw();
   });
+}
+/* ---------- game-day mission: pick one thing before the game, say how it went after ----------
+   Saved on this device only: the current pick, and a short list of past games for My development. */
+const GK = 'tacticsfile:game:current', GL = 'tacticsfile:game:log';
+const lidOf = m => m.key.split(':')[2];
+const mIdx = lid => MISSIONS.findIndex(m => lidOf(m) === lid);
+const loadJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const saveJ = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const HOW = [
+  [`I didn't get the chance this game`, `That happens. Keep it for the next game.`],
+  [`I tried it`, `Trying is the hard part. That's how it gets easier.`],
+  [`I tried it more than once`, `That's how it starts to feel normal.`],
+  [`It's starting to feel easy`, `Nice work. Ready to pick a new one?`]
+];
+const gameCard = () => `<section class="card mission game" id="game" aria-label="Your game-day mission"></section>`;
+function bindGame() {
+  const el = $('#game'); if (!el) return;
+  let view = 'pick', mi = null, how = null, note = '';
+  const log = () => loadJ(GL, []);
+  const draw = () => {
+    if (view === 'done') { el.innerHTML = `<div class="k">Saved</div><h3>${HOW[how][1]}</h3>
+      <p>It's in My development.</p><div class="gacts"><button class="btn go" type="button" data-a="next">Pick for your next game</button></div>`; return; }
+    const cur = loadJ(GK, null), ci = cur ? mIdx(cur.lesson) : -1;
+    view = ci < 0 ? 'pick' : (view === 'after' ? 'after' : 'set');
+    if (view === 'pick') {
+      const last = log().slice(-1)[0];
+      if (mi == null) mi = last && mIdx(last.lesson) >= 0 ? mIdx(last.lesson) : 0;
+      const m = MISSIONS[mi];
+      el.innerHTML = `<div class="k">Before the game</div><h3>Pick one thing for your next game</h3>
+        <p>${last ? `Last game: “${esc(HOW[last.how][0])}”` : 'Just one. One is plenty.'}</p>
+        <div class="gsel"><label for="gm" class="small muted">From the lesson</label>
+          <select id="gm">${MISSIONS.map((x, i) => `<option value="${i}"${i === mi ? ' selected' : ''}>Clip ${LESSONS[x.lesson].n} · ${x.title}</option>`).join('')}</select></div>
+        <ul>${m.items.map((t, j) => `<li><label><input type="radio" name="gi" value="${j}"><span>${t}</span></label></li>`).join('')}</ul>
+        <div class="gacts"><button class="btn go" type="button" data-a="pick" disabled>Make this my mission</button></div>`;
+    } else {
+      const m = MISSIONS[ci], L = LESSONS[m.lesson], item = m.items[cur.item];
+      if (view === 'set') el.innerHTML = `<div class="k">Your mission for the next game</div><h3>${item}</h3>
+        <p class="gcue">Reminder: <b>${L.cue}</b></p><p class="small">From Clip ${L.n} · ${m.title}</p>
+        <div class="gacts"><button class="btn go" type="button" data-a="after">After the game: how did it go?</button><button class="btn" type="button" data-a="change">Change</button></div>`;
+      else if (view === 'after') el.innerHTML = `<div class="k">After the game</div><h3>How did your mission go?</h3><p>${item}</p>
+        <div class="ghow" role="group" aria-label="How did it go?">${HOW.map((h, k) => `<button class="btn${how === k ? ' on' : ''}" type="button" data-how="${k}" aria-pressed="${how === k}">${h[0]}</button>`).join('')}</div>
+        ${how == null ? '' : `<p class="gfb">${HOW[how][1]}</p>
+        <div class="gnote"><label for="gn" class="small muted">What did you notice? (optional)</label><input id="gn" maxlength="140" autocomplete="off" value="${esc(note)}"></div>
+        <p class="small">For the grown-up: ${m.ask}</p>`}
+        <div class="gacts">${how == null ? '' : `<button class="btn go" type="button" data-a="save">Done</button>`}<button class="reset" type="button" data-a="back">Back</button></div>`;
+    }
+  };
+  el.addEventListener('change', e => {
+    if (e.target.id === 'gm') { mi = +e.target.value; draw(); }
+    else if (e.target.name === 'gi') $('[data-a=pick]', el).disabled = false;
+  });
+  el.addEventListener('input', e => { if (e.target.id === 'gn') note = e.target.value; });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.how != null) { how = +b.dataset.how; draw(); return; }
+    const a = b.dataset.a, cur = loadJ(GK, null);
+    if (a === 'pick') { const r = $('input[name=gi]:checked', el); if (!r) return;
+      saveJ(GK, {lesson: lidOf(MISSIONS[mi]), item: +r.value, picked: today()}); view = 'set'; }
+    else if (a === 'change') { mi = mIdx(cur.lesson); saveJ(GK, null); view = 'pick'; }
+    else if (a === 'after') { view = 'after'; how = null; note = ''; }
+    else if (a === 'back') view = 'set';
+    else if (a === 'save' && cur && how != null) {
+      const m = MISSIONS[mIdx(cur.lesson)];
+      saveJ(GL, log().concat({date: today(), lesson: cur.lesson, item: cur.item, how, note: note.trim()}).slice(-200));
+      if (how > 0) { const st = load(m.key); st[cur.item] = true; save(m.key, st); }   // tried it: tick it in the checklist too
+      saveJ(GK, null); mi = mIdx(cur.lesson); view = 'done'; DRAWS.forEach(f => f());
+    }
+    else if (a === 'next') view = 'pick';
+    draw(); const f = $('button, select', el); if (a && f && a !== 'pick') f.focus({preventScroll: true});
+  });
+  draw();
+}
+/* My development: the latest games, newest first */
+function gameLog(n) {
+  const L = loadJ(GL, []).slice(-n).reverse();
+  if (!L.length) return `<div class="empty">After a game, pick "how did it go?" on your mission. The latest games show here. Nothing leaves this device.</div>`;
+  return L.map(g => { const i = mIdx(g.lesson), m = MISSIONS[i];
+    return `<div class="mrow glog"><span><b>${esc(HOW[g.how][0])}</b><small>${m ? m.items[g.item] : ''}${g.note ? ` · “${esc(g.note)}”` : ''}</small></span><span class="muted small">${esc(g.date)}</span></div>`; }).join('');
 }
 const lessonCard = l => l.href
   ? `<a class="card lcard" href="${url(l.href)}" data-cat="${l.cat}" data-ready="1">
@@ -283,7 +364,7 @@ PAGES.hq = () => {
     </section>
     <section aria-label="Game-day mission">
       <div class="row-head"><h2>Game-day mission</h2><a href="${url('missions/')}">All missions →</a></div>
-      ${missionCard(0)}
+      ${gameCard()}
     </section>
   </div>`;
 };
@@ -323,6 +404,8 @@ PAGES.decisions = () => `${head('Decision Lab', 'Make the call', 'Moments from t
   </div>`;
 
 PAGES.missions = () => `${head('Game-day missions', 'Take it to the game', 'Pick one thing before kickoff. After the game, tick what you tried. Trying counts, even if it didn’t work.')}
+  ${gameCard()}
+  <h2 class="sec">All missions</h2>
   <div class="grid2">${MISSIONS.map((m, i) => missionCard(i, {reset:true})).join('')}</div>
   <p class="note">Ticks are saved on this device only, and match the checklist at the end of each clip.</p>`;
 
@@ -332,8 +415,8 @@ PAGES.development = () => `${head('My development', `What you're learning`, 'No 
       ${MISSIONS.map(m => { const n = ticked(m); return `<div class="mrow"><span><b>Mission ${m.id}</b> · ${m.title}</span><span class="muted small">${n} of ${m.items.length}</span></div>
         <div class="bar" aria-hidden="true" style="margin:-4px 0 10px"><i style="width:${100 * n / m.items.length}%"></i></div>`; }).join('')}
       <p class="note">You add these ticks yourself. They're a way to start a chat after the game, not a grade.</p></section>
-    <section class="card panelpad"><div class="k">Latest game</div><h2>Game check-in</h2>
-      <div class="empty">Coming later. After a game, a grown-up asks a few quick questions. Only the latest game shows here, and you can always skip.</div></section>
+    <section class="card panelpad"><div class="k">After each game</div><h2>Your games</h2>
+      ${gameLog(5)}</section>
     ${READY.map((l, i) => `<section class="card panelpad"><div class="k">Clip ${l.n} · ${l.t}</div><h2>${MISSIONS[i].title}</h2>
       <p style="margin:0 0 10px">${MISSIONS[i].recap}</p>
       <p class="muted small" style="margin:0"><b style="color:var(--text)">Look for it in games:</b> ${MISSIONS[i].ask}</p></section>`).join('')}
@@ -433,6 +516,7 @@ shell();
 const main = $('#main');
 if (main && PAGES[PAGE] && !BODY.dataset.static) main.innerHTML = PAGES[PAGE]();
 bindMissions();
+bindGame();
 if (PAGE === 'library') bindLibrary();
 if (PAGE === 'decisions') bindLab();
 if (location.hash && PAGE === 'missions') { const t = $(location.hash); if (t) t.scrollIntoView(); }

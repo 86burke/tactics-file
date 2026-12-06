@@ -204,3 +204,18 @@ a.lcard:hover{border-color:var(--green);transform:translateY(-2px)}
   .btn{padding:13px 16px}
 }
 [hidden]{display:none!important}
+
+/* game-day mission card: pick before, say how it went after */
+.game h3{font-size:21px}
+.game .gsel{display:grid;gap:6px;margin:4px 0 6px}
+.game select,.game .gnote input{width:100%;min-height:46px;padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit;font-size:15px}
+.game .gcue{color:var(--text);font-size:15px}.game .gcue b{color:var(--green)}
+.game .gacts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.game .ghow{display:grid;gap:8px;margin:6px 0 4px}
+.game .ghow .btn{justify-content:flex-start;text-align:left;min-height:48px;color:var(--text)}
+.game .ghow .btn.on{border-color:var(--green);color:var(--green);background:rgb(165 243 77/.08)}
+.game .gfb{color:var(--green);font-weight:750;font-size:15px;margin:12px 0 10px}
+.game .gnote{display:grid;gap:6px;margin:0 0 10px}
+.game .reset{padding:6px 0}
+.sec{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 0 12px}
+.glog span:first-child{display:grid;gap:2px}.glog small{color:var(--muted);font-size:13px}
