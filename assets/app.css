@@ -234,3 +234,24 @@ a.lcard:hover{border-color:var(--green);transform:translateY(-2px)}
 .sess a::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;border:1px solid var(--green);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:14px}
 .sess a:hover{border-color:var(--green)}
 .sess b{font-size:15px}.sess small{color:var(--muted);font-size:13px}
+
+/* phones: bottom bar instead of the scrolling row of sections */
+.tabbar{display:none}
+@media (max-width:860px){
+  .side{position:static}
+  .side .nav{display:none}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgb(15 20 17/.97);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .tabbar>a,.tabbar>.more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:10px;
+    text-decoration:none;color:#c8d2c9;font-family:inherit;font-weight:650;font-size:12px;line-height:1.1;background:none;border:0;cursor:pointer;padding:4px 2px}
+  .tabbar svg{width:22px;height:22px;color:var(--muted)}
+  .tabbar>a[aria-current=page],.tabbar>.more[data-on]{color:var(--green)}
+  .tabbar>a[aria-current=page] svg,.tabbar>.more[data-on] svg{color:var(--green)}
+  .tabbar>.more[aria-expanded=true]{background:var(--panel)}
+  .moresheet{position:absolute;right:8px;bottom:calc(100% + 8px);min-width:230px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgb(0 0 0/.5)}
+  .moresheet a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:9px;text-decoration:none;color:var(--text);font-weight:650;font-size:15px}
+  .moresheet a svg{width:20px;height:20px;color:var(--muted)}
+  .moresheet a[aria-current=page]{color:var(--green);background:rgb(165 243 77/.1)}.moresheet a[aria-current=page] svg{color:var(--green)}
+}

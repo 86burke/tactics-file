@@ -173,6 +173,7 @@ const DEC = [
 
 /* ---------- small helpers ---------- */
 const I = {
+  more:'<path d="M4 7h16M4 12h16M4 17h16"/>',
   hq:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   library:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9l5 3-5 3z"/>',
   training:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/>',
@@ -208,7 +209,7 @@ MISSIONS.forEach(m => { OLD[m.key] = m.old; });
 const ticked = m => { const st = load(m.key); return m.items.filter((_, j) => st[j]).length; };
 
 /* ---------- shell ---------- */
-const NAV = [['hq','Player HQ',''],['library','Lesson library','library/'],['training','Training room','training/'],
+const NAV = [['hq','Player HQ',''],['library','Lesson library','library/'],
   ['decisions','Decision Lab','decisions/'],['missions','Game-day missions','missions/'],['development','My development','development/'],['parents','Parent / coach','parents/']];
 
 function shell() {
@@ -222,8 +223,26 @@ function shell() {
   if (top) top.innerHTML =
     `<div class="crumb">Tactics File <span aria-hidden="true">/</span> <b>${BODY.dataset.crumb || (here ? here[1] : '')}</b></div>
      <a class="player" href="${url('development/')}" aria-label="Jack, number 25, defender. My development"><span class="no">25</span><span><b>Jack</b><small>Defender · U10</small></span></a>`;
-  const cur = $('.nav [aria-current]');
-  if (cur && window.matchMedia('(max-width:860px)').matches) cur.scrollIntoView({block:'nearest', inline:'center'});
+  tabBar();
+}
+
+/* Phones: a bar along the bottom with the four main sections, and More for the rest. */
+const TABS = [['hq','HQ',''],['library','Lessons','library/'],['decisions','Decide','decisions/'],['missions','Missions','missions/']];
+function tabBar() {
+  const rest = NAV.filter(n => !TABS.some(x => x[0] === n[0])), inRest = rest.some(n => n[0] === PAGE);
+  const bar = D.createElement('nav');
+  bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Sections');
+  bar.innerHTML = TABS.map(([id, label, href]) =>
+      `<a href="${url(href)}"${id === PAGE ? ' aria-current="page"' : ''}>${icon(id)}<span>${label}</span></a>`).join('')
+    + `<button type="button" class="more" aria-expanded="false" aria-controls="moresheet"${inRest ? ' data-on="1"' : ''}>${icon('more')}<span>More</span></button>
+    <div class="moresheet" id="moresheet" hidden>${rest.map(([id, label, href]) =>
+      `<a href="${url(href)}"${id === PAGE ? ' aria-current="page"' : ''}>${icon(id)}<span>${label}</span></a>`).join('')}</div>`;
+  BODY.appendChild(bar);
+  const b = $('.more', bar), sheet = $('.moresheet', bar);
+  const open = v => { sheet.hidden = !v; b.setAttribute('aria-expanded', v); };
+  b.addEventListener('click', e => { e.stopPropagation(); open(sheet.hidden); });
+  D.addEventListener('click', e => { if (!sheet.hidden && !sheet.contains(e.target)) open(false); });
+  D.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { open(false); b.focus(); } });
 }
 
 /* ---------- shared pieces ---------- */
@@ -415,17 +434,7 @@ function bindLibrary() {
   }));
 }
 
-PAGES.training = () => `${head('Training room', `Today's session`, 'About ten minutes. Pick one clip, do the steps, then talk about it.')}
-  ${READY.map((l, i) => `<section class="card session" aria-labelledby="s${i}">
-    <div class="sh"><div><div class="k">Session · Clip ${l.n}</div><h2 id="s${i}">${l.t}</h2><p class="muted" style="margin:4px 0 0">${l.cue}</p></div><span class="chip plain">About 10 min</span></div>
-    <ol class="steps3">
-      <li><a href="${url(l.href)}"><b>Watch the clip</b><small>${l.dur}, with ${['', 'one', 'two', 'three', 'four'][l.dec || 2]} pauses where you make the call.</small></a></li>
-      ${DEC.some(d => d.clip === i) ? `<li><a href="${url('decisions/#' + DEC.find(d => d.clip === i).id)}"><b>Decision Lab</b><small>The same two calls, drawn from above. Try every option.</small></a></li>` : ''}
-      <li><a href="${url('missions/#m' + MISSIONS[i].id)}"><b>Pick a mission</b><small>Choose one thing to try in your next game. Tick it after.</small></a></li>
-    </ol></section>`).join('')}
-  <section class="card panelpad"><div class="k">For the grown-up</div><h2>Talk beats clicks</h2>
-    <p class="muted" style="margin:0">One clip and a chat does more than three clips in a row. The questions to ask are on the <a href="${url('parents/')}">Parent / coach</a> page.</p></section>`;
-
+/* The Training room was folded into Player HQ's "Today's session" (user's choice); training/ now sends people to Player HQ. */
 PAGES.decisions = () => `${head('Decision Lab', 'Make the call', 'Moments from the lessons, drawn from above. Pick what you would do, then try the others to compare.')}
   <div class="lab">
     <div class="card scq" id="scq"></div>
