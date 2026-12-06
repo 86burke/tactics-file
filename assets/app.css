@@ -226,3 +226,11 @@ a.lcard:hover{border-color:var(--green);transform:translateY(-2px)}
 .pathhead h2{margin:4px 0 2px;font-size:24px}
 .pathhead .sub{margin:0 0 4px;font-weight:700;color:var(--text)}
 .pathhead .muted{margin:0;font-size:14.5px}
+
+/* Player HQ: today's session steps */
+.sess{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;counter-reset:s;max-width:46ch}
+.sess li{counter-increment:s}
+.sess a{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:center;text-decoration:none;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:rgb(0 0 0/.2)}
+.sess a::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;border:1px solid var(--green);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:14px}
+.sess a:hover{border-color:var(--green)}
+.sess b{font-size:15px}.sess small{color:var(--muted);font-size:13px}

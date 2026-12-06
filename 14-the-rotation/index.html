@@ -728,7 +728,11 @@ function tick(ts){if(!playing)return;const real=Math.max(0,Math.min(.1,(ts-lastT
     else{held=0;const a=vo.currentTime;if(Math.abs(a-curT)<1)nT=Math.max(curT,a);else needSeek=true}}
   for(const Q of QS)if(!Q.done&&curT<Q.at&&nT>=Q.at){setT(Q.at);play(false);showQuiz(Q);return}
   if(auto.checked&&i>=0&&i<CAPS.length-1&&nT>=CAPS[i].t1){setT(CAPS[i].t1-.001);play(false);parked=i;return}
-  setT(nT,true);if(curT>=END){play(false);return}audSync();requestAnimationFrame(tick)}
+  setT(nT,true);if(curT>=END){play(false);markWatched();return}audSync();requestAnimationFrame(tick)}
+/* Reaching the end of the clip marks it watched, on this device only (Player HQ uses it for the next lesson). */
+function markWatched(){const LID=document.body.dataset.lesson;if(VIDEO||!LID)return;
+  try{const K='tacticsfile:watched',w=JSON.parse(localStorage.getItem(K)||'{}')||{},d=new Date();
+    w[LID]=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');localStorage.setItem(K,JSON.stringify(w))}catch(e){}}
 function stepTo(d){let i=CAPS.findIndex(c=>curT>=c.t0&&curT<c.t1);if(i<0)i=CAPS.length-1;
   if(d<0&&curT-CAPS[i].t0>.6)d=0;i=Math.max(0,Math.min(CAPS.length-1,i+d));setT(CAPS[i].t0+.001)}
 if(!VIDEO){

@@ -341,7 +341,7 @@ function gameLog(n) {
 }
 const lessonCard = l => l.href
   ? `<a class="card lcard" href="${url(l.href)}" data-cat="${l.cat}" data-ready="1">
-      <div class="th">${l.img ? `<img src="${url(l.img)}" alt="" loading="lazy">` : `<span class="ph">${l.n}</span>`}<span class="num">Clip ${l.n}</span><span class="badge ${l.badge === 'Ready' ? 'ready' : 'new'}">${l.badge}</span></div>
+      <div class="th">${l.img ? `<img src="${url(l.img)}" alt="" loading="lazy">` : `<span class="ph">${l.n}</span>`}<span class="num">Clip ${l.n}</span>${WATCHED()[lidL(l)] ? '<span class="badge ready">Watched</span>' : ''}</div>
       <div class="bd"><span class="k cat">${l.cat} · ${l.dur}</span><h3>${l.t}</h3><p>${l.d}</p></div></a>`
   : `<div class="card lcard soon" data-cat="${l.cat}">
       <div class="th"><span class="ph">${l.n}</span><span class="num">Clip ${l.n}</span><span class="badge">Coming soon</span></div>
@@ -352,31 +352,45 @@ const head = (k, h, lede, extra) =>
 /* ---------- pages ---------- */
 const PAGES = {};
 
+/* Watched lessons (a lesson saves this when it is played to the end) and the next lesson to do. */
+const WATCHED = () => loadJ('tacticsfile:watched', {});
+const lidL = l => l.href.replace(/\/$/, '');
+const pathOf = l => PATHS.find(p => p.ids.includes(l.n));
+function nextLesson() {
+  const w = WATCHED(), n = PATH_ORDER.find(l => !w[lidL(l)]);
+  if (n) return {L: n, review: false};
+  return {L: PATH_ORDER.slice().sort((a, b) => (w[lidL(a)] < w[lidL(b)] ? -1 : w[lidL(a)] > w[lidL(b)] ? 1 : 0))[0], review: true};   // all watched: the one seen longest ago
+}
+
 PAGES.hq = () => {
-  const L = READY[0], m = MISSIONS[0];
+  const {L, review} = nextLesson(), P = pathOf(L), w = WATCHED(), li = LESSONS.indexOf(L), dec = DEC.find(d => d.clip === li);
+  const i = PATH_ORDER.indexOf(L), after = PATH_ORDER.slice(i + 1).concat(PATH_ORDER.slice(0, i)).slice(0, 3);
+  const nWatched = LESSONS.filter(l => w[lidL(l)]).length, nGames = loadJ(GL, []).length, nDec = L.dec || 2;
   return `${head('Your training ground', 'Ready to train, Jack?', 'Great players see more than just the ball.')}
   <section class="card feature" aria-labelledby="ft">
     <div class="txt">
-      <span class="chip">Updated lesson</span>
-      <div class="k" style="margin-top:18px">Clip ${L.n} · ${L.cat}</div>
+      <span class="chip">${review ? 'Time for a review' : `Today's session`}</span>
+      <div class="k" style="margin-top:18px">Pathway ${P.n} · ${P.t} · Lesson ${P.ids.indexOf(L.n) + 1} of ${P.ids.length}</div>
       <h2 id="ft">${L.t}</h2>
       <p>${L.d}</p>
-      <div class="acts"><a class="btn go" href="${url(L.href)}">${icon('play')}Start lesson</a><a class="btn" href="${url('decisions/#c1d1')}">Try a decision</a></div>
-      <div class="meta">${L.dur} · 2 decisions · Mission ${m.id}</div>
+      <ol class="sess">
+        <li><a href="${url(L.href)}"><b>Watch the clip</b><small>${L.dur} · it stops ${nDec} times for you to make the call</small></a></li>
+        ${dec ? `<li><a href="${url('decisions/#' + dec.id)}"><b>Try it in the Decision Lab</b><small>The same calls, drawn from above</small></a></li>` : ''}
+        <li><a href="#game"><b>Pick your game mission</b><small>One thing to try in your next game</small></a></li>
+      </ol>
+      <div class="acts"><a class="btn go" href="${url(L.href)}">${icon('play')}Start lesson</a><a class="btn" href="${url('library/')}">Pick a different one</a></div>
     </div>
-    <div class="pic"><img src="${url(L.img)}" alt="A frame from the lesson: the defender jockeys the attacker."><span class="chip">Defender's view</span></div>
+    ${L.img ? `<div class="pic"><img src="${url(L.img)}" alt=""><span class="chip">Clip ${L.n}</span></div>` : ''}
   </section>
   <div class="stats">
-    <div class="card stat"><span class="ic">${icon('library')}</span><span><b>${READY.length} of ${LESSONS.length}</b><small>lessons ready</small></span></div>
+    <div class="card stat"><span class="ic">${icon('library')}</span><span><b>${nWatched} of ${LESSONS.length}</b><small>lessons watched</small></span></div>
     <div class="card stat"><span class="ic">${icon('decisions')}</span><span><b>${DEC.length}</b><small>decisions to try</small></span></div>
-    <div class="card stat"><span class="ic">${icon('missions')}</span><span><b id="hqm">${ticked(m)} of ${m.items.length}</b><small>Mission ${m.id} tried</small></span></div>
+    <div class="card stat"><span class="ic">${icon('missions')}</span><span><b>${nGames}</b><small>${nGames === 1 ? 'game' : 'games'} with a mission</small></span></div>
   </div>
   <div class="two">
     <section aria-labelledby="pw">
-      <div class="row-head"><h2 id="pw">Next on your pathway</h2><a href="${url('library/')}">All lessons →</a></div>
-      <div class="card path">${LESSONS.slice(1, 4).map(l => l.href
-        ? `<a href="${url(l.href)}"><span class="n">${l.n}</span><span><b>${l.t}</b><small>Ready · ${l.dur}</small></span><span class="go" aria-hidden="true">→</span></a>`
-        : `<div class="soonitem"><span class="n">${l.n}</span><span><b>${l.t}</b><small>Coming soon</small></span></div>`).join('')}</div>
+      <div class="row-head"><h2 id="pw">Coming up</h2><a href="${url('library/')}">All lessons →</a></div>
+      <div class="card path">${after.map(l => `<a href="${url(l.href)}"><span class="n">${l.n}</span><span><b>${l.t}</b><small>${w[lidL(l)] ? 'Watched · ' : ''}${l.dur} · ${pathOf(l).t}</small></span><span class="go" aria-hidden="true">→</span></a>`).join('')}</div>
     </section>
     <section aria-label="Game-day mission">
       <div class="row-head"><h2>Game-day mission</h2><a href="${url('missions/')}">All missions →</a></div>
@@ -388,7 +402,7 @@ PAGES.hq = () => {
 PAGES.library = () => {
   return `${head('Lesson library', 'Five pathways', `${LESSONS.length} lessons in ${PATHS.length} pathways. Work through them in order, or go straight to the one you need.`)}
   ${PATHS.map(p => `<section class="pathsec" aria-labelledby="p${p.n}">
-    <div class="pathhead"><div class="k">Pathway ${p.n} · ${p.ids.length} lessons</div><h2 id="p${p.n}">${p.t}</h2>
+    <div class="pathhead"><div class="k">Pathway ${p.n} · ${p.ids.length} lessons${(n => n ? ` · ${n} watched` : '')(p.ids.filter(x => WATCHED()[lidL(byN(x))]).length)}</div><h2 id="p${p.n}">${p.t}</h2>
       <p class="sub">${p.sub}</p><p class="muted">${p.d}</p></div>
     <div class="lib">${p.ids.map(n => lessonCard(byN(n))).join('')}</div></section>`).join('')}`;
 };
