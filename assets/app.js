@@ -1,7 +1,7 @@
 /* Tactics File site script.
    Builds the shared menu and fills each page from the data below.
    No network calls, no tracking. The only thing stored is the game-day checklist ticks,
-   under the same localStorage keys the lessons use, so ticks match in both places. */
+   under the same localStorage names the lessons use, so ticks match in both places. */
 (function () {
 'use strict';
 const D = document, BODY = D.body, PAGE = BODY.dataset.page || '', BASE = BODY.dataset.base || '';
@@ -45,63 +45,63 @@ const LESSONS = [
 const READY = LESSONS.filter(l => l.href);
 
 const MISSIONS = [
-  {id:'01', lesson:0, key:`jack-mission-Clip 1: Don't Dive In (v5)`, title:`Be a cat, not a dog`,
+  {id:'01', lesson:0, key:'tacticsfile:mission:01-dont-dive-in', old:'jack-mission-Clip 1:', title:`Be a cat, not a dog`,
    recap:`Dogs charge in. Cats get close, wait, then pounce.`,
    ask:`Did you make it harder for your man to attack, even when you didn’t win the ball?`,
    items:[`Close down an attacker without diving in`,`Send an attacker toward the sideline`,`Wait for the bad touch before you tackle`,`Beaten? Sprint back goal-side`]},
-  {id:'02', lesson:1, key:`jack-mission-Clip 2: How Close to Stand (v2)`, title:`Rubber band`,
+  {id:'02', lesson:1, key:'tacticsfile:mission:02-how-close-to-stand', old:'jack-mission-Clip 2:', title:`Rubber band`,
    recap:`Ball far: 3 big steps. Ball close: 1 big step. Pass coming: get tight.`,
    ask:`Did your man have to pass backward because you were tight on him?`,
    items:[`Stay goal-side of your man`,`Change your distance as the ball moves`,`Get tight before the pass arrives`,`Make your man pass backward at least once`]},
-  {id:'03', lesson:2, key:`jack-mission-Clip 3: Ball and man (v2)`, title:`Pistols up`,
+  {id:'03', lesson:2, key:'tacticsfile:mission:03-ball-and-man', old:'jack-mission-Clip 3:', title:`Pistols up`,
    recap:`Point one finger at the ball and one at your man. Can’t see both? Step back.`,
    ask:`Did you check your shoulder and find your man before he could sneak behind you?`,
    items:[`Point at the ball and your man`,`Check your shoulder every few seconds`,`Never turn your back on your man`,`Attack the cross before he does`]},
-  {id:'04', lesson:3, key:`jack-mission-Clip 4: Cover your partner (v2)`, title:`Cover your partner`,
+  {id:'04', lesson:3, key:'tacticsfile:mission:04-cover-your-partner', old:'jack-mission-Clip 4:', title:`Cover your partner`,
    recap:`Take away his pass so you know what he’ll do. Then be there to stop the shot.`,
    ask:`Did you shift over when your partner stepped up, and take away the pass first?`,
    items:[`Shift when your partner steps up`,`Take away the pass first`,`Block shots side-on`,`Talk to your partner`]},
-  {id:'05', lesson:4, key:`jack-mission-Clip 5: Corners are alive (v2)`, title:`Corners are alive`,
+  {id:'05', lesson:4, key:'tacticsfile:mission:05-corners-are-alive', old:'jack-mission-Clip 5:', title:`Corners are alive`,
    recap:`Keep moving on corners. If someone runs across you, call a teammate and follow the danger.`,
    ask:`Did you call out a run and follow the dangerous runner on a corner?`,
    items:[`Move on every corner`,`Call out a run you see`,`Follow the dangerous runner`,`Clear it high and wide`]},
-  {id:'6A', lesson:5, key:`jack-mission-Clip 6A: Goal kicks: read and pick (v2)`, title:`Read, then pick`,
+  {id:'6A', lesson:5, key:'tacticsfile:mission:06a-goal-kicks-read-and-pick', old:'jack-mission-Clip 6A:', title:`Read, then pick`,
    recap:`Scan far to near before you stand up.`,
    ask:`Did you scan far to near and decide before you stood up?`,
    items:[`Scan far to near on every goal kick`,`Decide before you stand up`,`Never play the keeper with a rusher waiting`,`Spot when the middle is open`]},
-  {id:'6B', lesson:6, key:`jack-mission-Clip 6B: After the kick (v2)`, title:`Out wide`,
+  {id:'6B', lesson:6, key:'tacticsfile:mission:06b-after-the-kick', old:'jack-mission-Clip 6B:', title:`Out wide`,
    recap:`See the field before the ball gets to you.`,
    ask:`Did you stand sideways and sprint wide after you passed?`,
    items:[`Stand sideways when you receive`,`One touch when pressed`,`Sprint wide right after you pass`,`Clear it in our box`]},
-  {id:'07', lesson:7, key:`jack-mission-Clip 7: High and wide (v2)`, title:`High and wide`,
+  {id:'07', lesson:7, key:'tacticsfile:mission:07-high-and-wide', old:'jack-mission-Clip 7:', title:`High and wide`,
    recap:`Our ball: get high and wide. Make the field big.`,
    ask:`Did your defender have to follow you out wide?`,
    items:[`Touch the chalk when we have the ball`,`Stay level with their last defender`,`Count how often your man follows you`,`Run at your defender when you have space`]},
-  {id:'08', lesson:8, key:`jack-mission-Clip 8: Track back (v2)`, title:`Switch on`,
+  {id:'08', lesson:8, key:'tacticsfile:mission:08-track-back', old:'jack-mission-Clip 8:', title:`Switch on`,
    recap:`Their ball: sprint back. Our ball: go again.`,
    ask:`Did you sprint back the second we lost the ball?`,
    items:[`Sprint back the second we lose it`,`Stop level with the ball`,`Track your man, not the ball`,`Sprint back up when we win it`]},
-  {id:'09', lesson:9, key:`jack-mission-Clip 9: Check and turn (v2)`, title:`Check and turn`,
+  {id:'09', lesson:9, key:'tacticsfile:mission:09-check-and-turn', old:'jack-mission-Clip 9:', title:`Check and turn`,
    recap:`Make space before the ball comes.`,
    ask:`Did you take your man deep, then check back to get open?`,
    items:[`Walk your man away before you check`,`Sprint toward the ball to get open`,`Open your body to the line`,`First touch forward`]},
-  {id:'10', lesson:10, key:`jack-mission-Clip 10: End line or inside (v2)`, title:`Pick the door`,
+  {id:'10', lesson:10, key:'tacticsfile:mission:10-end-line-or-inside', old:'jack-mission-Clip 10:', title:`Pick the door`,
    recap:`Read where your defender stands, then take the open door.`,
    ask:`Did you look where your defender was standing and take the open door?`,
    items:[`Look where your defender stands before you dribble`,`Take the open door`,`Get to the end line once`,`Cut it back on the ground`]},
-  {id:'11', lesson:11, key:`jack-mission-Clip 11: Back-post run (v2)`, title:`Back post`,
+  {id:'11', lesson:11, key:'tacticsfile:mission:11-back-post-run', old:'jack-mission-Clip 11:', title:`Back post`,
    recap:`Ball on the other wing? Get to the back post.`,
    ask:`Did you get to the back post when the ball was on the other wing?`,
    items:[`Come inside when the ball is on the other wing`,`Get to the back post once`,`Arrive late and fast`,`Stay out of your defender’s sight`]},
-  {id:'12', lesson:12, key:`jack-mission-Clip 12: Pass and Move (v2)`, title:`Pass and move`,
+  {id:'12', lesson:12, key:'tacticsfile:mission:12-pass-and-move', old:'jack-mission-Clip 12:', title:`Pass and move`,
    recap:`Every time you pass, move.`,
    ask:`How many give-and-goes did you play?`,
    items:[`Take 3 steps after every pass`,`Move where the passer can see you`,`First touch forward when it comes back`,`Count your give-and-goes`]},
-  {id:'13', lesson:13, key:`jack-mission-Clip 13: Get Open (v2)`, title:`Get open`,
+  {id:'13', lesson:13, key:'tacticsfile:mission:13-get-open', old:'jack-mission-Clip 13:', title:`Get open`,
    recap:`Get out of the shadow.`,
    ask:`How many times did you step out of a shadow?`,
    items:[`Can I see his eyes? Ask before every pass`,`Step out of the shadow`,`Call for it: “Here!”`,`Stand side-on to receive`]},
-  {id:'14', lesson:14, key:`jack-mission-Clip 14: The Rotation (v2)`, title:`The rotation`,
+  {id:'14', lesson:14, key:'tacticsfile:mission:14-the-rotation', old:'jack-mission-Clip 14:', title:`The rotation`,
    recap:`Move, fill, cover.`,
    ask:`Which rotation did you use most?`,
    items:[`Call out who’s back every time we have it`,`Fill the space when a teammate drops`,`Go back when you’re stuck`,`Which rotation did you use most?`]}
@@ -169,8 +169,26 @@ const I = {
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const LOGO = `<svg viewBox="33 11 202 126" aria-hidden="true" fill="none" stroke="#a5f34d" stroke-linecap="round" stroke-linejoin="round"><path d="M41 129V40h60l24-21h102v110z" stroke-width="7"/><rect x="68" y="56" width="130" height="54" stroke-width="2.5"/><path d="M133 56v54" stroke-width="2.5"/><circle cx="133" cy="83" r="11" stroke-width="2.5"/><path d="M82 100l28-21 18 19 54-34M166 64h17v16" stroke-width="5"/><circle cx="82" cy="100" r="5.5" fill="#a5f34d" stroke="none"/></svg>`;
 
-function load(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } }
+/* Mission ticks are saved under the lesson's folder name (the lessons use the same name). They used to be saved
+   under the lesson's title, version included, so the first read carries over ticks saved under any old title. */
+const OLD = {};
+function load(key) {
+  try {
+    const v = localStorage.getItem(key);
+    if (v == null && OLD[key]) {
+      const st = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(OLD[key])) { const o = JSON.parse(localStorage.getItem(k) || '{}') || {}; for (const j in o) if (o[j]) st[j] = true; }
+      }
+      if (Object.keys(st).length) save(key, st);
+      return st;
+    }
+    return JSON.parse(v || '{}') || {};
+  } catch (e) { return {}; }
+}
 function save(key, st) { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} }
+MISSIONS.forEach(m => { OLD[m.key] = m.old; });
 const ticked = m => { const st = load(m.key); return m.items.filter((_, j) => st[j]).length; };
 
 /* ---------- shell ---------- */

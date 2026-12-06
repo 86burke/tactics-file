@@ -23,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,Inter,s
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-lesson="06b-after-the-kick">
 
 <style>
 /* Site bar: a way back to the Tactics File site. Hidden when the lesson is opened as a file. */
@@ -755,7 +755,14 @@ if(!VIDEO){
     if(e.code==='Space'){e.preventDefault();play(!playing)}else if(e.key==='ArrowRight')stepTo(1);else if(e.key==='ArrowLeft')stepTo(-1)});
 }
 const misEl=document.getElementById('mission');
-if(misEl&&CLIP.mission){const KEY='jack-mission-'+document.title;let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+/* Ticks are saved under the lesson's folder name, which never changes (the site reads the same name).
+   They used to be saved under the page title, version included ("jack-mission-Clip 3: ... (v2)"), so a new version
+   lost them. The first time, ticks saved under any old title of this clip are carried over (old ones are kept). */
+if(misEl&&CLIP.mission){const LID=document.body.dataset.lesson,KEY=LID?'tacticsfile:mission:'+LID:'jack-mission-'+document.title;let st={};
+  try{if(LID&&localStorage.getItem(KEY)==null){const pre='jack-mission-'+document.title.split(':')[0]+':';
+      for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre)){const o=JSON.parse(localStorage.getItem(k)||'{}')||{};for(const j in o)if(o[j])st[j]=true}}
+      if(Object.keys(st).length)localStorage.setItem(KEY,JSON.stringify(st))}
+    else st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   const draw=()=>{const n=CLIP.mission.filter((m,i)=>st[i]).length;misEl.querySelector('.n').textContent=n+' of '+CLIP.mission.length+' done';
     misEl.querySelector('ul').innerHTML=CLIP.mission.map((m,i)=>`<li><label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}> ${m}</label></li>`).join('')};
   misEl.onchange=e=>{const i=e.target.dataset.i;if(i==null)return;st[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}draw()};draw()}
