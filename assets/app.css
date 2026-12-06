@@ -156,6 +156,7 @@ a.lcard:hover{border-color:var(--green);transform:translateY(-2px)}
 .fb.wrong{border-left-color:var(--red)}
 .labnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
 .dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}.dots i.on{background:var(--green)}
+.labnav select{flex:1 1 160px;min-width:0;min-height:44px;padding:8px 10px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit;font-size:14px}
 .note{color:var(--dim);font-size:12.5px;margin:14px 0 0}
 
 /* ---------- development / parents ---------- */

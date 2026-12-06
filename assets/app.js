@@ -171,7 +171,188 @@ const DEC = [
    p:[[118,188,'r',7],[250,118,'r',10],[70,92,'t',11],[240,316,'t',1]], ball:[188,151], jack:[134,218], arr:[[238,124,130,182,'w']],
    o:[[`A · Wait behind him`,0,`Safe, but you missed your chance. The pass was slow enough to win.`,[134,218],[]],
       [`B · Step in front and take it`,1,`Yes! Go around him, not through his back, and take the ball.`,[160,166],[[152,158,80,104,'g']],[],[172,208]],
-      [`C · Back off`,0,`Backing off gives him time to turn and face you.`,[140,268],[[126,202,152,240,'r']]]]}
+      [`C · Back off`,0,`Backing off gives him time to turn and face you.`,[140,268],[[126,202,152,240,'r']]]]},
+  /* ---- Clips 3-14: positions in the lessons' pitch units (converted on load), words from the lessons ---- */
+  {id:'c3d1', clip:2, n:1, f:{k:'big', goal:'your'}, q:`You can only see the ball. What do you do?`,
+   sit:`#10 has the ball on the far side. Your man, #7, tries to sneak behind you. You can only see the ball.`,
+   p:[[29.9,13.6,'t',4],[22,22,'t',1],[21,12.5,'t',6],[14,4.2,'t',11],[6,10,'r',7],[20,10,'r',9],[32.6,11.4,'r',10]], ball:[31.6,12.4], jack:[14.4,14.7], arr:[[6.6,11,9.6,16.6,'w']],
+   o:[[`Keep watching the ball`,0,`Then he sneaks behind you, like in the wrong way.`,[14.4,14.7],[[6.6,11,10.4,18.6,'r']],[[7.5,20.6,'Free behind you']]],
+      [`Step back and open up`,1,`Right! Now you can see the ball and your man.`,[12.1,18.4],[],[[19.5,17.6,'Ball and man']]],
+      [`Run to the ball`,0,`That leaves your man totally free.`,[27.6,12.2],[[6.6,11,10.4,18.6,'r']],[[7.5,20.6,'Your man is free']]]]},
+  {id:'c3d2', clip:2, n:2, f:{k:'big', goal:'your'}, q:`The cross is coming to the back post. Now what?`,
+   sit:`You stepped back and opened up, so you see the ball and your man. The cross is coming to the back post.`,
+   p:[[30.4,14.6,'t',4],[22,22,'t',1],[21.6,16.6,'t',6],[13.4,7.1,'t',11],[9.6,17.4,'r',7],[20.2,14.4,'r',9],[33.2,12.8,'r',10]], ball:[17.2,18.1], jack:[12.1,18.4], arr:[[32.4,13.2,17.8,18,'w']],
+   o:[[`Wait for him to head it`,0,`Waiting lets him win it. Get there first.`,[12.1,18.4],[[10.4,18.2,19.6,21.2,'r']],[[7,21.8,'Free header']]],
+      [`Attack the ball first`,1,`Yes! Get there first and clear it high and wide.`,[13.6,17.8],[[13.8,17,5,9,'g']],[[5.8,7.4,'High and wide']]],
+      [`Back off to the goal line`,0,`Backing off gives him a free header.`,[14.6,22.4],[[10.4,18.2,19.6,21.2,'r']],[[7,21.8,'Free header']]]]},
+  {id:'c4d1', clip:3, n:1, f:{k:'big', goal:'your'}, q:`Your partner steps up to #11. Where do you go?`,
+   sit:`#4, your partner, steps up to #11. You're near #7.`,
+   p:[[26,13,'t',4],[22,22,'t',1],[21,11.5,'t',6],[12,4.1,'t',11],[31,5.1,'r',11],[20,9,'r',9],[20,3.1,'r',10],[9,10,'r',7]], ball:[30.4,6.3], jack:[10.6,12], arr:[[26.4,12.4,28.4,11,'w']],
+   o:[[`Stay flat on #7`,0,`That leaves a huge gap if #11 gets past.`,[10.6,12],[[30.2,6.6,21,14.6,'r']],[[17,16.4,'Huge gap']]],
+      [`Shift over and split the space`,1,`Right! Halfway, so you can help either way.`,[14.4,13.4],[],[[19.6,16.4,'Halfway']]],
+      [`Run to help #4`,0,`Then #7 is left free.`,[23.4,13.6],[[30,6.6,10,9.4,'r',20,4.6]],[[8.6,7.6,'#7 is free']]]]},
+  {id:'c4d2', clip:3, n:2, f:{k:'big', goal:'your'}, q:`#11 is past your partner. First step?`,
+   sit:`You split the space. #11 got past #4 and is coming in. #7 is out on your side.`,
+   p:[[30.1,10.6,'t',4],[22,22,'t',1],[21,11.7,'t',6],[12,4.7,'t',11],[27.9,11.9,'r',11],[20,9.2,'r',9],[19.6,3.7,'r',10],[10,11.9,'r',7]], ball:[27.2,12.9], jack:[15.6,13.8], arr:[[27.4,13.4,25,15.6,'w']],
+   o:[[`Run straight at #11`,0,`Then he just passes to #7. That’s the wrong way.`,[25.2,13.8],[[26.8,12.6,11,12.4,'r',19,16]],[[10,9.2,'#7 is free']]],
+      [`Step into the passing lane`,1,`Yes! Take away the pass, then close him down.`,[17.8,12.8],[],[[13,16.6,'Lane closed']]],
+      [`Stay with #7`,0,`Then he walks in and shoots.`,[12,13.6],[[27,13.6,22.8,20.2,'r']],[[28.2,21,'Free shot']]]]},
+  {id:'c5d1', clip:4, n:1, f:{k:'big', goal:'your'}, q:`Someone runs right across you on a corner. What do you do?`,
+   sit:`Corner to them. You're marking #7. #11 runs right across you, toward the near post.`,
+   p:[[19.6,21,'t',4],[22,22.6,'t',1],[30,18,'t',6],[22,12,'t',11],[18.3,15.2,'r',11],[24.4,14.6,'r',7],[16.4,18.4,'r',9],[41.4,24.6,'r',10]], ball:[40.4,23], jack:[23.4,17.4], arr:[[19,15.8,26.4,19.6,'w']],
+   o:[[`Stay with #7`,0,`Then #11 is free at the near post.`,[23.4,17.4],[[19,15.8,27.6,20.4,'r']],[[31,22,'#11 free']]],
+      [`Call #6 and follow #11`,1,`Right! See it, say it, follow it.`,[25.8,19.6],[[29.4,17.6,25.4,15.4,'g']],[[33,15.2,'#6 takes #7']]],
+      [`Run to the near post and stand`,0,`Standing still again. Follow the runner.`,[26.4,21.8],[[19,15.8,25.2,19.4,'r']],[[10.5,16.4,'Nobody follows him']]]]},
+  {id:'c5d2', clip:4, n:2, f:{k:'big', goal:'your'}, q:`The corner is coming to the near post. Now what?`,
+   sit:`You called #6 and followed #11 to the near post. Here comes the corner.`,
+   p:[[19.6,21,'t',4],[22,22.6,'t',1],[24.6,17.4,'t',6],[22,12,'t',11],[27.2,19.2,'r',11],[22.4,15.2,'r',7],[16.4,18.4,'r',9],[41.4,24.6,'r',10]], ball:[33.4,20.2], jack:[29.4,21.4], arr:[[40.2,22.8,34.4,20.4,'w']],
+   o:[[`Let it drop`,0,`Then he gets to it first.`,[29.4,21.4],[[26.6,19.8,23,22.6,'r']],[[34.6,17.2,'He gets there first']]],
+      [`Attack it: clear it high and wide`,1,`Yes! Get there first. High and wide.`,[31.4,20.4],[[31.8,19.4,38.6,10.4,'g']],[[37.6,8.8,'High and wide']]],
+      [`Duck out of the way`,0,`That gives him a free header.`,[31,23],[[26.6,19.8,23,22.6,'r']],[[34.6,17.2,'Free header']]]]},
+  {id:'c6ad1', clip:5, n:1, f:{k:'big', goal:'your'}, q:`#9 is hanging in space, not lined up on the keeper. Your pick?`,
+   sit:`Our goal kick, and you're taking it. #9 is just hanging in space, not lined up on the keeper.`,
+   p:[[27,21.4,'t',4],[22,22.8,'t',1],[8,-1,'t',8],[22,-2,'t',6],[36,-1,'t',7],[22,6,'r',9],[12,4,'r',7],[31,9.6,'r',11],[22,-5,'r',10],[10,-3,'r',8],[34.4,-3.6,'r',5]], ball:[18.4,21.2], jack:[17,22.4], arr:[],
+   o:[[`Keeper`,1,`Right! He’s safe, and he has time to look.`,[17,22.4],[[18.8,21,21,22,'g']],[[23,19.2,'Safe, time to look']]],
+      [`Across to #4`,0,`#11 is close by. The keeper is the safer pick here.`,[17,22.4],[[19,21.2,25.8,21.2,'r'],[30.8,10.6,27.8,19.4,'r']],[[34.5,15.4,'#11 is close by']]],
+      [`Long`,0,`Long is a 50/50. The keeper is safe and keeps the ball.`,[17,22.4],[[18,20.4,9.2,0,'r',8,12]],[[15.5,1.4,'50/50']]]]},
+  {id:'c6ad2', clip:5, n:2, jn:1, f:{k:'big', goal:'your'}, q:`You’re the keeper. Both defenders are covered. Your pick?`,
+   sit:`Jack passed to you and sprinted wide. You're the keeper. Jack and #4 are both covered. Look at the middle.`,
+   p:[[10.8,16.4,'t',25],[33.4,16.4,'t',4],[8,-1,'t',8],[22,-2,'t',6],[36,-1,'t',7],[22,8.6,'r',9],[11.6,13,'r',7],[32.8,13.2,'r',11],[22,-5,'r',10],[13.4,-2,'r',8],[34.4,-3.6,'r',5]], ball:[21,21.6], jack:[22,22.8], arr:[],
+   o:[[`Force it to #4`,0,`#11 is waiting to steal it.`,[22,22.8],[[22.8,21.8,32.4,17.2,'r']],[[38,12.4,'#11 steals it']]],
+      [`Long to #8`,1,`Yes! They left the middle open.`,[22,22.8],[[21.4,21.4,8.8,0,'g',14,10]],[[16.2,6.2,'Middle open']]],
+      [`Back to Jack`,0,`#7 is right on him.`,[22,22.8],[[21,21.8,12,17,'r']],[[6.6,10.4,'#7 on him']]]]},
+  {id:'c6ad3', clip:5, n:3, f:{k:'big', goal:'your'}, q:`#9 is lined up on the keeper. Your pick?`,
+   sit:`Our goal kick again, and you're taking it. This time #9 is lined up on the keeper.`,
+   p:[[27,21.4,'t',4],[22,22.8,'t',1],[8,-1,'t',8],[22,-2,'t',6],[36,-1,'t',7],[22,12.4,'r',9],[14,5,'r',7],[30,5,'r',11],[22,-5,'r',10],[10.4,-3.2,'r',8],[34,-3.6,'r',5]], ball:[18.4,21.2], jack:[17,22.4], arr:[],
+   o:[[`Keeper`,0,`That’s the trap. #9 rushes him.`,[17,22.4],[[18.8,21,21,22,'r'],[22,13.6,22,20.6,'r']],[[27.4,15.6,'#9 rushes him']]],
+      [`Across to #4`,1,`Right! Into the space in front of him.`,[17,22.4],[[19,21,31,17.8,'g'],[27.6,20.6,31.2,18.4,'w']],[[32,15.4,'Into the space']]],
+      [`Long`,0,`Not wrong, but #4 is open. Keep the ball.`,[17,22.4],[[18,20.4,9.2,0,'r',8,12]],[[30.6,18,'#4 is open']]]]},
+  {id:'c6ad4', clip:5, n:4, f:{k:'big', goal:'your'}, q:`Three of them wait on the edge of the box. Your pick?`,
+   sit:`Our goal kick, and you're taking it. Three of them wait on the edge of the box.`,
+   p:[[27,21.4,'t',4],[22,22.8,'t',1],[8,-1,'t',8],[22,-2,'t',6],[36,-1,'t',7],[22,12.6,'r',9],[13,12.8,'r',7],[31,12.8,'r',11],[22,-5,'r',10],[33.6,-3.2,'r',8]], ball:[18.4,21.2], jack:[17,22.4], arr:[],
+   o:[[`Keeper`,0,`All 3 rush at once. That’s their plan.`,[17,22.4],[[18.8,21,21,22,'r'],[22,13.8,22,20.4,'r'],[13.8,13.8,19.4,20.6,'r']],[[29,16.6,'All 3 rush at once']]],
+      [`Across to #4`,0,`#11 is waiting for that pass.`,[17,22.4],[[19,21.2,25.8,21.2,'r'],[30.6,14,28,19.6,'r']],[[35.4,16.4,'#11 is waiting']]],
+      [`Set up normal, then over the top`,1,`Yes! Sell it, then drive it long. Their 3 are stuck.`,[17,22.4],[[18,20.4,9.2,0,'g',10,12]],[[15.6,6.4,'Over the top']]]]},
+  {id:'c6bd1', clip:6, n:1, f:{k:'big', goal:'your'}, q:`#7 is sprinting at you as the pass arrives. What do you do?`,
+   sit:`The keeper passes out to you. #7 is sprinting at you, and the ball is still rolling.`,
+   p:[[22,22.8,'t',1],[33.4,16.4,'t',4],[8,-1,'t',8],[22,-2,'t',6],[36,-1,'t',7],[19,13,'r',9],[12,13.4,'r',7],[31.6,12.6,'r',11],[22,-5,'r',10],[10.6,-3.4,'r',8],[34.4,-3.6,'r',5]], ball:[13.4,18], jack:[10.8,16.4], arr:[[21,22.2,14.2,18.4,'w']],
+   o:[[`Take a touch`,0,`No time. He steals it.`,[11.6,17.2],[[12.4,14.6,12.4,16.4,'r']],[[6.2,20.4,'He steals it']]],
+      [`One touch, back or wide`,1,`Right! Move it before he gets there.`,[10.8,16.4],[[13.4,18.6,20.6,22.2,'g'],[11,15.2,4.4,5.4,'g']],[[5.4,3.8,'Wide']]],
+      [`Dribble`,0,`Straight into him, in our own box.`,[12.8,16.2],[[12.4,14.6,15.8,20,'r']],[[19.2,19.6,'Lost in our box']]]]},
+  {id:'c6bd2', clip:6, n:2, f:{k:'big', goal:'your'}, q:`How should you stand to get the pass?`,
+   sit:`The keeper is passing to you. #7 is up the field, ready to press.`,
+   p:[[22,22.8,'t',1],[33.4,16.4,'t',4],[8,-1,'t',8],[22,-2,'t',6],[36,-1,'t',7],[19,13,'r',9],[14.2,9.8,'r',7],[31.6,12.6,'r',11],[22,-5,'r',10],[10.6,-3.4,'r',8],[34.4,-3.6,'r',5]], ball:[15,19.1], jack:[11.6,17.2], arr:[[21,22.2,15.8,19.6,'w']],
+   o:[[`Face the keeper`,0,`Then you can’t see #7 coming.`,[11.6,17.2],[[12.8,18,16,20,'w'],[14,11,12.8,15.4,'r']],[[6,11.8,'Can’t see #7']]],
+      [`Stand sideways`,1,`Yes! You see the keeper and the whole field.`,[11.6,17.2],[[12.8,18,16,20,'g'],[11.4,15.8,10.6,11,'g']],[[5.4,12.4,'Sees both']]],
+      [`Face the field`,0,`Then you can’t see the pass coming.`,[11.6,17.2],[[11.4,15.8,10.6,11,'w'],[15,19.1,12.8,18,'r']],[[19.2,16.6,'Can’t see the pass']]]]},
+  {id:'c6bd3', clip:6, n:3, f:{k:'big', goal:'your'}, q:`You just passed to the keeper. Where do you go?`,
+   sit:`You tapped it back to the keeper and only jogged. The keeper has nobody to pass to.`,
+   p:[[22,22.8,'t',1],[33.4,16.4,'t',4],[8,-1,'t',8],[22,-2,'t',6],[36,-1,'t',7],[19.1,13.2,'r',9],[16.2,15,'r',7],[31.6,12.6,'r',11],[22,-5,'r',10],[10.6,-3.4,'r',8],[34.4,-3.6,'r',5]], ball:[21,22.2], jack:[15,20.6], arr:[],
+   o:[[`Wait in the box`,0,`#7 sits in the passing lane.`,[15,20.6],[],[[11,12.6,'#7 in the lane']]],
+      [`Sprint wide right away`,1,`Right! Give the keeper a pass.`,[6.4,17],[[21,22,7.6,17.6,'g']],[[6.4,13.6,'Open']]],
+      [`Stand by the keeper`,0,`Too close. Easy for them to press.`,[19,22.4],[[16.8,15.8,18.8,20.4,'r']],[[11,19.6,'Easy to press']]]]},
+  {id:'c6bd4', clip:6, n:4, f:{k:'big', goal:'your'}, q:`Ball in our box, #7 closing, nobody open. What now?`,
+   sit:`You have the ball in our box. #7 is closing, nobody is open, and our goal is right behind you.`,
+   p:[[22,22.8,'t',1],[33.4,16.4,'t',4],[8,-1,'t',8],[22,-2,'t',6],[36,-1,'t',7],[17,15,'r',9],[12.2,14,'r',7],[31.6,12.6,'r',11],[22,-5,'r',10],[11,0.4,'r',8],[34.4,-3.6,'r',5]], ball:[12.4,17.8], jack:[11.2,16.8], arr:[],
+   o:[[`Dribble past him`,0,`Lose it there and it’s a goal.`,[14.4,16.6],[[12.8,15,20.2,22,'r']],[[25,19.2,'Goal for them']]],
+      [`Clear it high and wide`,1,`Yes! No tricks in our box.`,[11.2,16.8],[[11,15.4,4,5,'g']],[[8.4,3.4,'High and wide']]],
+      [`Pass back across the box`,0,`The most dangerous pass in soccer.`,[11.2,16.8],[[13,17.8,30,17.8,'r']],[[27,15.6,'Most dangerous pass']]]]},
+  {id:'c7d1', clip:7, n:1, f:{k:'big', goal:'their'}, q:`We just won the ball. Where do you go?`,
+   sit:`#6 just won the ball for us.`,
+   p:[[22,-4,'t',6],[22,11,'t',9],[6,6,'t',7],[36,8,'r',2],[26,9,'r',4],[18,9,'r',5],[10,8,'r',3],[22,3,'r',8],[22,22.4,'r',1]], ball:[22.8,-2.8], jack:[38.5,4], arr:[],
+   o:[[`Come to the ball`,0,`Then everyone crowds in. Nowhere to pass.`,[27.4,-1],[[36,7,30,1.4,'r']],[[33,-4,'Crowded']]],
+      [`High and wide`,1,`Right! Make the field big.`,[40,7],[[23.4,-3.6,39,6,'g']],[[35.4,1.6,'Room to run']]],
+      [`Stay where you are`,0,`Then nobody is wide.`,[38.5,4],[],[[33.2,0.2,'Nobody is wide']]]]},
+  {id:'c7d2', clip:7, n:2, f:{k:'big', goal:'their'}, q:`You get the ball wide, with space. What now?`,
+   sit:`You went high and wide, and got the ball with space. #2 is in front of you.`,
+   p:[[22,-0.4,'t',6],[22,11.2,'t',9],[6,6.5,'t',7],[35.8,10.4,'r',2],[26,9.2,'r',4],[18,9.2,'r',5],[10,8.2,'r',3],[23.4,2,'r',8],[22,22.4,'r',1]], ball:[40.2,9], jack:[40.1,7.6], arr:[],
+   o:[[`Stop and wait`,0,`He closes you down.`,[40.1,7.6],[[36.6,10,38.6,8.8,'r']],[[33,13.4,'He closes you down']]],
+      [`Run at #2`,1,`Yes! Attack while you have space.`,[39,13],[],[[33.4,16,'Attack the space']]],
+      [`Pass straight back`,0,`That wastes the space you made.`,[40.1,7.6],[[39.4,6.6,23.2,0.4,'r']],[[31.5,-1.2,'Space wasted']]]]},
+  {id:'c8d1', clip:8, n:1, f:{k:'big', goal:'your'}, q:`We just lost the ball. What do you do?`,
+   sit:`We just lost the ball. #8 has it. #2 is your man.`,
+   p:[[8,14,'t',5],[21,14,'t',4],[15.4,-6.4,'t',6],[22,22,'t',1],[6.8,-9.6,'r',2],[7,3.3,'r',7],[17.2,-4.4,'r',8],[20,10,'r',9]], ball:[17.8,-3.4], jack:[4,-12], arr:[[7,-8.6,6.4,-2.6,'w']],
+   o:[[`Watch`,0,`Then #2 runs free down your side.`,[4,-12],[[6.8,-8.4,4,6.4,'r']],[[11.2,7.4,'#2 runs free']]],
+      [`Sprint back right away`,1,`Right! Switch on and sprint.`,[4.4,-5.4],[],[[12,-2.6,'Switch on, sprint']]],
+      [`Walk back`,0,`Too slow. He’s already gone.`,[3.4,-10.4],[[6.8,-8.4,4.6,5.4,'r']],[[11.8,0.6,'He’s already gone']]]]},
+  {id:'c8d2', clip:8, n:2, f:{k:'big', goal:'your'}, q:`You’re on your way back. How far do you go?`,
+   sit:`You're on your way back. #7 has the ball, and #2 is running down your side.`,
+   p:[[7.9,12.7,'t',5],[21,14,'t',4],[16.4,-4.2,'t',6],[22,22,'t',1],[4.1,6,'r',2],[7.2,5.8,'r',7],[18.8,-2.8,'r',8],[20,10.3,'r',9]], ball:[7.8,7], jack:[5.3,3.3], arr:[],
+   o:[[`All the way into our box`,0,`Too deep. Nobody is there to start our attack.`,[12,17],[],[[17,20.4,'Too deep']]],
+      [`Level with the ball`,1,`Yes! Goal-side of your man, level with the ball.`,[5,9],[],[[12.6,10,'Level with the ball']]],
+      [`Stay up top`,0,`Then #2 runs free again.`,[5.4,-2],[[4.4,7.2,4.4,14,'r']],[[11.6,16.6,'#2 runs free']]]]},
+  {id:'c9d1', clip:9, n:1, f:{k:'big', goal:'their'}, q:`#2 is tight on your back. What do you do?`,
+   sit:`#5 has the ball. #2 is tight on your back.`,
+   p:[[35,-10,'t',5],[24,-6,'t',6],[22,10,'t',9],[35.6,1.6,'r',2],[31,-5,'r',7],[26,9,'r',4],[18,9,'r',5]], ball:[35.6,-8.6], jack:[39,0], arr:[],
+   o:[[`Stand still and ask for it`,0,`He just steps in front and steals it.`,[39,0],[[35.8,-8,38.2,-1.6,'w'],[36.4,0.8,37.8,-1.2,'r']],[[31.6,2.8,'He steals it']]],
+      [`Take him deep, then check back`,1,`Right! Make space before the ball comes.`,[37.6,-1.4],[[36.2,2.6,38.4,6.4,'w']],[[31.6,4.4,'3 steps of space']],[41,6]],
+      [`Run away from the ball`,0,`Then nobody can pass to you.`,[40.4,9],[],[[33.4,6.8,'Too far to pass to']]]]},
+  {id:'c9d2', clip:9, n:2, f:{k:'big', goal:'their'}, q:`The pass is coming and you’re open. First touch?`,
+   sit:`You took #2 deep and checked back. The pass is coming, and you're open.`,
+   p:[[35,-9.8,'t',5],[24.2,-5.5,'t',6],[22.2,10.2,'t',9],[35.6,2.4,'r',2],[33,-7,'r',7],[26,9,'r',4],[18,9,'r',5]], ball:[37,-3.6], jack:[37.9,-0.6], arr:[[35.4,-8.8,36.8,-4.6,'w']],
+   o:[[`Stop it dead`,0,`He closes you down.`,[37.9,-0.6],[[36.4,1.6,37.2,0.4,'r']],[[29.8,4.6,'He closes you down']]],
+      [`First touch up the line`,1,`Yes! You’re already past him.`,[40,4.6],[],[[33.6,6.4,'Already past him']],[40.4,0.4]],
+      [`Touch it back`,0,`That goes backward.`,[37.9,-0.6],[[37,-2.4,35.6,-8.6,'r']],[[30,0.6,'That goes backward']]]]},
+  {id:'c10d1', clip:10, n:1, f:{k:'big', goal:'their'}, q:`#2 is on your inside. Which way?`,
+   sit:`You have the ball on the wing. #2 is on your inside.`,
+   p:[[22,13.9,'t',9],[27.4,9,'t',8],[36,11.6,'r',2],[23.6,16.2,'r',4],[16.1,15.3,'r',5],[22,22.4,'r',1]], ball:[38.4,10.4], jack:[38.5,9], arr:[],
+   o:[[`Cut inside`,0,`Right into him. That door is closed.`,[38.5,9],[],[[30,13,'That door is closed']]],
+      [`Outside, down the line`,1,`Right! Take the open door.`,[39.8,15.6],[],[[32,18.6,'Take the open door']]],
+      [`Stop and pass back`,0,`You had a door open. Use it.`,[38.5,9],[[37.8,8.4,28.6,8.8,'r']],[[33,6,'You had a door open']]]]},
+  {id:'c10d2', clip:10, n:2, f:{k:'big', goal:'their'}, q:`You’re at the end line and #8 is arriving. What now?`,
+   sit:`You took the outside door, all the way to the end line. #8 is arriving.`,
+   p:[[21.8,14.5,'t',9],[25.4,16.2,'t',8],[37.2,19.2,'r',2],[24,13.4,'r',4],[16.6,16.2,'r',5],[23.4,22.3,'r',1]], ball:[38.6,22.4], jack:[39.6,21.4], arr:[],
+   o:[[`Shoot from the corner`,0,`There’s almost no angle from there.`,[39.6,21.4],[[38.4,22.6,25.6,23,'r']],[[31.6,20.4,'Almost no angle']]],
+      [`Cut it back on the ground`,1,`Yes! Right to #8’s feet.`,[39.6,21.4],[[38.2,22,26.6,17,'g']],[[30.6,15.4,'To #8’s feet']]],
+      [`Cross it high`,0,`The keeper usually takes that.`,[39.6,21.4],[[38.4,21.6,24.4,21.2,'r',31,14]],[[33,11.6,'The keeper takes it']]]]},
+  {id:'c11d1', clip:11, n:1, f:{k:'big', goal:'their'}, q:`The ball is on the other wing. Where do you go?`,
+   sit:`#7 has the ball on the other wing.`,
+   p:[[6,8.1,'t',7],[20.5,12,'t',9],[24,0,'t',6],[8.6,9.1,'r',3],[19,14.2,'r',5],[25,15,'r',4],[35,7,'r',2],[22,22.4,'r',1]], ball:[6.8,9.6], jack:[40,8], arr:[],
+   o:[[`Stay on the sideline`,0,`Then nobody is at the back post.`,[40,8],[],[[29.6,20.6,'Back post: empty']]],
+      [`Edge of the box`,1,`Right! Get ready to attack the back post.`,[33.6,12.4],[],[[30,18.6,'Ready for the back post']]],
+      [`Run to the ball`,0,`That just crowds your teammate.`,[12,9.2],[],[[12.4,5.4,'Crowding #7']]]]},
+  {id:'c11d2', clip:11, n:2, f:{k:'big', goal:'their'}, q:`The cross is about to come. When do you run?`,
+   sit:`You came inside to the edge of the box. #7 is about to cross.`,
+   p:[[7.4,19,'t',7],[20.5,16,'t',9],[24,2,'t',6],[10,17.8,'r',3],[18.4,18,'r',5],[25,16,'r',4],[34.5,8,'r',2],[20.6,22.4,'r',1]], ball:[8.2,20.2], jack:[32.6,13.6], arr:[],
+   o:[[`Run in early and stand at the post`,0,`#4 sees you and marks you.`,[27.6,21.8],[[25.4,17,27,20,'r']],[[33.6,18.6,'#4 sees you']]],
+      [`Arrive late and fast`,1,`Yes! Arrive just as the ball does.`,[28.6,19.8],[[8.8,19.6,27.4,20,'g',18,13.6]],[[34.6,16.8,'Late and fast']]],
+      [`Don’t run`,0,`Then nobody is there.`,[32.6,13.6],[[8.8,19.6,27,20.8,'r',18,13.6]],[[28.4,22.8,'Nobody there']]]]},
+  {id:'c12d1', clip:12, n:1, f:{k:'small', goal:'their'}, q:`You just passed and #5 is next to you. What now?`,
+   sit:`You just passed to #7. #5 is next to you.`,
+   p:[[5.1,9.1,'t',7],[12,15.5,'t',10],[6,11.4,'r',4],[12,9.6,'r',5],[11.4,18.2,'r',6]], ball:[9.6,7.6], jack:[13,6], arr:[[12.4,6.4,6.2,8.8,'w']],
+   o:[[`Stand and watch`,0,`Then #7 has no pass back.`,[13,6],[],[[5.4,5.2,'No pass back']]],
+      [`Move 3 steps to where #7 can see you`,1,`Right! Pass, then go.`,[10.4,11.4],[[5.8,9.8,9.6,11.2,'g']],[[16,13,'Pass, then go']],[15,9.6]],
+      [`Run at #7`,0,`You bring #5 right to him.`,[8,8],[[11.4,9.8,8.8,9.4,'r']],[[8.6,5.2,'You bring #5']]]]},
+  {id:'c12d2', clip:12, n:2, f:{k:'small', goal:'their'}, q:`It’s coming back and #5 is behind you. First touch?`,
+   sit:`You moved 3 steps to where #7 can see you. #7 is passing it back. #5 is behind you.`,
+   p:[[5.6,9.4,'t',7],[8.6,16,'t',10],[4.4,11.8,'r',4],[11.8,11,'r',5],[10,18,'r',6]], ball:[8.6,12.2], jack:[10.6,13.2], arr:[[6.2,10.2,8.2,11.8,'w']],
+   o:[[`Stop it dead`,0,`#5 catches up and takes it.`,[10.6,13.2],[[11.6,11.8,10.8,12.6,'r']],[[15.6,11.6,'#5 catches up']]],
+      [`Touch it forward and shoot`,1,`Yes! You’re already through.`,[12.6,17.4],[[12.2,18.4,10.4,23,'g']],[[16,20.4,'Shoot']]],
+      [`Pass it straight back`,0,`You were already through. Go!`,[10.6,13.2],[[9.8,12.8,6.4,10.4,'r']],[[15.4,15.4,'You were through']]]]},
+  {id:'c13d1', clip:13, n:1, f:{k:'small', goal:'their'}, q:`You can’t see #10’s eyes. What do you do?`,
+   sit:`#10 has the ball. #4 is standing in between, so you can't see #10's eyes.`,
+   p:[[8,7,'t',10],[3.5,15,'t',7],[11.2,11.1,'r',4],[8.6,10,'r',5],[5,17.4,'r',6]], ball:[8.8,7.8], jack:[12.8,13.2], arr:[],
+   o:[[`Stand and yell for it`,0,`He still can’t pass through #4.`,[12.8,13.2],[[9,8.4,10.6,10.4,'r']],[[16.6,9,'Can’t pass through #4']]],
+      [`Step sideways till you see his eyes`,1,`Right! If you see him, he sees you.`,[15.4,11.4],[[9.2,8.2,14.4,10.8,'g']],[[16.4,7.4,'See his eyes']]],
+      [`Run right up to #10`,0,`You bring #4 with you.`,[11,7.2],[[11.6,10,11.2,8.6,'r']],[[15.4,5.6,'You bring #4']]]]},
+  {id:'c13d2', clip:13, n:2, f:{k:'small', goal:'their'}, q:`The pass is coming. How do you stand?`,
+   sit:`You stepped out of #4's shadow. #10 is passing to you.`,
+   p:[[8,7.1,'t',10],[4.6,13,'t',7],[12.8,11.6,'r',4],[9.6,8.8,'r',5],[5,15.6,'r',6]], ball:[11.8,9.4], jack:[15.5,11.5], arr:[[8.8,7.8,11.2,9.2,'w']],
+   o:[[`Back to goal`,0,`You can’t see the goal.`,[15.5,11.5],[[15.5,10.2,15.5,6.8,'w']],[[19.2,15.6,'Can’t see the goal']]],
+      [`Side-on: see the ball and the goal`,1,`Yes! Now you can turn and go.`,[15.5,11.5],[[14.6,10.6,12.6,9.6,'g'],[15.2,12.8,11.4,21.4,'g']],[[18.6,16,'Ball and goal']]],
+      [`Square to the passer`,0,`Hard to turn.`,[15.5,11.5],[[14.6,10.6,12.6,9.6,'w']],[[18.6,16,'Hard to turn']]]]},
+  {id:'c14d1', clip:14, n:1, f:{k:'small', goal:'their'}, q:`#10 drops and #4 follows. Where do you go?`,
+   sit:`You passed to #10. He drops toward the ball, and #4 follows him.`,
+   p:[[11.6,11,'t',10],[4,11,'t',7],[10,14,'r',4],[5.6,13,'r',5],[8.4,8.6,'r',6]], ball:[10.6,5.6], jack:[10,4], arr:[[11.4,15.6,11.6,12.2,'w'],[10.6,5.2,11.4,9.6,'w']],
+   o:[[`Stay where you are`,0,`Then nobody fills the space.`,[10,4],[],[[15.6,17.6,'Nobody in the space']]],
+      [`Into the space #10 left`,1,`Right! Drop and fill.`,[10.8,17],[[12.2,11.8,11.4,16,'g',14.6,13.8]],[[16,19.8,'Drop and fill']],[17,10]],
+      [`Run to #10`,0,`Now you’re both marked.`,[14.4,9],[[10.8,13.2,12.6,11.2,'r']],[[17.8,6.4,'Both marked']]]]},
+  {id:'c14d2', clip:14, n:2, f:{k:'small', goal:'their'}, q:`#7 is stuck with two defenders. What do you do?`,
+   sit:`You filled the space. Now #7 has the ball, stuck with two defenders.`,
+   p:[[7.6,16.8,'t',10],[3.6,11.8,'t',7],[9.2,19,'r',4],[5,14.2,'r',5],[6,8.8,'r',6]], ball:[4.4,12.8], jack:[9.6,12.4], arr:[],
+   o:[[`Run forward`,0,`He still has no pass.`,[12.4,16.8],[],[[15.6,20.4,'Still no pass']]],
+      [`Drop behind him for a back pass`,1,`Yes! Go back to go forward.`,[10,7],[[4.6,11.4,9,8,'g']],[[14.6,5.4,'Go back to go forward']]],
+      [`Yell “shoot!”`,0,`He has no shot.`,[9.6,12.4],[],[[14.4,14,'He has no shot']]]]}
 ];
 
 /* ---------- small helpers ---------- */
@@ -492,19 +673,56 @@ PAGES.parents = () => `${head('Parent / coach', 'Talk it through', 'Ten minutes 
 
 /* ---------- Decision Lab ---------- */
 const COL = {r:'#ff7770', g:'#a5f34d', w:'#edf2eb', t:'#7cc4ff', j:'#a5f34d'};
-function pitchSVG() {
-  let stripes = '';
-  for (let i = 0; i < 8; i++) stripes += `<rect x="10" y="${10 + i * 40}" width="460" height="40" fill="${i % 2 ? '#123220' : '#14381f'}"/>`;
-  return `<svg viewBox="0 0 480 346" role="img" aria-labelledby="ptt" id="pitch"><title id="ptt">Your half of the pitch from above. Your goal is at the bottom.</title>
-  <defs>${['r','g','w'].map(c => `<marker id="a${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${COL[c]}"/></marker>`).join('')}
-  <clipPath id="pc"><rect x="10" y="10" width="460" height="320"/></clipPath></defs>
-  <rect width="480" height="346" fill="#0f2a19"/>${stripes}
-  <g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><rect x="10" y="10" width="460" height="320"/><circle cx="240" cy="10" r="52" clip-path="url(#pc)"/>
-  <rect x="130" y="250" width="220" height="80"/><rect x="190" y="300" width="100" height="30"/><rect x="212" y="330" width="56" height="9"/></g>
-  <text x="240" y="24" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="rgba(255,255,255,.45)">HALFWAY</text>
-  <text x="300" y="344" font-size="9" font-weight="700" letter-spacing="1.5" fill="rgba(255,255,255,.55)">YOUR GOAL</text>
-  <g id="lay"></g></svg>`;
+/* The pitch is drawn per moment. big: the full-width pitch of the lessons, with your goal or theirs at the
+   bottom; it reaches past halfway when a moment needs it. small: the 20 x 25 practice pitch of Clips 12-14. */
+const FX = {big: {x: x => 10 + (x - 2) * 11.5, y: y => 10 + (y + 6) * 10.85}, small: {x: x => 100 + x * 14, y: y => 20 + (y + 1.5) * 14}};
+const LINE = 'fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"';
+const ftxt = (x, y, t, a) => `<text x="${x}" y="${y}"${a ? ` text-anchor="${a}"` : ''} font-size="9.5" font-weight="700" letter-spacing="1.5" fill="rgba(255,255,255,.55)">${t}</text>`;
+function fieldSVG(f) {
+  const bottom = f.goal === 'their' ? 'THEIR GOAL' : 'YOUR GOAL';
+  if (f.k === 'small') {
+    let s = '<rect x="0" y="0" width="480" height="400" fill="#0f2a19"/>';
+    for (let i = 0; i < 10; i++) s += `<rect x="100" y="${20 + i * 35}" width="280" height="35" fill="${i % 2 ? '#123220' : '#14381f'}"/>`;
+    s += `<g ${LINE}><rect x="100" y="20" width="280" height="350"/><path d="M100 195H380"/><circle cx="240" cy="195" r="35"/>
+      <rect x="226" y="12" width="28" height="8"/><rect x="226" y="370" width="28" height="8"/></g>
+      <g fill="#ff4d4d" fill-opacity=".08" stroke="#ff4d4d" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="6 5"><rect x="206.4" y="20" width="67.2" height="28"/><rect x="206.4" y="342" width="67.2" height="28"/></g>`;
+    return {vb: '0 0 480 400', svg: s + ftxt(262, 392, bottom) + ftxt(262, 11, f.goal === 'their' ? 'YOUR GOAL' : 'THEIR GOAL'),
+      t: `The small practice pitch from above. ${f.goal === 'their' ? 'Their' : 'Your'} goal is at the bottom.`};
+  }
+  const past = f.top < -6, y0 = past ? FX.big.y(f.top) : 0, h = 362 - y0;
+  let s = `<rect x="0" y="${y0}" width="480" height="${h}" fill="#0f2a19"/>`;
+  for (let y = 10 - 40 * Math.ceil((10 - y0) / 40); y < 330; y += 40) {
+    const a = Math.max(y, past ? y0 : 10), z = Math.min(y + 40, 330);
+    if (z > a) s += `<rect x="10" y="${a}" width="460" height="${z - a}" fill="${((y - 10) / 40) % 2 ? '#123220' : '#14381f'}"/>`;
+  }
+  s += `<g ${LINE}>${past ? `<path d="M10 ${y0}V330H470V${y0}M10 10H470"/><circle cx="240" cy="10" r="54"/>`
+      : `<path d="M10 10V330H470V10Z"/><path d="M186 10A54 54 0 0 0 294 10"/>`}
+    <rect x="102" y="222" width="276" height="108"/><rect x="171" y="287" width="138" height="43"/><rect x="205" y="330" width="70" height="9"/></g><circle cx="240" cy="254" r="2" fill="rgba(255,255,255,.6)"/>`;
+  s += past ? ftxt(466, 4, 'HALFWAY', 'end') : ftxt(240, 24, 'HALFWAY', 'middle');
+  return {vb: `0 ${y0} 480 ${h}`, svg: s + ftxt(300, 350, bottom),
+    t: `${past ? 'The pitch' : 'Your half of the pitch'} from above. ${f.goal === 'their' ? 'Their' : 'Your'} goal is at the bottom.`};
 }
+function pitchSVG() {
+  return `<svg viewBox="0 0 480 362" role="img" aria-labelledby="ptt" id="pitch"><title id="ptt"></title>
+  <defs>${['r','g','w'].map(c => `<marker id="a${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${COL[c]}"/></marker>`).join('')}</defs>
+  <g id="fld"></g><g id="lay"></g></svg>`;
+}
+/* Moments after Clip 2 are written in the lessons' own pitch units; turn them into drawing units once. */
+function conv(s) {
+  if (!s.f) { s.f = {k: 'big', goal: 'your', top: -6}; return; }
+  const F = FX[s.f.k], P = a => [F.x(a[0]), F.y(a[1])];
+  const ar = a => [...P(a), ...P(a.slice(2)), a[4], ...(a[5] != null ? P(a.slice(5)) : [])];
+  if (s.f.k === 'big') {
+    const ys = [s.ball[1], s.jack[1], ...s.p.map(q => q[1]), ...s.arr.flatMap(a => [a[1], a[3]]), ...(s.lab || []).map(l => l[1] - 1),
+      ...s.o.flatMap(o => [o[3][1], ...o[4].flatMap(a => [a[1], a[3]]), ...(o[5] || []).map(l => l[1] - 1)])];
+    s.f.top = Math.min(-6, Math.floor(Math.min(...ys) - 2));
+  }
+  s.p = s.p.map(q => [...P(q), q[2], q[3]]); s.ball = P(s.ball); s.jack = P(s.jack); s.arr = s.arr.map(ar);
+  s.lab = (s.lab || []).map(l => [...P(l), l[2]]);
+  s.o = s.o.map(o => [o[0], o[1], o[2], P(o[3]), o[4].map(ar), (o[5] || []).map(l => [...P(l), l[2]]), o[6] ? P(o[6]) : undefined]);
+}
+DEC.forEach(conv);
+DEC.sort((a, b) => PATH_ORDER.indexOf(LESSONS[a.clip]) - PATH_ORDER.indexOf(LESSONS[b.clip]) || a.n - b.n);   // pathway by pathway
 function arrow(a, cut) {
   let [x1, y1, x2, y2, c, cx, cy] = a; cut = cut == null ? 10 : cut;
   const fx = cx == null ? x1 : cx, fy = cy == null ? y1 : cy, L = Math.hypot(x2 - fx, y2 - fy) || 1;
@@ -516,23 +734,25 @@ const token = (x, y, k, n) => `<g transform="translate(${x} ${y})"><circle r="13
 const label = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#edf2eb" stroke="#0c100e" stroke-width="3" paint-order="stroke">${t}</text>`;
 
 function bindLab() {
-  const lay = $('#lay'), scn = $('#scn');
+  const lay = $('#lay'), scn = $('#scn'); let tm;
   let idx = Math.max(0, DEC.findIndex(d => '#' + d.id === location.hash));
   function show(i, push) {
-    idx = (i + DEC.length) % DEC.length; const s = DEC[idx], L = READY[s.clip];
+    idx = (i + DEC.length) % DEC.length; const s = DEC[idx], L = LESSONS[s.clip], k = DEC.filter(d => d.clip === s.clip).length;
     if (push) history.replaceState(null, '', '#' + s.id);
+    const F = fieldSVG(s.f); $('#pitch').setAttribute('viewBox', F.vb); $('#fld').innerHTML = F.svg; $('#ptt').textContent = F.t;
     lay.innerHTML = `<g id="out"></g>${s.arr.map(a => arrow(a)).join('')}${s.p.map(p => token(...p)).join('')}
       <circle cx="${s.ball[0]}" cy="${s.ball[1]}" r="5.5" fill="#fff" stroke="#0c100e" stroke-width="1.5"/>${(s.lab || []).map(t => label(...t)).join('')}
       <g class="jk" style="transform:translate(${s.jack[0]}px,${s.jack[1]}px);transition:transform .7s cubic-bezier(.3,.7,.3,1)">
-        <circle r="19" fill="none" stroke="#a5f34d" stroke-width="2" opacity=".55"/>${token(0, 0, 'j', 25)}${label(0, 34, 'YOU')}</g>`;
-    $('#scq').innerHTML = `<div class="k">Clip ${L.n} · ${L.t} · Decision ${s.n} of 2</div>
+        <circle r="19" fill="none" stroke="#a5f34d" stroke-width="2" opacity=".55"/>${token(0, 0, 'j', s.jn || 25)}${label(0, 34, 'YOU')}</g>`;
+    $('#scq').innerHTML = `<div class="k">Clip ${L.n} · ${L.t} · ${/^6/.test(L.n) ? 'Scenario' : 'Decision'} ${s.n} of ${k}</div>
       <h2>${s.q}</h2><p class="sit">${s.sit}</p>`;
     const ord = s.o.map((_, j) => j);   // new order each time, letters stay A, B, C top to bottom
     for (let i = ord.length - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1)); [ord[i], ord[r]] = [ord[r], ord[i]]; }
     scn.innerHTML = `<div class="opts">${ord.map((j, k) => `<button type="button" data-o="${j}">${'ABC'[k]} · ${s.o[j][0].replace(/^[A-C] · /, '')}</button>`).join('')}</div>
       <div class="fb" role="status" hidden></div>
       <div class="labnav"><button class="btn" type="button" data-nav="-1">← Previous</button>
-        <span class="dots" aria-label="Moment ${idx + 1} of ${DEC.length}">${DEC.map((_, j) => `<i class="${j === idx ? 'on' : ''}"></i>`).join('')}</span>
+        <select id="labsel" aria-label="Choose a moment (${idx + 1} of ${DEC.length})">${PATHS.map(P => `<optgroup label="${P.n} · ${P.t}">${DEC.map((d, j) => P.ids.includes(LESSONS[d.clip].n)
+          ? `<option value="${j}"${j === idx ? ' selected' : ''}>Clip ${LESSONS[d.clip].n} · ${LESSONS[d.clip].t} · ${d.n}</option>` : '').join('')}</optgroup>`).join('')}</select>
         <button class="btn go" type="button" data-nav="1">Next →</button></div>
       <p class="note">Nothing is saved here. Want to see it move? <a href="${url(L.href)}">Watch Clip ${L.n}</a>.</p>`;
   }
@@ -542,7 +762,7 @@ function bindLab() {
     jk.style.transform = `translate(${s.jack[0]}px,${s.jack[1]}px)`;
     const moved = Math.hypot(o[3][0] - s.jack[0], o[3][1] - s.jack[1]) > 4;
     out.innerHTML = (moved ? arrow([s.jack[0], s.jack[1], o[3][0], o[3][1], ok ? 'g' : 'r', ...(o[6] || [])], 18) : '') + o[4].map(a => arrow(a)).join('');
-    setTimeout(() => { jk.style.transform = `translate(${o[3][0]}px,${o[3][1]}px)`; out.insertAdjacentHTML('beforeend', (o[5] || []).map(t => label(...t)).join('')); }, 30);
+    clearTimeout(tm); tm = setTimeout(() => { jk.style.transform = `translate(${o[3][0]}px,${o[3][1]}px)`; out.insertAdjacentHTML('beforeend', (o[5] || []).map(t => label(...t)).join('')); }, 30);
     fb.hidden = false; fb.className = 'fb' + (ok ? '' : ' wrong');
     fb.innerHTML = `${o[2]}${ok ? '' : ' <span class="muted">Try another one.</span>'}`;
   }
@@ -551,6 +771,7 @@ function bindLab() {
     if (b.dataset.o != null) choose(+b.dataset.o);
     else if (b.dataset.nav) show(idx + +b.dataset.nav, true);
   });
+  scn.addEventListener('change', e => { if (e.target.id === 'labsel') { show(+e.target.value, true); $('#labsel').focus(); } });
   window.addEventListener('hashchange', () => { const k = DEC.findIndex(d => '#' + d.id === location.hash); if (k >= 0 && k !== idx) show(k); });
   show(idx);
 }
