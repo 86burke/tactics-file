@@ -1,6 +1,7 @@
 /* Tactics File app styles. Palette follows the concept mockup; no external fonts or libraries. */
 :root{color-scheme:dark;--bg:#0c100e;--side:#0f1411;--panel:#141b16;--panel2:#1a221c;--soft:#202a20;--line:#2b352d;--line2:#3a463b;
   --text:#edf2eb;--muted:#9eada0;--dim:#6f7d71;--green:#a5f34d;--green-d:#7fc232;--red:#ff7770;
+  --icon-on:#a5f34d;--icon-off:#92a197;  /* Iconography v1.0 provisional: active and inactive icons */
   --font:"Inter","Segoe UI",Roboto,"Helvetica Neue",system-ui,sans-serif;--r:14px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -21,11 +22,11 @@ button{font:inherit;color:inherit}
 .logo b{display:block;font-weight:900;letter-spacing:.14em;font-size:15px}
 .logo small{display:block;white-space:nowrap;color:var(--muted);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
 .nav{display:flex;flex-direction:column;gap:4px}
-.nav a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#c8d2c9;font-weight:650;font-size:15px;padding:12px 12px;border-radius:10px;border-left:3px solid transparent}
-.nav a svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.nav a{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;color:#c8d2c9;font-weight:650;font-size:15px;padding:12px 12px;border-radius:10px;border-left:3px solid transparent}
+.nav a svg{width:20px;height:20px;flex:none;color:var(--icon-off)}
 .nav a:hover{background:var(--panel)}
-.nav a[aria-current=page]{background:rgb(165 243 77/.1);color:var(--green);border-left-color:var(--green)}
-.nav a[aria-current=page] svg{color:var(--green)}
+.nav a[aria-current=page]{background:rgb(165 243 77/.1);color:var(--icon-on);border-left-color:var(--icon-on)}
+.nav a[aria-current=page] svg{color:var(--icon-on)}
 .pilot{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;color:#c8d2c9}
 .pilot .k{margin-bottom:6px}
 .pilot p{margin:0 0 8px}.pilot small{color:var(--dim)}
@@ -247,14 +248,16 @@ a.lcard:hover{border-color:var(--green);transform:translateY(-2px)}
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   .tabbar>a,.tabbar>.more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:10px;
     text-decoration:none;color:#c8d2c9;font-family:inherit;font-weight:650;font-size:12px;line-height:1.1;background:none;border:0;cursor:pointer;padding:4px 2px}
-  .tabbar svg{width:22px;height:22px;color:var(--muted)}
-  .tabbar>a[aria-current=page],.tabbar>.more[data-on]{color:var(--green)}
-  .tabbar>a[aria-current=page] svg,.tabbar>.more[data-on] svg{color:var(--green)}
+  .tabbar svg{width:24px;height:24px;color:var(--icon-off)}
+  /* active tab: lime, plus a tint and a bar along the top, so it isn't shown by colour alone */
+  .tabbar>a[aria-current=page],.tabbar>.more[data-on]{color:var(--icon-on);background:rgb(165 243 77/.1);box-shadow:inset 0 3px 0 var(--icon-on)}
+  .tabbar>a[aria-current=page] svg,.tabbar>.more[data-on] svg{color:var(--icon-on)}
   .tabbar>.more[aria-expanded=true]{background:var(--panel)}
   .moresheet{position:absolute;right:8px;bottom:calc(100% + 8px);min-width:230px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgb(0 0 0/.5)}
   .moresheet a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:9px;text-decoration:none;color:var(--text);font-weight:650;font-size:15px}
-  .moresheet a svg{width:20px;height:20px;color:var(--muted)}
-  .moresheet a[aria-current=page]{color:var(--green);background:rgb(165 243 77/.1)}.moresheet a[aria-current=page] svg{color:var(--green)}
+  .moresheet a svg{width:24px;height:24px;flex:none;color:var(--icon-off)}
+  .moresheet a{border-left:3px solid transparent}
+  .moresheet a[aria-current=page]{color:var(--icon-on);background:rgb(165 243 77/.1);border-left-color:var(--icon-on)}.moresheet a[aria-current=page] svg{color:var(--icon-on)}
 }
 
 /* player profile (My development), backup (Parent / coach), position notes */
