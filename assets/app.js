@@ -608,14 +608,121 @@ function bindGame() {
     else if (a === 'next') view = 'pick';
     draw(); const f = $('button, select', el); if (a && f && a !== 'pick') f.focus({preventScroll: true});
   });
+  openAfter = () => { if (!loadJ(GK, null)) return; view = 'after'; how = null; note = ''; draw();
+    el.scrollIntoView({block: 'start'}); const f = $('button', el); if (f) f.focus({preventScroll: true}); };
   draw();
 }
+let openAfter = null;   // set by bindGame: opens "how did it go?" (Player HQ's schedule card uses it)
 /* My development: the latest games, newest first */
 function gameLog(n) {
   const L = loadJ(GL, []).slice(-n).reverse();
   if (!L.length) return `<div class="empty">After a game, pick "how did it go?" on your mission. The latest games show here. Nothing leaves this device.</div>`;
   return L.map(g => { const i = mIdx(g.lesson), m = MISSIONS[i];
     return `<div class="mrow glog"><span><b>${esc(HOW[g.how][0])}</b><small>${m ? itemText(m, g.item) : ''}${g.note ? ` · “${esc(g.note)}”` : ''}</small></span><span class="muted small">${esc(g.date)}</span></div>`; }).join('');
+}
+/* ---------- team schedule: an imported calendar file, read on this device. Only the date and game / practice are kept. ---------- */
+const SK = 'tacticsfile:schedule', PL = 'tacticsfile:practice:log';
+const dOf = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const dStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (s, n) => { const d = dOf(s); d.setDate(d.getDate() + n); return dStr(d); };
+const longDate = s => dOf(s).toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
+const dayWord = s => { const t = today(); if (s === t) return 'today'; if (s === addDays(t, 1)) return 'tomorrow'; if (s === addDays(t, -1)) return 'yesterday';
+  return Math.abs(dOf(s) - dOf(t)) < 6.5 * 864e5 ? dOf(s).toLocaleDateString('en-US', {weekday: 'long'}) : longDate(s); };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const schedule = () => { const s = loadJ(SK, null); return s && Array.isArray(s.ev) ? s.ev : []; };
+/* Reads an .ics file. Titles ending "- Practice" are practices, "- Game" games; anything else, and cancelled ones, skipped.
+   A repeating entry counts once (its first date). Returns [[date, 'g'|'p'], ...] sorted, within about a year either way. */
+function readICS(text) {
+  const out = new Map(), t = today(), lo = addDays(t, -400), hi = addDays(t, 400); let ev = null, other = 0, rep = 0;
+  const day = v => { const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?/.exec(v.trim()); if (!m) return null;
+    return m[7] ? dStr(new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]))) : `${m[1]}-${m[2]}-${m[3]}`; };
+  for (const ln of String(text).replace(/\r?\n[ \t]/g, '').split(/\r?\n/)) {
+    const u = ln.trim().toUpperCase();
+    if (u === 'BEGIN:VEVENT') { ev = {}; continue; }
+    if (u === 'END:VEVENT' && ev) {
+      const tail = (ev.sum || '').split(' - ').pop(), d = ev.start ? day(ev.start) : null;
+      const type = /practice|training/i.test(tail) ? 'p' : /game|match|scrimmage|tournament/i.test(tail) ? 'g' : '';
+      if (!type || !d || ev.status === 'CANCELLED' || /cancel/i.test(ev.sum || '')) other++;
+      else { if (ev.rrule) rep++; if (d >= lo && d <= hi) out.set(d + type, [d, type]); }
+      ev = null; continue;
+    }
+    if (!ev) continue;
+    const m = /^([A-Za-z-]+)(?:;[^:]*)?:(.*)$/.exec(ln); if (!m) continue;
+    const k = m[1].toUpperCase();
+    if (k === 'SUMMARY') ev.sum = m[2]; else if (k === 'DTSTART') ev.start = m[2]; else if (k === 'STATUS') ev.status = m[2].trim().toUpperCase(); else if (k === 'RRULE') ev.rrule = true;
+  }
+  return {ev: [...out.values()].sort((a, b) => (a[0] + a[1] < b[0] + b[1] ? -1 : 1)), other, rep};
+}
+/* Parent / coach: import, show and remove the schedule */
+function bindSchedule() {
+  const fi = $('#scfile'), msg = $('#scmsg'), box = $('#scnow'), del = $('#scdel'); if (!fi) return;
+  const show = () => {
+    const ev = schedule(), s = loadJ(SK, {}), t = today(); del.hidden = !ev.length;
+    if (!ev.length) { box.innerHTML = `<p class="small muted">No schedule on this device yet.</p>`; return; }
+    const g = ev.filter(e => e[1] === 'g').length, up = ev.filter(e => e[0] >= t).slice(0, 6);
+    box.innerHTML = `<p class="small"><b>${g} ${g === 1 ? 'game' : 'games'} and ${ev.length - g} ${ev.length - g === 1 ? 'practice' : 'practices'}</b>, ${longDate(ev[0][0])} to ${longDate(ev[ev.length - 1][0])}. Imported ${longDate(s.imported || t)}.</p>
+      ${up.length ? `<ul class="sclist">${up.map(e => `<li><b>${e[1] === 'g' ? 'Game' : 'Practice'}</b><span>${longDate(e[0])}</span></li>`).join('')}</ul>` : `<p class="small muted">No dates still to come. Import the new schedule when it's out.</p>`}`;
+  };
+  fi.addEventListener('change', () => {
+    const f = fi.files[0]; fi.value = ''; if (!f) return;
+    if (f.size > 3e6) { msg.textContent = `That file is too big for a team calendar. Nothing changed.`; return; }
+    const r = new FileReader();
+    r.onload = () => {
+      const res = readICS(r.result), g = res.ev.filter(e => e[1] === 'g').length, p = res.ev.length - g;
+      if (!res.ev.length) { msg.textContent = `No games or practices found in that file. Nothing changed.`; return; }
+      saveJ(SK, {imported: today(), ev: res.ev}); show();
+      msg.textContent = `Read ${g} ${g === 1 ? 'game' : 'games'} and ${p} ${p === 1 ? 'practice' : 'practices'}. Only the dates were kept: no places, times or team names.` +
+        (res.other ? ` ${res.other} other ${res.other === 1 ? 'entry was' : 'entries were'} skipped.` : '') +
+        (res.rep ? ` ${res.rep} repeating ${res.rep === 1 ? 'entry' : 'entries'}: only the first date was read.` : '');
+    };
+    r.readAsText(f);
+  });
+  del.addEventListener('click', () => {
+    if (!confirm('Remove the team schedule from this device? Game and practice notes stay.')) return;
+    saveJ(SK, null); show(); msg.textContent = 'Schedule removed.';
+  });
+  show();
+}
+/* Player HQ: before a game, pick a mission; after it, how did it go; after a practice, a short note. Hidden with no schedule. */
+function bindWeek() {
+  const el = $('#week'); if (!el) return;
+  let saved = '';
+  const draw = () => {
+    const ev = schedule(); el.hidden = !ev.length; if (!ev.length) return;
+    const t = today(), cur = loadJ(GK, null), m = cur && MISSIONS[mIdx(cur.lesson)], gl = loadJ(GL, []), pl = loadJ(PL, []);
+    const lastG = ev.filter(e => e[1] === 'g' && e[0] <= t && e[0] >= addDays(t, -6)).pop();
+    const nextG = ev.find(e => e[1] === 'g' && e[0] > t), lastP = ev.filter(e => e[1] === 'p' && e[0] <= t && e[0] >= addDays(t, -3)).pop();
+    const parts = [], mine = m ? `<p class="gcue">Your mission: <b>${itemText(m, cur.item)}</b></p>` : '';
+    const afterBtn = `<div class="gacts"><button class="btn go" type="button" data-a="after">After the game: how did it go?</button></div>`;
+    const pickBtn = `<div class="gacts"><a class="btn go" href="#game">Pick one thing to try</a></div>`;
+    if (lastG && lastG[0] === t && !gl.some(g => g.date >= t)) parts.push(`<div class="k">Game today</div>${m ? `<h3>Ready?</h3>${mine}${afterBtn}` : `<h3>Pick your mission</h3>${pickBtn}`}`);
+    else if (lastG && m && cur.picked <= lastG[0] && !gl.some(g => g.date >= lastG[0])) parts.push(`<div class="k">After the game</div><h3>How did ${dayWord(lastG[0])}'s game go?</h3>${mine}${afterBtn}`);
+    else if (nextG && nextG[0] <= addDays(t, 2)) parts.push(`<div class="k">Game ${dayWord(nextG[0])}</div>${m ? `<h3>You're set</h3>${mine}` : `<h3>Pick your mission</h3>${pickBtn}`}`);
+    if (lastP && !pl.some(p => p.date === lastP[0])) parts.push(`<div class="k">Practice ${dayWord(lastP[0])}</div><h3>After practice: how did it go?</h3>
+      <div class="gnote"><label for="pw" class="small muted">What did the coach work on?</label><input id="pw" maxlength="140" autocomplete="off"></div>
+      <div class="gnote"><label for="pt" class="small muted">One thing you tried</label><input id="pt" maxlength="140" autocomplete="off"></div>
+      <div class="gacts"><button class="btn go" type="button" data-a="psave" data-d="${lastP[0]}">Save</button><button class="reset" type="button" data-a="pskip" data-d="${lastP[0]}">Skip this one</button></div>`);
+    const soon = ev.filter(e => e[0] > t).slice(0, 3).map(e => `${e[1] === 'g' ? 'game' : 'practice'} ${dayWord(e[0])}`);
+    el.innerHTML = (saved ? `<p class="gfb">${saved}</p>` : '') + parts.map(x => `<div class="wpart">${x}</div>`).join('') +
+      `<p class="small muted wsoon">${soon.length ? `Coming up: ${soon.join(' · ')}` : `No more dates on the schedule. Import the new one on <a href="${url('parents/#schedule')}">Parent / coach</a>.`}</p>`;
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.a === 'after' && openAfter) { saved = ''; openAfter(); return; }
+    if (b.dataset.a === 'psave' || b.dataset.a === 'pskip') {
+      const skip = b.dataset.a === 'pskip', worked = skip ? '' : $('#pw', el).value.trim(), tried = skip ? '' : $('#pt', el).value.trim();
+      saveJ(PL, loadJ(PL, []).concat(skip || !(worked || tried) ? {date: b.dataset.d, skip: true} : {date: b.dataset.d, worked, tried}).slice(-200));
+      saved = skip || !(worked || tried) ? '' : `Saved. It's in My development.`; draw();
+    }
+  });
+  DRAWS.push(() => { saved = ''; draw(); });
+  draw();
+}
+/* My development: the latest practice notes, newest first */
+function practiceLog(n) {
+  const L = loadJ(PL, []).filter(p => !p.skip).slice(-n).reverse();
+  if (!L.length) return `<div class="empty">After a practice on the team schedule, Player HQ asks what the coach worked on. The latest show here.</div>`;
+  return L.map(p => `<div class="mrow glog"><span><b>${esc(p.worked || 'Practice')}</b><small>${p.tried ? `Tried: ${esc(p.tried)}` : ''}</small></span><span class="muted small">${esc(p.date)}</span></div>`).join('');
 }
 const lessonCard = l => l.href
   ? `<a class="card lcard" href="${url(l.href)}" data-cat="${l.cat}" data-ready="1">
@@ -645,6 +752,7 @@ PAGES.hq = () => {
   const i = PATH_ORDER.indexOf(L), after = PATH_ORDER.slice(i + 1).concat(PATH_ORDER.slice(0, i)).slice(0, 3);
   const nWatched = LESSONS.filter(l => w[lidL(l)]).length, nGames = loadJ(GL, []).length, nDec = L.dec || 2;
   return `${head('Your training ground', 'Ready to train, Jack?', 'Great players see more than just the ball.')}
+  <section class="card mission game week" id="week" aria-label="This week" hidden></section>
   <section class="card feature" aria-labelledby="ft">
     <div class="txt">
       <span class="chip">${review ? 'Time for a review' : `Today's session`}</span>
@@ -712,6 +820,8 @@ PAGES.development = () => `${head('My development', `What you're learning`, 'No 
       <p class="note">You add these ticks yourself. They're a way to start a chat after the game, not a grade.</p></section>
     <section class="card panelpad"><div class="k">After each game</div><h2>Your games</h2>
       ${gameLog(5)}</section>
+    <section class="card panelpad"><div class="k">After each practice</div><h2>Your practices</h2>
+      ${practiceLog(5)}</section>
     ${READY.map((l, i) => `<section class="card panelpad"><div class="k">Clip ${l.n} · ${l.t}</div><h2>${MISSIONS[i].title}</h2>
       <p style="margin:0 0 10px">${MISSIONS[i].recap}</p>
       <p class="muted small" style="margin:0"><b style="color:var(--text)">Look for it in games:</b> ${MISSIONS[i].ask}</p></section>`).join('')}
@@ -734,6 +844,15 @@ PAGES.parents = () => `${head('Parent / coach', 'Talk it through', 'Ten minutes 
         <li><b class="t">Android</b><span>Open in Chrome, tap <strong>⋮</strong>, then <strong>Add to Home screen</strong>.</span></li>
       </ul>
       <p class="muted small" style="margin:12px 0 0">On iPhone and iPad this also stops Safari clearing everything saved here after a week without a visit.</p></section>
+    <section class="card panelpad" id="schedule" aria-labelledby="sct"><div class="k">Team schedule</div><h2 id="sct">Games and practices</h2>
+      <p class="muted" style="margin:0 0 10px">Import the team's calendar file and Player HQ reminds Jack to pick a mission before a game, and asks how it went after games and practices. Only the dates are kept, and whether each is a game or a practice.</p>
+      <ol class="qlist small"><li>On a computer, open the team app's full-calendar link (the https one) in Edge or Chrome. It saves a file ending in .ics.</li>
+        <li>Put the file where the iPad can open it, like OneDrive or iCloud Drive.</li>
+        <li>Here, tap Import and pick the file. Do it again when the schedule changes.</li></ol>
+      <div id="scnow"></div>
+      <div class="gacts bk"><label class="btn go" for="scfile">Import calendar file</label><input type="file" id="scfile" accept=".ics,text/calendar" class="vh">
+        <button class="btn" type="button" id="scdel" hidden>Remove the schedule</button></div>
+      <p class="note" id="scmsg" aria-live="polite"></p></section>
     <section class="card panelpad" id="backup" aria-labelledby="bkt"><div class="k">Backup</div><h2 id="bkt">Keep a copy</h2>
       <p class="muted" style="margin:0 0 14px">Everything this site saves lives on this device. Save a backup file now and then (on iPad it goes to the Files app), and restore it if Safari clears the site or you change device.</p>
       <div class="gacts bk"><button class="btn go" type="button" id="bksave">Save a backup</button>
@@ -746,7 +865,9 @@ PAGES.parents = () => `${head('Parent / coach', 'Talk it through', 'Ten minutes 
           <li>which lessons were played to the end, and on which day (for “next lesson”);</li>
           <li>the mission picked for the next game;</li>
           <li>the game log: the date, the mission, how it went, and the optional note typed after the game (the last 200 games);</li>
-          <li>the player profile: game format, formation, positions, side, and whether the league has a build-out line.</li></ul></li>
+          <li>the player profile: game format, formation, positions, side, and whether the league has a build-out line;</li>
+          <li>the team schedule, if one is imported: only the dates, and whether each is a game or a practice (no places, times or team names);</li>
+          <li>practice notes: the date, what the coach worked on, and one thing tried.</li></ul></li>
         <li>The Decision Lab saves nothing.</li>
         <li>A backup file holds the same things. It stays wherever you save it.</li>
         <li>No accounts, no sign-in, no names asked for.</li>
@@ -929,6 +1050,8 @@ bindMissions();
 bindGame();
 bindProfile();
 bindBackup();
+bindSchedule();
+bindWeek();
 if (PAGE === 'decisions') bindLab();
 if (location.hash && PAGE === 'missions') { const t = $(location.hash); if (t) t.scrollIntoView(); }
 })();
