@@ -59,7 +59,46 @@ const PATHS = [
    d:`Know what to look for, where to stand and what to do before the ball returns to play.`, ids:['05','6A','6B']}
 ];
 const byN = n => LESSONS.find(l => l.n === n);
-const PATH_ORDER = PATHS.flatMap(p => p.ids.map(byN));   // every lesson once, pathway by pathway
+
+/* ---------- player profile: saved on this device only (tacticsfile:profile) ----------
+   It sorts lessons, it never hides them. Name and number stay as they are for now (user, 2026-12-06).
+   The default is today's player: 7v7, 1-2-3-1, defender who sometimes plays wing, either side, no build-out line. */
+const PK = 'tacticsfile:profile';
+const FORMATS = {'11v11': ['1-4-4-2', '1-4-3-3', '1-4-2-3-1', '1-3-5-2'], '9v9': ['1-3-3-2', '1-3-2-3', '1-2-3-2'],
+  '7v7': ['1-2-3-1', '1-3-2-1', '1-3-1-2'], '5v5': ['1-2-2', '1-1-2-1'], '3v3': ['No keeper']};
+const ROLES = [['k', 'Keeper', 'keepers'], ['d', 'Defender', 'defenders'], ['m', 'Midfield', 'midfielders'], ['w', 'Winger', 'wingers'], ['f', 'Forward', 'forwards']];
+const SIDES = [['left', 'Left'], ['right', 'Right'], ['both', 'Both']];
+const PROFILE0 = {format: '7v7', formation: '1-2-3-1', main: 'd', other: ['w'], side: 'both', buildOut: false};
+function profile() {
+  let p = {}; try { p = JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) {}
+  p = Object.assign({}, PROFILE0, p);
+  if (!FORMATS[p.format]) p.format = PROFILE0.format;
+  if (!FORMATS[p.format].includes(p.formation)) p.formation = FORMATS[p.format][0];
+  if (!ROLES.some(r => r[0] === p.main)) p.main = PROFILE0.main;
+  p.other = (Array.isArray(p.other) ? p.other : []).filter(r => r !== p.main && ROLES.some(x => x[0] === r));
+  if (!SIDES.some(s => s[0] === p.side)) p.side = PROFILE0.side;
+  p.buildOut = p.buildOut === true;
+  return p;
+}
+const roleName = r => (ROLES.find(x => x[0] === r) || ROLES[1])[1];
+/* How much each lesson matters to each position: 2 key, 1 useful, 0 less so. A first pass for the coach to check. */
+const FIT = {
+  '01': {k: 0, d: 2, m: 2, w: 1, f: 1}, '02': {k: 0, d: 2, m: 1, w: 1, f: 0}, '03': {k: 0, d: 2, m: 1, w: 1, f: 0}, '04': {k: 1, d: 2, m: 1, w: 0, f: 0},
+  '05': {k: 1, d: 2, m: 2, w: 1, f: 1}, '6A': {k: 2, d: 2, m: 1, w: 0, f: 0}, '6B': {k: 1, d: 2, m: 1, w: 1, f: 0},
+  '07': {k: 0, d: 1, m: 1, w: 2, f: 1}, '08': {k: 0, d: 1, m: 2, w: 2, f: 1}, '09': {k: 0, d: 1, m: 2, w: 1, f: 2},
+  '10': {k: 0, d: 0, m: 1, w: 2, f: 2}, '11': {k: 0, d: 0, m: 1, w: 2, f: 2}, '12': {k: 1, d: 1, m: 2, w: 1, f: 1},
+  '13': {k: 1, d: 2, m: 2, w: 2, f: 2}, '14': {k: 0, d: 1, m: 2, w: 2, f: 2}
+};
+const PROF = profile();
+const fitScore = l => { const f = FIT[l.n] || {}; return 10 * (f[PROF.main] || 0) + Math.max(0, ...PROF.other.map(r => f[r] || 0)); };
+const keyFor = l => (FIT[l.n] || {})[PROF.main] === 2;
+/* Pathways most relevant to the player's position come first; lessons keep their order inside a pathway. */
+const PATHS_SORTED = PATHS.map((p, i) => [p, i, p.ids.reduce((s, n) => s + fitScore(byN(n)), 0) / p.ids.length])
+  .sort((a, b) => b[2] - a[2] || a[1] - b[1]).map(x => x[0]);
+const PATH_ORDER = PATHS_SORTED.flatMap(p => p.ids.map(byN));   // every lesson once, pathway by pathway
+/* Build-out line: at goal kicks the other team waits behind it until the ball is played. Clip 6A's Scenario 4
+   (three waiting on the edge of the box) can't happen then. Wording for the coach to check. */
+const BO_NOTE = `Your league has a build-out line: at goal kicks they wait behind it until the ball is played, so nobody can stand on the edge of the box like in Scenario 4.`;
 
 const MISSIONS = [
   {id:'01', lesson:0, key:'tacticsfile:mission:01-dont-dive-in', old:'jack-mission-Clip 1:', title:`Be a cat, not a dog`,
@@ -427,7 +466,7 @@ function shell() {
   const here = NAV.find(n => n[0] === PAGE);
   if (top) top.innerHTML =
     `<div class="crumb">Tactics File <span aria-hidden="true">/</span> <b>${BODY.dataset.crumb || (here ? here[1] : '')}</b></div>
-     <a class="player" href="${url('development/')}" aria-label="Jack, number 25, defender. My development"><span class="no">25</span><span><b>Jack</b><small>Defender · U10</small></span></a>`;
+     <a class="player" href="${url('development/')}" aria-label="Jack, number 25, ${roleName(PROF.main).toLowerCase()}, ${PROF.format}. Profile and development"><span class="no">25</span><span><b>Jack</b><small id="profsum">${roleName(PROF.main)} · ${PROF.format}</small></span></a>`;
   tabBar();
 }
 
@@ -581,7 +620,7 @@ function gameLog(n) {
 const lessonCard = l => l.href
   ? `<a class="card lcard" href="${url(l.href)}" data-cat="${l.cat}" data-ready="1">
       <div class="th">${l.img ? `<img src="${url(l.img)}" alt="" loading="lazy">` : `<span class="ph">${l.n}</span>`}<span class="num">Clip ${l.n}</span>${WATCHED()[lidL(l)] ? '<span class="badge ready">Watched</span>' : ''}</div>
-      <div class="bd"><span class="k cat">${l.cat} · ${l.dur}</span><h3>${l.t}</h3><p>${l.d}</p></div></a>`
+      <div class="bd"><span class="k cat">${l.cat} · ${l.dur}</span>${keyFor(l) ? `<span class="fitk">Key for ${ROLES.find(r => r[0] === PROF.main)[2]}</span>` : ''}<h3>${l.t}</h3><p>${l.d}</p>${l.n === '6A' && PROF.buildOut ? `<p class="bonote">${BO_NOTE}</p>` : ''}</div></a>`
   : `<div class="card lcard soon" data-cat="${l.cat}">
       <div class="th"><span class="ph">${l.n}</span><span class="num">Clip ${l.n}</span><span class="badge">Coming soon</span></div>
       <div class="bd"><span class="k cat">${l.cat}</span><h3>${l.t}</h3></div></div>`;
@@ -611,7 +650,7 @@ PAGES.hq = () => {
       <span class="chip">${review ? 'Time for a review' : `Today's session`}</span>
       <div class="k" style="margin-top:18px">Pathway ${P.n} · ${P.t} · Lesson ${P.ids.indexOf(L.n) + 1} of ${P.ids.length}</div>
       <h2 id="ft">${L.t}</h2>
-      <p>${L.d}</p>
+      <p>${L.d}</p>${L.n === '6A' && PROF.buildOut ? `<p class="bonote">${BO_NOTE}</p>` : ''}
       <ol class="sess">
         <li><a href="${url(L.href)}"><b>Watch the clip</b><small>${L.dur} · it stops ${nDec} times for you to make the call</small></a></li>
         ${dec ? `<li><a href="${url('decisions/#' + dec.id)}"><b>Try it in the Decision Lab</b><small>The same calls, drawn from above</small></a></li>` : ''}
@@ -640,7 +679,8 @@ PAGES.hq = () => {
 
 PAGES.library = () => {
   return `${head('Lesson library', 'Five pathways', `${LESSONS.length} lessons in ${PATHS.length} pathways. Work through them in order, or go straight to the one you need.`)}
-  ${PATHS.map(p => `<section class="pathsec" aria-labelledby="p${p.n}">
+  <p class="note sortnote">Sorted for a ${roleName(PROF.main).toLowerCase()}: pathways for your position first. Every lesson is still here. <a href="${url('development/#profile')}">Change the profile</a></p>
+  ${PATHS_SORTED.map(p => `<section class="pathsec" aria-labelledby="p${p.n}">
     <div class="pathhead"><div class="k">Pathway ${p.n} · ${p.ids.length} lessons${(n => n ? ` · ${n} watched` : '')(p.ids.filter(x => WATCHED()[lidL(byN(x))]).length)}</div><h2 id="p${p.n}">${p.t}</h2>
       <p class="sub">${p.sub}</p><p class="muted">${p.d}</p></div>
     <div class="lib">${p.ids.map(n => lessonCard(byN(n))).join('')}</div></section>`).join('')}`;
@@ -661,6 +701,10 @@ PAGES.missions = () => `${head('Game-day missions', 'Take it to the game', 'Pick
   <p class="note">Ticks are saved on this device only, and match the checklist at the end of each clip.</p>`;
 
 PAGES.development = () => `${head('My development', `What you're learning`, 'No scores here. Just what each lesson teaches and what you tried in games.')}
+  <section class="card panelpad prof" id="profile" aria-labelledby="proft"><div class="k">Player profile</div><h2 id="proft">How you play</h2>
+    <p class="muted" style="margin:0 0 6px">It puts the lessons for your position first. Nothing is hidden.</p>
+    <form id="profform"></form>
+    <p class="note" aria-live="polite" id="profsaved">Saved on this device only.</p></section>
   <div class="grid2">
     <section class="card panelpad"><div class="k">Game-day missions</div><h2>What you tried</h2>
       ${MISSIONS.map(m => { const n = ticked(m); return `<div class="mrow"><span><b>Mission ${m.id}</b> · ${m.title}</span><span class="muted small">${n} of ${m.items.length}</span></div>
@@ -690,14 +734,21 @@ PAGES.parents = () => `${head('Parent / coach', 'Talk it through', 'Ten minutes 
         <li><b class="t">Android</b><span>Open in Chrome, tap <strong>⋮</strong>, then <strong>Add to Home screen</strong>.</span></li>
       </ul>
       <p class="muted small" style="margin:12px 0 0">On iPhone and iPad this also stops Safari clearing everything saved here after a week without a visit.</p></section>
+    <section class="card panelpad" id="backup" aria-labelledby="bkt"><div class="k">Backup</div><h2 id="bkt">Keep a copy</h2>
+      <p class="muted" style="margin:0 0 14px">Everything this site saves lives on this device. Save a backup file now and then (on iPad it goes to the Files app), and restore it if Safari clears the site or you change device.</p>
+      <div class="gacts bk"><button class="btn go" type="button" id="bksave">Save a backup</button>
+        <label class="btn" for="bkfile">Restore a backup</label><input type="file" id="bkfile" accept=".json,application/json" class="vh"></div>
+      <p class="note" id="bkmsg" aria-live="polite"></p></section>
     <section class="card panelpad"><div class="k">Privacy</div><h2>What this site keeps</h2>
       <ul class="qlist">
         <li>Saved in this browser, on this device only:
           <ul><li>mission ticks;</li>
           <li>which lessons were played to the end, and on which day (for “next lesson”);</li>
           <li>the mission picked for the next game;</li>
-          <li>the game log: the date, the mission, how it went, and the optional note typed after the game (the last 200 games).</li></ul></li>
+          <li>the game log: the date, the mission, how it went, and the optional note typed after the game (the last 200 games);</li>
+          <li>the player profile: game format, formation, positions, side, and whether the league has a build-out line.</li></ul></li>
         <li>The Decision Lab saves nothing.</li>
+        <li>A backup file holds the same things. It stays wherever you save it.</li>
         <li>No accounts, no sign-in, no names asked for.</li>
         <li>No analytics, no ads, no third-party scripts.</li>
         <li>Nothing is sent anywhere. Clearing this site's data removes all of it.</li>
@@ -778,13 +829,13 @@ function bindLab() {
       <g class="jk" style="transform:translate(${s.jack[0]}px,${s.jack[1]}px);transition:transform .7s cubic-bezier(.3,.7,.3,1)">
         <circle r="19" fill="none" stroke="#a5f34d" stroke-width="2" opacity=".55"/>${token(0, 0, 'j', s.jn || 25)}${label(0, 34, 'YOU')}</g>`;
     $('#scq').innerHTML = `<div class="k">Clip ${L.n} · ${L.t} · ${/^6/.test(L.n) ? 'Scenario' : 'Decision'} ${s.n} of ${k}</div>
-      <h2>${s.q}</h2><p class="sit">${s.sit}</p>`;
+      <h2>${s.q}</h2><p class="sit">${s.sit}</p>${s.id === 'c6ad4' && PROF.buildOut ? `<p class="bonote">${BO_NOTE}</p>` : ''}`;
     const ord = s.o.map((_, j) => j);   // new order each time, letters stay A, B, C top to bottom
     for (let i = ord.length - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1)); [ord[i], ord[r]] = [ord[r], ord[i]]; }
     scn.innerHTML = `<div class="opts">${ord.map((j, k) => `<button type="button" data-o="${j}">${'ABC'[k]} · ${s.o[j][0].replace(/^[A-C] · /, '')}</button>`).join('')}</div>
       <div class="fb" role="status" hidden></div>
       <div class="labnav"><button class="btn" type="button" data-nav="-1">← Previous</button>
-        <select id="labsel" aria-label="Choose a moment (${idx + 1} of ${DEC.length})">${PATHS.map(P => `<optgroup label="${P.n} · ${P.t}">${DEC.map((d, j) => P.ids.includes(LESSONS[d.clip].n)
+        <select id="labsel" aria-label="Choose a moment (${idx + 1} of ${DEC.length})">${PATHS_SORTED.map(P => `<optgroup label="${P.n} · ${P.t}">${DEC.map((d, j) => P.ids.includes(LESSONS[d.clip].n)
           ? `<option value="${j}"${j === idx ? ' selected' : ''}>Clip ${LESSONS[d.clip].n} · ${LESSONS[d.clip].t} · ${d.n}</option>` : '').join('')}</optgroup>`).join('')}</select>
         <button class="btn go" type="button" data-nav="1">Next →</button></div>
       <p class="note">Nothing is saved here. Want to see it move? <a href="${url(L.href)}">Watch Clip ${L.n}</a>.</p>`;
@@ -810,11 +861,74 @@ function bindLab() {
 }
 
 /* ---------- go ---------- */
+/* ---------- profile form (My development) ---------- */
+function bindProfile() {
+  const f = $('#profform'); if (!f) return;
+  const pill = (type, name, v, txt, on) => `<label><input type="${type}" name="${name}" value="${v}"${on ? ' checked' : ''}><span>${txt}</span></label>`;
+  const draw = () => {
+    const p = profile();
+    f.innerHTML = `<fieldset><legend>Game format</legend><div class="seg">${Object.keys(FORMATS).map(k => pill('radio', 'format', k, k, p.format === k)).join('')}</div></fieldset>
+      <div class="pf"><label for="pfm">Formation</label><select id="pfm" name="formation">${FORMATS[p.format].map(x => `<option${x === p.formation ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
+      <fieldset><legend>Main position</legend><div class="seg">${ROLES.map(([k, n]) => pill('radio', 'main', k, n, p.main === k)).join('')}</div></fieldset>
+      <fieldset><legend>Also plays</legend><div class="seg">${ROLES.filter(r => r[0] !== p.main).map(([k, n]) => pill('checkbox', 'other', k, n, p.other.includes(k))).join('')}</div></fieldset>
+      <fieldset><legend>Side</legend><div class="seg">${SIDES.map(([k, n]) => pill('radio', 'side', k, n, p.side === k)).join('')}</div></fieldset>
+      <label class="tog"><input type="checkbox" name="buildOut"${p.buildOut ? ' checked' : ''}><span>Our league uses a build-out line at goal kicks</span></label>
+      ${p.format === '7v7' && p.formation === '1-2-3-1' ? '' : `<p class="note">New Decision Lab moments are being built for 7v7 1-2-3-1 first. Other formats come later.</p>`}`;
+  };
+  f.addEventListener('submit', e => e.preventDefault());
+  f.addEventListener('change', e => {
+    const fd = new FormData(f), p = {format: fd.get('format'), formation: fd.get('formation'), main: fd.get('main'),
+      other: fd.getAll('other'), side: fd.get('side'), buildOut: !!fd.get('buildOut')};
+    saveJ(PK, p); saveJ(PK, profile());   /* store it tidied: e.g. a new format gets its own first formation */
+    const q = profile(), sum = $('#profsum');
+    if (sum) sum.textContent = `${roleName(q.main)} · ${q.format}`;
+    const nm = e.target.name, val = e.target.value;
+    draw();
+    const back = nm === 'formation' ? $('#pfm', f) : $(`[name="${nm}"][value="${val}"]`, f) || $(`[name="${nm}"]`, f);
+    if (back) back.focus({preventScroll: true});
+    $('#profsaved').textContent = `Saved on this device only. Lessons are now sorted for a ${roleName(q.main).toLowerCase()}.`;
+  });
+  draw();
+}
+/* ---------- backup and restore (Parent / coach): everything saved under tacticsfile: ---------- */
+function bindBackup() {
+  const sv = $('#bksave'), fi = $('#bkfile'), msg = $('#bkmsg'); if (!sv) return;
+  const ours = () => { const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('tacticsfile:')) ks.push(k); } return ks; };
+  sv.addEventListener('click', () => {
+    const data = {}; ours().forEach(k => { data[k] = localStorage.getItem(k); });
+    const blob = new Blob([JSON.stringify({app: 'tactics-file', version: 1, saved: today(), data}, null, 1)], {type: 'application/json'});
+    const a = D.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tactics-file-backup-${today()}.json`;
+    D.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    msg.textContent = `Backup made (${Object.keys(data).length} items). Keep the file somewhere safe.`;
+  });
+  fi.addEventListener('change', () => {
+    const file = fi.files[0]; if (!file) return;
+    if (file.size > 1e6) { msg.textContent = `That file is too big to be a Tactics File backup. Nothing changed.`; fi.value = ''; return; }
+    const r = new FileReader();
+    r.onload = () => {
+      let b = null; try { b = JSON.parse(r.result); } catch (e) {}
+      const ok = b && b.app === 'tactics-file' && b.data && typeof b.data === 'object' && !Array.isArray(b.data) &&
+        Object.entries(b.data).every(([k, v]) => k.startsWith('tacticsfile:') && typeof v === 'string');
+      fi.value = '';
+      if (!ok) { msg.textContent = `That file isn't a Tactics File backup. Nothing changed.`; return; }
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(b.saved) ? b.saved : 'an unknown day';
+      if (!confirm(`Replace everything saved on this device with the backup from ${day}?`)) return;
+      ours().forEach(k => localStorage.removeItem(k));
+      for (const [k, v] of Object.entries(b.data)) localStorage.setItem(k, v);
+      msg.textContent = `Restored ${Object.keys(b.data).length} items from ${day}.`;
+      setTimeout(() => location.reload(), 900);
+    };
+    r.readAsText(file);
+  });
+}
+
 shell();
 const main = $('#main');
 if (main && PAGES[PAGE] && !BODY.dataset.static) main.innerHTML = PAGES[PAGE]();
 bindMissions();
 bindGame();
+bindProfile();
+bindBackup();
 if (PAGE === 'decisions') bindLab();
 if (location.hash && PAGE === 'missions') { const t = $(location.hash); if (t) t.scrollIntoView(); }
 })();

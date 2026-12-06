@@ -256,3 +256,23 @@ a.lcard:hover{border-color:var(--green);transform:translateY(-2px)}
   .moresheet a svg{width:20px;height:20px;color:var(--muted)}
   .moresheet a[aria-current=page]{color:var(--green);background:rgb(165 243 77/.1)}.moresheet a[aria-current=page] svg{color:var(--green)}
 }
+
+/* player profile (My development), backup (Parent / coach), position notes */
+.prof{margin:0 0 18px}
+.prof fieldset{border:0;margin:0 0 12px;padding:0}
+.prof legend,.prof .pf label{font-size:13px;font-weight:750;color:var(--muted);margin:0 0 6px;padding:0}
+.prof .pf{display:grid;gap:6px;margin:0 0 12px;max-width:260px}
+.prof select{min-height:46px;padding:10px 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:inherit;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:9px;border:1px solid var(--line2);font-weight:750;font-size:15px}
+.seg input:checked+span{background:var(--green);border-color:var(--green);color:#071003}
+.seg input:focus-visible+span{outline:3px solid var(--green);outline-offset:2px}
+.prof .tog{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:650}
+.prof .tog input{width:24px;height:24px;accent-color:var(--green);flex:none}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.bk label.btn:focus-within{outline:3px solid var(--green);outline-offset:2px}
+.lcard .fitk{display:inline-block;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#071003;background:var(--green);border-radius:5px;padding:3px 7px}
+.bonote{margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--green);background:rgb(165 243 77/.07);color:var(--text);font-size:13.5px}
+.sortnote{margin:-6px 0 20px}.sortnote a{color:var(--green)}
