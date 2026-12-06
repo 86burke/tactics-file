@@ -220,13 +220,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&on()&&!cur())set(fa
       <li>When your partner steps up, where do you go?</li>
       <li>What does split the space mean?</li>
       <li>When #11 beats your partner, what is your first step?</li>
-      <li>Why take away the pass first?</li>
+      <li>Why was the pass the biggest danger to stop?</li>
       <li>How do you block a shot?</li>
       <li>If you get it wrong, where do you sprint?</li>
     </ol>
     <small>Answers are in the steps. Pause on any step and point at the screen.</small>
   </div>
-  <div class="mis" id="mission"><h2>Game-day mission 04</h2><p>Tick these off after the game.</p><ul></ul><p class="n"></p><p>Did you shift over when your partner stepped up, and take away the pass first?</p></div>
+  <div class="mis" id="mission"><h2>Game-day mission 04</h2><p>Tick these off after the game.</p><ul></ul><p class="n"></p><p>Did you shift over when your partner stepped up, and stop the biggest danger first?</p></div>
 </section>
 
 <script>
@@ -426,7 +426,7 @@ const over={
  mission:missionCard('04','Cover your partner',['<b>Shift</b> when your partner steps up','Take away <b>the pass first</b>','Block shots <b>side-on</b>','<b>Talk</b> to your partner'])};
 const quizzes=[quiz(TL,3,'d1','V14a',.4,'Decision 1: Your partner steps up to #11. Where do you go?',[['A · Stay flat on #7',0,'That leaves a huge gap if #11 gets past.'],['B · Shift over and split the space',1,'Right! Halfway, so you can help either way.'],['C · Run to help #4',0,'Then #7 is left free.']]),
  quiz(TL,3,'d2','V15a',.4,'Decision 2: #11 is past your partner. First step?',[['A · Run straight at #11',0,'Then he just passes to #7. That’s the wrong way.'],['B · Step into the passing lane',1,'Yes! Take away the pass, then close him down.'],['C · Stay with #7',0,'Then he walks in and shoots.']])];
-const mission=['Shift when your partner steps up','Take away the pass first','Block shots side-on','Talk to your partner'];
+const mission=['Shift when your partner steps up','Stop the biggest danger first: usually the pass','Block shots side-on','Talk to your partner'];
 return{cams,people,WRONG,RIGHT,T0:TL.T0,END:TL.END,CAPS:TL.CAPS,over,SCENES:TL.SCENES,OVERLAYS:TL.OVERLAYS,quizzes,mission,VO:TL.VO,SFX:TL.SFX,videoLS:1.3,toastTop:880};
 })();
 const VIDEO=!!window.__VIDEO;

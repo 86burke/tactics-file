@@ -401,7 +401,7 @@ const over={
  mission:missionCard('12','Pass and move',['<b>Take 3 steps</b> after every pass','<b>Move where the passer can see you</b>','<b>First touch forward</b> when it comes back','<b>Count your give-and-goes</b>'])};
 const quizzes=[quiz(TL,3,'d1','V11a',.4,'Decision 1: You just passed and #5 is next to you. What now?',[['A · Stand and watch',0,'Then #7 has no pass back.'],['B · Move 3 steps to where #7 can see you',1,'Right! Pass, then go.'],['C · Run at #7',0,'You bring #5 right to him.']]),
  quiz(TL,3,'d2','V12a',.4,'Decision 2: It’s coming back and #5 is behind you. First touch?',[['A · Stop it dead',0,'#5 catches up and takes it.'],['B · Touch it forward and shoot',1,'Yes! You’re already through.'],['C · Pass it straight back',0,'You were already through. Go!']])];
-const mission=['Take 3 steps after every pass','Move where the passer can see you','First touch forward when it comes back','Count your give-and-goes'];
+const mission=['After you pass, move to get open again','Move where the passer can see you','First touch forward when it comes back','Count your give-and-goes'];
 return{cams,people,WRONG,RIGHT,T0:TL.T0,END:TL.END,CAPS:TL.CAPS,over,SCENES:TL.SCENES,OVERLAYS:TL.OVERLAYS,quizzes,mission,VO:TL.VO,SFX:TL.SFX,videoLS:1.3,toastTop:880,povNear:.4,goalLabel:'THEIR GOAL',goalXY:[10,23.5],sideX:20,field3:1,figH:2.4};
 })();
 const VIDEO=!!window.__VIDEO;
