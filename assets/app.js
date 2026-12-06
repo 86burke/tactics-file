@@ -44,6 +44,22 @@ const LESSONS = [
 ];
 const READY = LESSONS.filter(l => l.href);
 
+/* Pathways (names and wording: the user's). The order here is the order lessons come in. */
+const PATHS = [
+  {n:'01', t:`The Intelligent Defender`, sub:`Defensive positioning, patience and awareness`,
+   d:`Learn how to stop attacks without unnecessarily chasing or diving into tackles.`, ids:['01','02','03','04']},
+  {n:'02', t:`The Intelligent Teammate`, sub:`Movement, support and possession`,
+   d:`Understand how to influence the game even when you don't have the ball.`, ids:['07','09','12','13']},
+  {n:'03', t:`The Intelligent Attacker`, sub:`Creating opportunities and recognizing space`,
+   d:`Learn to read defenders, exploit openings and create scoring opportunities.`, ids:['10','11']},
+  {n:'04', t:`The Complete Player`, sub:`Transitions, team shape and responsibility`,
+   d:`Recognize changing game situations and understand how individual movement affects the entire team.`, ids:['08','14']},
+  {n:'05', t:`The Prepared Player`, sub:`Restarts and special game situations`,
+   d:`Know what to look for, where to stand and what to do before the ball returns to play.`, ids:['05','6A','6B']}
+];
+const byN = n => LESSONS.find(l => l.n === n);
+const PATH_ORDER = PATHS.flatMap(p => p.ids.map(byN));   // every lesson once, pathway by pathway
+
 const MISSIONS = [
   {id:'01', lesson:0, key:'tacticsfile:mission:01-dont-dive-in', old:'jack-mission-Clip 1:', title:`Be a cat, not a dog`,
    recap:`Dogs charge in. Cats get close, wait, then pounce.`,
@@ -370,11 +386,11 @@ PAGES.hq = () => {
 };
 
 PAGES.library = () => {
-  const cats = ['All', ...new Set(LESSONS.map(l => l.cat)), 'Ready now'];
-  return `${head('Lesson library', 'Every clip, one place', READY.length < LESSONS.length ? `${LESSONS.length} lessons planned. ${READY.length} are ready now, the rest are on the way.` : `All ${LESSONS.length} lessons, ready to watch.`)}
-  <div class="filters" role="group" aria-label="Filter lessons">${cats.map((c, i) => `<button type="button" data-f="${c}" aria-pressed="${i === 0}">${c}</button>`).join('')}</div>
-  <div class="lib">${LESSONS.map(lessonCard).join('')}</div>
-  <p class="note">Groups are a rough guide.</p>`;
+  return `${head('Lesson library', 'Five pathways', `${LESSONS.length} lessons in ${PATHS.length} pathways. Work through them in order, or go straight to the one you need.`)}
+  ${PATHS.map(p => `<section class="pathsec" aria-labelledby="p${p.n}">
+    <div class="pathhead"><div class="k">Pathway ${p.n} · ${p.ids.length} lessons</div><h2 id="p${p.n}">${p.t}</h2>
+      <p class="sub">${p.sub}</p><p class="muted">${p.d}</p></div>
+    <div class="lib">${p.ids.map(n => lessonCard(byN(n))).join('')}</div></section>`).join('')}`;
 };
 function bindLibrary() {
   const bs = $$('.filters button');

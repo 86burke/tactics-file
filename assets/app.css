@@ -219,3 +219,10 @@ a.lcard:hover{border-color:var(--green);transform:translateY(-2px)}
 .game .reset{padding:6px 0}
 .sec{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 0 12px}
 .glog span:first-child{display:grid;gap:2px}.glog small{color:var(--muted);font-size:13px}
+
+/* library pathways */
+.pathsec{margin:0 0 34px}
+.pathhead{margin:0 0 14px;max-width:760px}
+.pathhead h2{margin:4px 0 2px;font-size:24px}
+.pathhead .sub{margin:0 0 4px;font-weight:700;color:var(--text)}
+.pathhead .muted{margin:0;font-size:14.5px}
