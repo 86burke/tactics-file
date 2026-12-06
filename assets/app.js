@@ -142,33 +142,36 @@ const ASK = [
 ];
 
 /* Decision Lab. Questions, options and feedback are the lessons' own words.
-   Pitch drawing: your half, your goal at the bottom. [x, y, team, number]; r = them, t = teammate.
-   Option: [label, correct, feedback, where you move, result arrows, labels, curve point] */
+   Pitch drawing: your half, your goal at the bottom, Jack on the left side as in the lessons
+   (their #7 is the winger he marks, our #11 is up the left, our #4 is the right centre-back).
+   [x, y, team, number]; r = them, t = teammate.
+   Option: [label, correct, feedback, where you move, result arrows, labels, curve point].
+   The options are shuffled each time a moment is shown, like the lessons. */
 const DEC = [
   {id:'c1d1', clip:0, n:1, q:`The ball is still at his feet. What do you do?`,
-   sit:`He's dribbling at you down the right side. You closed him down fast, slowed down, and turned side-on.`,
-   p:[[330,118,'r',7],[240,316,'t',1]], ball:[334,142], jack:[316,206], arr:[[334,152,341,184,'w']],
-   o:[[`A · Tackle now`,0,`Too early. The ball is still close to his feet, so he just goes past you. That’s diving in.`,[332,148],[[348,150,300,276,'r']]],
-      [`B · Jockey and protect the middle`,1,`Right! Stay balanced, keep him going to the sideline, and wait for a bad touch.`,[324,186],[[348,138,432,198,'r']],[[410,236,'Toward the sideline']]],
-      [`C · Back away toward goal`,0,`Too far. Backing off gives him space to shoot. Stay close enough to pressure him.`,[298,270],[[336,150,246,326,'r']]]]},
+   sit:`He's dribbling at you down the left side. You closed him down fast, slowed down, and turned side-on.`,
+   p:[[150,118,'r',7],[240,316,'t',1]], ball:[146,142], jack:[164,206], arr:[[146,152,139,184,'w']],
+   o:[[`A · Tackle now`,0,`Too early. The ball is still close to his feet, so he just goes past you. That’s diving in.`,[148,148],[[132,150,180,276,'r']]],
+      [`B · Jockey and protect the middle`,1,`Right! Stay balanced, keep him going to the sideline, and wait for a bad touch.`,[156,186],[[132,138,48,198,'r']],[[78,236,'Toward the sideline']]],
+      [`C · Back away toward goal`,0,`Too far. Backing off gives him space to shoot. Stay close enough to pressure him.`,[182,270],[[144,150,234,326,'r']]]]},
   {id:'c1d2', clip:0, n:2, q:`He pushed the ball away from his foot. Now what?`,
    sit:`You jockeyed him toward the sideline. He takes a heavy touch and the ball rolls away from his foot.`,
-   p:[[370,138,'r',7],[180,236,'t',4],[240,316,'t',1]], ball:[394,180], jack:[362,208], arr:[], lab:[[426,214,'Heavy touch']],
-   o:[[`A · Keep waiting`,0,`You waited for this moment! If you wait now, he catches up to it.`,[362,208],[[372,150,388,174,'r']]],
-      [`B · Back off`,0,`Backing off hands it right back to him.`,[350,264],[[372,150,388,174,'r']]],
-      [`C · Step in and win it`,1,`Yes! That’s the moment. Win it, protect it, find a teammate.`,[388,192],[[378,198,194,236,'g']]]]},
+   p:[[110,138,'r',7],[300,236,'t',4],[240,316,'t',1]], ball:[86,180], jack:[118,208], arr:[], lab:[[52,166,'Heavy touch']],
+   o:[[`A · Keep waiting`,0,`You waited for this moment! If you wait now, he catches up to it.`,[118,208],[[108,150,92,174,'r']]],
+      [`B · Back off`,0,`Backing off hands it right back to him.`,[130,264],[[108,150,92,174,'r']]],
+      [`C · Step in and win it`,1,`Yes! That’s the moment. Win it, protect it, find a teammate.`,[92,192],[[102,198,286,236,'g']]]]},
   {id:'c2d1', clip:1, n:1, q:`The ball went back, far away. Where do you go?`,
-   sit:`You're marking #9 near your box. His team passes the ball back, far up the field.`,
-   p:[[272,188,'r',9],[118,52,'r',10],[240,316,'t',1]], ball:[132,62], jack:[276,212], arr:[[262,176,142,70,'w']],
-   o:[[`A · Stay tight on him`,0,`Too close. With the ball far away, he can spin and run in behind you.`,[276,212],[[292,196,326,280,'r']]],
-      [`B · Drop back to 3 big steps`,1,`Right! Ball far, rubber band out. Stay goal-side.`,[256,264],[],[[330,248,'3 big steps']]],
-      [`C · Chase the ball`,0,`Then your man is wide open. Stay with your man.`,[154,98],[[140,72,262,180,'r']]]]},
+   sit:`You're marking #7, their winger. His team passes the ball back to #10, far up the field.`,
+   p:[[118,188,'r',7],[230,52,'r',10],[240,316,'t',1]], ball:[216,62], jack:[122,214], arr:[[128,176,222,70,'w']],
+   o:[[`A · Stay tight on him`,0,`Too close. With the ball far away, he can spin and run in behind you.`,[122,214],[[130,200,180,282,'r']]],
+      [`B · Drop back to 3 big steps`,1,`Right! Ball far, rubber band out. Stay goal-side.`,[158,260],[],[[232,238,'3 big steps']]],
+      [`C · Chase the ball`,0,`Then your man is wide open. Stay with your man.`,[204,96],[[212,72,128,180,'r']]]]},
   {id:'c2d2', clip:1, n:2, q:`The pass is slow and you're one step away. Now what?`,
    sit:`#10 passes to your man. The pass is slow, and you're one big step behind him, goal-side.`,
-   p:[[272,188,'r',9],[110,128,'r',10],[392,96,'t',8],[240,316,'t',1]], ball:[186,156], jack:[280,216], arr:[[124,134,262,184,'w']],
-   o:[[`A · Wait behind him`,0,`Safe, but you missed your chance. The pass was slow enough to win.`,[280,216],[]],
-      [`B · Step in front and take it`,1,`Yes! Go around him, not through his back, and take the ball.`,[236,174],[[248,164,380,102,'g']],[],[236,222]],
-      [`C · Back off`,0,`Backing off gives him time to turn and face you.`,[272,268],[[272,202,268,240,'r']]]]}
+   p:[[118,188,'r',7],[250,118,'r',10],[70,92,'t',11],[240,316,'t',1]], ball:[188,151], jack:[134,218], arr:[[238,124,130,182,'w']],
+   o:[[`A · Wait behind him`,0,`Safe, but you missed your chance. The pass was slow enough to win.`,[134,218],[]],
+      [`B · Step in front and take it`,1,`Yes! Go around him, not through his back, and take the ball.`,[160,166],[[152,158,80,104,'g']],[],[172,208]],
+      [`C · Back off`,0,`Backing off gives him time to turn and face you.`,[140,268],[[126,202,152,240,'r']]]]}
 ];
 
 /* ---------- small helpers ---------- */
@@ -524,7 +527,9 @@ function bindLab() {
         <circle r="19" fill="none" stroke="#a5f34d" stroke-width="2" opacity=".55"/>${token(0, 0, 'j', 25)}${label(0, 34, 'YOU')}</g>`;
     $('#scq').innerHTML = `<div class="k">Clip ${L.n} · ${L.t} · Decision ${s.n} of 2</div>
       <h2>${s.q}</h2><p class="sit">${s.sit}</p>`;
-    scn.innerHTML = `<div class="opts">${s.o.map((o, j) => `<button type="button" data-o="${j}">${o[0]}</button>`).join('')}</div>
+    const ord = s.o.map((_, j) => j);   // new order each time, letters stay A, B, C top to bottom
+    for (let i = ord.length - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1)); [ord[i], ord[r]] = [ord[r], ord[i]]; }
+    scn.innerHTML = `<div class="opts">${ord.map((j, k) => `<button type="button" data-o="${j}">${'ABC'[k]} · ${s.o[j][0].replace(/^[A-C] · /, '')}</button>`).join('')}</div>
       <div class="fb" role="status" hidden></div>
       <div class="labnav"><button class="btn" type="button" data-nav="-1">← Previous</button>
         <span class="dots" aria-label="Moment ${idx + 1} of ${DEC.length}">${DEC.map((_, j) => `<i class="${j === idx ? 'on' : ''}"></i>`).join('')}</span>
@@ -533,7 +538,7 @@ function bindLab() {
   }
   function choose(j) {
     const s = DEC[idx], o = s.o[j], ok = !!o[1], jk = $('.jk', lay), out = $('#out', lay), fb = $('.fb', scn);
-    $$('.opts button', scn).forEach((b, k) => { b.classList.toggle('right', k === j && ok); b.classList.toggle('wrong', k === j && !ok); b.setAttribute('aria-pressed', k === j); });
+    $$('.opts button', scn).forEach(b => { const on = +b.dataset.o === j; b.classList.toggle('right', on && ok); b.classList.toggle('wrong', on && !ok); b.setAttribute('aria-pressed', on); });
     jk.style.transform = `translate(${s.jack[0]}px,${s.jack[1]}px)`;
     const moved = Math.hypot(o[3][0] - s.jack[0], o[3][1] - s.jack[1]) > 4;
     out.innerHTML = (moved ? arrow([s.jack[0], s.jack[1], o[3][0], o[3][1], ok ? 'g' : 'r', ...(o[6] || [])], 18) : '') + o[4].map(a => arrow(a)).join('');
