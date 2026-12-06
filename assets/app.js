@@ -1,7 +1,8 @@
 /* Tactics File site script.
    Builds the shared menu and fills each page from the data below.
-   No network calls, no tracking. The only thing stored is the game-day checklist ticks,
-   under the same localStorage names the lessons use, so ticks match in both places. */
+   No network calls, no tracking. Stored on this device only (the Parent / coach page lists it): mission ticks
+   (same localStorage names the lessons use, so ticks match in both places), lessons watched, the game-day pick
+   and the game log. */
 (function () {
 'use strict';
 const D = document, BODY = D.body, PAGE = BODY.dataset.page || '', BASE = BODY.dataset.base || '';
@@ -477,6 +478,15 @@ const HOW = [
   [`I tried it more than once`, `That's how it starts to feel normal.`],
   [`It's starting to feel easy`, `Nice work. Ready to pick a new one?`]
 ];
+/* Which mission the picker starts on (any other can still be picked). The latest lesson played to the end, unless
+   the last game came after it: then that game's mission again ("keep it for the next game"). Else the first one. */
+function suggestMission(last) {
+  const w = WATCHED(); let L = null;
+  PATH_ORDER.forEach(l => { const d = w[lidL(l)]; if (d && (!L || d >= w[lidL(L)])) L = l; });   // same day: later in the pathways
+  const li = L ? MISSIONS.findIndex(m => m.lesson === LESSONS.indexOf(L)) : -1, gi = last ? mIdx(last.lesson) : -1;
+  if (li >= 0 && (gi < 0 || w[lidL(L)] >= last.date)) return li;
+  return gi >= 0 ? gi : 0;
+}
 const gameCard = () => `<section class="card mission game" id="game" aria-label="Your game-day mission"></section>`;
 function bindGame() {
   const el = $('#game'); if (!el) return;
@@ -489,7 +499,7 @@ function bindGame() {
     view = ci < 0 ? 'pick' : (view === 'after' ? 'after' : 'set');
     if (view === 'pick') {
       const last = log().slice(-1)[0];
-      if (mi == null) mi = last && mIdx(last.lesson) >= 0 ? mIdx(last.lesson) : 0;
+      if (mi == null) mi = suggestMission(last);
       const m = MISSIONS[mi];
       el.innerHTML = `<div class="k">Before the game</div><h3>Pick one thing for your next game</h3>
         <p>${last ? `Last game: “${esc(HOW[last.how][0])}”` : 'Just one. One is plenty.'}</p>
@@ -528,7 +538,7 @@ function bindGame() {
       const m = MISSIONS[mIdx(cur.lesson)];
       saveJ(GL, log().concat({date: today(), lesson: cur.lesson, item: cur.item, how, note: note.trim()}).slice(-200));
       if (how > 0) { const st = load(m.key); st[cur.item] = true; save(m.key, st); }   // tried it: tick it in the checklist too
-      saveJ(GK, null); mi = mIdx(cur.lesson); view = 'done'; DRAWS.forEach(f => f());
+      saveJ(GK, null); mi = null; view = 'done'; DRAWS.forEach(f => f());
     }
     else if (a === 'next') view = 'pick';
     draw(); const f = $('button, select', el); if (a && f && a !== 'pick') f.focus({preventScroll: true});
@@ -609,14 +619,6 @@ PAGES.library = () => {
       <p class="sub">${p.sub}</p><p class="muted">${p.d}</p></div>
     <div class="lib">${p.ids.map(n => lessonCard(byN(n))).join('')}</div></section>`).join('')}`;
 };
-function bindLibrary() {
-  const bs = $$('.filters button');
-  bs.forEach(b => b.addEventListener('click', () => {
-    bs.forEach(x => x.setAttribute('aria-pressed', x === b));
-    const f = b.dataset.f;
-    $$('.lcard').forEach(c => { c.hidden = !(f === 'All' || (f === 'Ready now' ? c.dataset.ready : c.dataset.cat === f)); });
-  }));
-}
 
 /* The Training room was folded into Player HQ's "Today's session" (user's choice); training/ now sends people to Player HQ. */
 PAGES.decisions = () => `${head('Decision Lab', 'Make the call', 'Moments from the lessons, drawn from above. Pick what you would do, then try the others to compare.')}
@@ -656,18 +658,23 @@ PAGES.parents = () => `${head('Parent / coach', 'Talk it through', 'Ten minutes 
     <section class="card panelpad"><div class="k">Quick check · Clip 01</div><h2>Which stance looks better?</h2>
       <p class="muted" style="margin:0 0 16px">Three moments, two versions each. He picks one and says why. There's no wrong answer, and his words help decide which version stays.</p>
       <a class="btn go" href="${url('stance-check/')}">Open the stance check</a></section>
-    <section class="card panelpad"><div class="k">On a phone</div><h2>Add it to the home screen</h2>
+    <section class="card panelpad"><div class="k">On a phone or iPad</div><h2>Add it to the home screen</h2>
       <ul class="steps-plain">
-        <li><b class="t">iPhone</b><span>Open in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</span></li>
+        <li><b class="t">iPhone · iPad</b><span>Open in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</span></li>
         <li><b class="t">Android</b><span>Open in Chrome, tap <strong>⋮</strong>, then <strong>Add to Home screen</strong>.</span></li>
       </ul>
-      <p class="muted small" style="margin:12px 0 0">On iPhone this also stops Safari clearing the mission ticks after a week without a visit.</p></section>
+      <p class="muted small" style="margin:12px 0 0">On iPhone and iPad this also stops Safari clearing everything saved here after a week without a visit.</p></section>
     <section class="card panelpad"><div class="k">Privacy</div><h2>What this site keeps</h2>
       <ul class="qlist">
-        <li>Mission ticks, saved in this browser on this device only.</li>
+        <li>Saved in this browser, on this device only:
+          <ul><li>mission ticks;</li>
+          <li>which lessons were played to the end, and on which day (for “next lesson”);</li>
+          <li>the mission picked for the next game;</li>
+          <li>the game log: the date, the mission, how it went, and the optional note typed after the game (the last 200 games).</li></ul></li>
+        <li>The Decision Lab saves nothing.</li>
         <li>No accounts, no sign-in, no names asked for.</li>
         <li>No analytics, no ads, no third-party scripts.</li>
-        <li>Nothing is sent anywhere. Clearing this site's data removes the ticks.</li>
+        <li>Nothing is sent anywhere. Clearing this site's data removes all of it.</li>
       </ul></section>
   </div>`;
 
@@ -782,7 +789,6 @@ const main = $('#main');
 if (main && PAGES[PAGE] && !BODY.dataset.static) main.innerHTML = PAGES[PAGE]();
 bindMissions();
 bindGame();
-if (PAGE === 'library') bindLibrary();
 if (PAGE === 'decisions') bindLab();
 if (location.hash && PAGE === 'missions') { const t = $(location.hash); if (t) t.scrollIntoView(); }
 })();
