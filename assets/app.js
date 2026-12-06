@@ -65,62 +65,77 @@ const MISSIONS = [
   {id:'01', lesson:0, key:'tacticsfile:mission:01-dont-dive-in', old:'jack-mission-Clip 1:', title:`Be a cat, not a dog`,
    recap:`Dogs charge in. Cats get close, wait, then pounce.`,
    ask:`Did you make it harder for your man to attack, even when you didn’t win the ball?`,
+   ids:['close-no-dive','sideline','bad-touch','sprint-back'],
    items:[`Close down an attacker without diving in`,`Send an attacker toward the sideline`,`Wait for the bad touch before you tackle`,`Beaten? Sprint back goal-side`]},
   {id:'02', lesson:1, key:'tacticsfile:mission:02-how-close-to-stand', old:'jack-mission-Clip 2:', title:`Rubber band`,
    recap:`Ball far: 3 big steps. Ball close: 1 big step. Pass coming: get tight.`,
    ask:`Did your man have to pass backward because you were tight on him?`,
+   ids:['goal-side','distance','tight-before-pass','make-pass-back'],
    items:[`Stay goal-side of your man`,`Change your distance as the ball moves`,`Get tight before the pass arrives`,`Make your man pass backward at least once`]},
   {id:'03', lesson:2, key:'tacticsfile:mission:03-ball-and-man', old:'jack-mission-Clip 3:', title:`Pistols up`,
    recap:`Point one finger at the ball and one at your man. Can’t see both? Step back.`,
    ask:`Did you check your shoulder and find your man before he could sneak behind you?`,
+   ids:['point','shoulder','back-turned','attack-cross'],
    items:[`Point at the ball and your man`,`Check your shoulder every few seconds`,`Never turn your back on your man`,`Attack the cross before he does`]},
   {id:'04', lesson:3, key:'tacticsfile:mission:04-cover-your-partner', old:'jack-mission-Clip 4:', title:`Cover your partner`,
    recap:`Take away his pass so you know what he’ll do. Then be there to stop the shot.`,
    ask:`Did you shift over when your partner stepped up, and stop the biggest danger first?`,
+   ids:['shift','biggest-danger','block-side-on','talk'],
    items:[`Shift when your partner steps up`,`Stop the biggest danger first: usually the pass`,`Block shots side-on`,`Talk to your partner`]},
   {id:'05', lesson:4, key:'tacticsfile:mission:05-corners-are-alive', old:'jack-mission-Clip 5:', title:`Corners are alive`,
    recap:`Keep moving on corners. If someone runs across you, call a teammate and follow the danger.`,
    ask:`Did you call out a run and follow the dangerous runner on a corner?`,
+   ids:['move','call-run','follow-runner','clear-high-wide'],
    items:[`Move on every corner`,`Call out a run you see`,`Follow the dangerous runner`,`Clear it high and wide`]},
   {id:'6A', lesson:5, key:'tacticsfile:mission:06a-goal-kicks-read-and-pick', old:'jack-mission-Clip 6A:', title:`Read, then pick`,
    recap:`Scan far to near before you stand up.`,
    ask:`Did you scan far to near and decide before you stood up?`,
+   ids:['scan','decide-early','no-keeper-rusher','middle-open'],
    items:[`Scan far to near on every goal kick`,`Decide before you stand up`,`Never play the keeper with a rusher waiting`,`Spot when the middle is open`]},
   {id:'6B', lesson:6, key:'tacticsfile:mission:06b-after-the-kick', old:'jack-mission-Clip 6B:', title:`Out wide`,
    recap:`See the field before the ball gets to you.`,
    ask:`Did you stand sideways and sprint wide after you passed?`,
+   ids:['sideways','one-touch','sprint-wide','clear-box'],
    items:[`Stand sideways when you receive`,`One touch when pressed`,`Sprint wide right after you pass`,`Clear it in our box`]},
   {id:'07', lesson:7, key:'tacticsfile:mission:07-high-and-wide', old:'jack-mission-Clip 7:', title:`High and wide`,
    recap:`Our ball: get high and wide. Make the field big.`,
    ask:`Did your defender have to follow you out wide?`,
+   ids:['chalk','level-last-defender','count-follows','run-at-defender'],
    items:[`Touch the chalk when we have the ball`,`Stay level with their last defender`,`Count how often your man follows you`,`Run at your defender when you have space`]},
   {id:'08', lesson:8, key:'tacticsfile:mission:08-track-back', old:'jack-mission-Clip 8:', title:`Switch on`,
    recap:`Their ball: sprint back. Our ball: go again.`,
    ask:`Did you sprint back the second we lost the ball?`,
+   ids:['sprint-back','level-ball','track-man','sprint-up'],
    items:[`Sprint back the second we lose it`,`Stop level with the ball`,`Track your man, not the ball`,`Sprint back up when we win it`]},
   {id:'09', lesson:9, key:'tacticsfile:mission:09-check-and-turn', old:'jack-mission-Clip 9:', title:`Check and turn`,
    recap:`Make space before the ball comes.`,
    ask:`Did you take your man deep, then check back to get open?`,
+   ids:['walk-away','sprint-to-ball','open-body','touch-forward'],
    items:[`Walk your man away before you check`,`Sprint toward the ball to get open`,`Open your body to the line`,`First touch forward`]},
   {id:'10', lesson:10, key:'tacticsfile:mission:10-end-line-or-inside', old:'jack-mission-Clip 10:', title:`Pick the door`,
    recap:`Read where your defender stands, then take the open door.`,
    ask:`Did you look where your defender was standing and take the open door?`,
+   ids:['look-first','open-door','end-line','cut-back'],
    items:[`Look where your defender stands before you dribble`,`Take the open door`,`Get to the end line once`,`Cut it back on the ground`]},
   {id:'11', lesson:11, key:'tacticsfile:mission:11-back-post-run', old:'jack-mission-Clip 11:', title:`Back post`,
    recap:`Ball on the other wing? Get to the back post.`,
    ask:`Did you get to the back post when the ball was on the other wing?`,
+   ids:['come-inside','back-post','late-fast','out-of-sight'],
    items:[`Come inside when the ball is on the other wing`,`Get to the back post once`,`Arrive late and fast`,`Stay out of your defender’s sight`]},
   {id:'12', lesson:12, key:'tacticsfile:mission:12-pass-and-move', old:'jack-mission-Clip 12:', title:`Pass and move`,
    recap:`Pass, then move to get open again.`,
    ask:`How many give-and-goes did you play?`,
+   ids:['move-after-pass','be-seen','touch-forward','count-give-go'],
    items:[`After you pass, move to get open again`,`Move where the passer can see you`,`First touch forward when it comes back`,`Count your give-and-goes`]},
   {id:'13', lesson:13, key:'tacticsfile:mission:13-get-open', old:'jack-mission-Clip 13:', title:`Get open`,
    recap:`Get out of the shadow.`,
    ask:`How many times did you step out of a shadow?`,
+   ids:['eyes','shadow','call','side-on'],
    items:[`Can I see his eyes? Ask before every pass`,`Step out of the shadow`,`Call for it: “Here!”`,`Stand side-on to receive`]},
   {id:'14', lesson:14, key:'tacticsfile:mission:14-the-rotation', old:'jack-mission-Clip 14:', title:`The rotation`,
    recap:`Move, fill, cover.`,
    ask:`Which rotation did you use most?`,
+   ids:['call-whos-back','fill-space','go-back','which-rotation'],
    items:[`Call out who’s back every time we have it`,`Fill the space when a teammate drops`,`Go back when you’re stuck`,`Which rotation did you use most?`]}
 ];
 
@@ -372,26 +387,31 @@ const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const LOGO = `<svg viewBox="33 11 202 126" aria-hidden="true" fill="none" stroke="#a5f34d" stroke-linecap="round" stroke-linejoin="round"><path d="M41 129V40h60l24-21h102v110z" stroke-width="7"/><rect x="68" y="56" width="130" height="54" stroke-width="2.5"/><path d="M133 56v54" stroke-width="2.5"/><circle cx="133" cy="83" r="11" stroke-width="2.5"/><path d="M82 100l28-21 18 19 54-34M166 64h17v16" stroke-width="5"/><circle cx="82" cy="100" r="5.5" fill="#a5f34d" stroke="none"/></svg>`;
 
 /* Mission ticks are saved under the lesson's folder name (the lessons use the same name). They used to be saved
-   under the lesson's title, version included, so the first read carries over ticks saved under any old title. */
-const OLD = {};
+   under the lesson's title, version included, so the first read carries over ticks saved under any old title.
+   Ticks are kept by item ID (MISSIONS ids, the same IDs the lessons use), so rewording or reordering a mission keeps
+   each tick on its own line. Ticks kept by line number (before 2026-12-06) move to that line's ID on first read. */
+const OLD = {}, IDS = {};
 function load(key) {
   try {
     const v = localStorage.getItem(key);
+    let st;
     if (v == null && OLD[key]) {
-      const st = {};
+      st = {};
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if (k && k.startsWith(OLD[key])) { const o = JSON.parse(localStorage.getItem(k) || '{}') || {}; for (const j in o) if (o[j]) st[j] = true; }
       }
-      if (Object.keys(st).length) save(key, st);
-      return st;
-    }
-    return JSON.parse(v || '{}') || {};
+    } else st = JSON.parse(v || '{}') || {};
+    let moved = false;
+    for (const k in st) if (/^\d+$/.test(k) && IDS[key] && IDS[key][+k]) { if (st[k]) st[IDS[key][+k]] = true; delete st[k]; moved = true; }
+    if (moved || (v == null && Object.keys(st).length)) save(key, st);
+    return st;
   } catch (e) { return {}; }
 }
 function save(key, st) { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} }
-MISSIONS.forEach(m => { OLD[m.key] = m.old; });
-const ticked = m => { const st = load(m.key); return m.items.filter((_, j) => st[j]).length; };
+MISSIONS.forEach(m => { OLD[m.key] = m.old; IDS[m.key] = m.ids; });
+const ticked = m => { const st = load(m.key); return m.ids.filter(id => st[id]).length; };
+const itemText = (m, id) => m.items[m.ids.indexOf(id)] || '';
 
 /* ---------- shell ---------- */
 const NAV = [['hq','Player HQ',''],['library','Lesson library','library/'],
@@ -436,7 +456,7 @@ function missionCard(i, opts) {
   return `<section class="card mission" data-m="${i}" id="m${m.id}" aria-labelledby="mt${m.id}">
     <div class="k">Game-day mission ${m.id}</div>
     <h3 id="mt${m.id}">${m.title}</h3><p>${m.recap}</p>
-    <ul>${m.items.map((t, j) => `<li><label><input type="checkbox" data-j="${j}"><span>${t}</span></label></li>`).join('')}</ul>
+    <ul>${m.items.map((t, j) => `<li><label><input type="checkbox" data-j="${m.ids[j]}"><span>${t}</span></label></li>`).join('')}</ul>
     <div class="foot2"><span class="cnt" aria-live="polite"></span><span>Saved on this device</span></div>
     <div class="bar" aria-hidden="true"><i></i></div>
     ${opts.reset ? `<button class="reset" type="button">Clear these ticks</button>` : ''}
@@ -472,6 +492,12 @@ const loadJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); r
 const saveJ = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+/* The pick and the log name the mission item by ID. Before 2026-12-06 they used its line number: moved here, once. */
+(() => {
+  const fix = g => { const m = g && MISSIONS[mIdx(g.lesson)]; if (m && typeof g.item === 'number' && m.ids[g.item]) { g.item = m.ids[g.item]; return true; } return false; };
+  const cur = loadJ(GK, null); if (fix(cur)) saveJ(GK, cur);
+  const log = loadJ(GL, []); if (Array.isArray(log) && log.map(fix).some(Boolean)) saveJ(GL, log);
+})();
 const HOW = [
   [`I didn't get the chance this game`, `That happens. Keep it for the next game.`],
   [`I tried it`, `Trying is the hard part. That's how it gets easier.`],
@@ -505,10 +531,10 @@ function bindGame() {
         <p>${last ? `Last game: “${esc(HOW[last.how][0])}”` : 'Just one. One is plenty.'}</p>
         <div class="gsel"><label for="gm" class="small muted">From the lesson</label>
           <select id="gm">${MISSIONS.map((x, i) => `<option value="${i}"${i === mi ? ' selected' : ''}>Clip ${LESSONS[x.lesson].n} · ${x.title}</option>`).join('')}</select></div>
-        <ul>${m.items.map((t, j) => `<li><label><input type="radio" name="gi" value="${j}"><span>${t}</span></label></li>`).join('')}</ul>
+        <ul>${m.items.map((t, j) => `<li><label><input type="radio" name="gi" value="${m.ids[j]}"><span>${t}</span></label></li>`).join('')}</ul>
         <div class="gacts"><button class="btn go" type="button" data-a="pick" disabled>Make this my mission</button></div>`;
     } else {
-      const m = MISSIONS[ci], L = LESSONS[m.lesson], item = m.items[cur.item];
+      const m = MISSIONS[ci], L = LESSONS[m.lesson], item = itemText(m, cur.item);
       if (view === 'set') el.innerHTML = `<div class="k">Your mission for the next game</div><h3>${item}</h3>
         <p class="gcue">Reminder: <b>${L.cue}</b></p><p class="small">From Clip ${L.n} · ${m.title}</p>
         <div class="gacts"><button class="btn go" type="button" data-a="after">After the game: how did it go?</button><button class="btn" type="button" data-a="change">Change</button></div>`;
@@ -530,7 +556,7 @@ function bindGame() {
     if (b.dataset.how != null) { how = +b.dataset.how; draw(); return; }
     const a = b.dataset.a, cur = loadJ(GK, null);
     if (a === 'pick') { const r = $('input[name=gi]:checked', el); if (!r) return;
-      saveJ(GK, {lesson: lidOf(MISSIONS[mi]), item: +r.value, picked: today()}); view = 'set'; }
+      saveJ(GK, {lesson: lidOf(MISSIONS[mi]), item: r.value, picked: today()}); view = 'set'; }
     else if (a === 'change') { mi = mIdx(cur.lesson); saveJ(GK, null); view = 'pick'; }
     else if (a === 'after') { view = 'after'; how = null; note = ''; }
     else if (a === 'back') view = 'set';
@@ -550,7 +576,7 @@ function gameLog(n) {
   const L = loadJ(GL, []).slice(-n).reverse();
   if (!L.length) return `<div class="empty">After a game, pick "how did it go?" on your mission. The latest games show here. Nothing leaves this device.</div>`;
   return L.map(g => { const i = mIdx(g.lesson), m = MISSIONS[i];
-    return `<div class="mrow glog"><span><b>${esc(HOW[g.how][0])}</b><small>${m ? m.items[g.item] : ''}${g.note ? ` · “${esc(g.note)}”` : ''}</small></span><span class="muted small">${esc(g.date)}</span></div>`; }).join('');
+    return `<div class="mrow glog"><span><b>${esc(HOW[g.how][0])}</b><small>${m ? itemText(m, g.item) : ''}${g.note ? ` · “${esc(g.note)}”` : ''}</small></span><span class="muted small">${esc(g.date)}</span></div>`; }).join('');
 }
 const lessonCard = l => l.href
   ? `<a class="card lcard" href="${url(l.href)}" data-cat="${l.cat}" data-ready="1">

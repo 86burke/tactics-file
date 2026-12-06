@@ -226,7 +226,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&on()&&!cur())set(fa
     </ol>
     <small>Answers are in the steps. Pause on any step and point at the screen.</small>
   </div>
-  <div class="mis" id="mission"><h2>Game-day mission 6B</h2><p>Tick these off after the game.</p><ul></ul><p class="n"></p><p>Did you stand sideways and sprint wide after you passed?</p></div>
+  <div class="mis" id="mission" data-ids="sideways,one-touch,sprint-wide,clear-box"><h2>Game-day mission 6B</h2><p>Tick these off after the game.</p><ul></ul><p class="n"></p><p>Did you stand sideways and sprint wide after you passed?</p></div>
 </section>
 
 <script>
@@ -767,9 +767,14 @@ if(misEl&&CLIP.mission){const LID=document.body.dataset.lesson,KEY=LID?'tacticsf
       for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre)){const o=JSON.parse(localStorage.getItem(k)||'{}')||{};for(const j in o)if(o[j])st[j]=true}}
       if(Object.keys(st).length)localStorage.setItem(KEY,JSON.stringify(st))}
     else st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-  const draw=()=>{const n=CLIP.mission.filter((m,i)=>st[i]).length;misEl.querySelector('.n').textContent=n+' of '+CLIP.mission.length+' done';
-    misEl.querySelector('ul').innerHTML=CLIP.mission.map((m,i)=>`<li><label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}> ${m}</label></li>`).join('')};
-  misEl.onchange=e=>{const i=e.target.dataset.i;if(i==null)return;st[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}draw()};draw()}
+  /* Ticks are kept by item ID (meta.json mission_ids, same IDs as the site), so rewording or reordering a mission
+     keeps each tick on its own line. Ticks kept by line number (before 2026-12-06) move to that line's ID once. */
+  const IDS=(misEl.dataset.ids||'').split(',').filter(Boolean),id=i=>IDS[i]||String(i);let moved=false;
+  for(const k in st)if(/^\d+$/.test(k)&&IDS[+k]){if(st[k])st[IDS[+k]]=true;delete st[k];moved=true}
+  if(moved)try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  const draw=()=>{const n=CLIP.mission.filter((m,i)=>st[id(i)]).length;misEl.querySelector('.n').textContent=n+' of '+CLIP.mission.length+' done';
+    misEl.querySelector('ul').innerHTML=CLIP.mission.map((m,i)=>`<li><label><input type="checkbox" data-i="${i}" ${st[id(i)]?'checked':''}> ${m}</label></li>`).join('')};
+  misEl.onchange=e=>{const i=e.target.dataset.i;if(i==null)return;st[id(+i)]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}draw()};draw()}
 fit();
 document.fonts&&document.fonts.ready.then(()=>{lastCap=-1;renderAt(curT)});
 }
