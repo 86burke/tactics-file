@@ -550,7 +550,7 @@ function bindGame() {
   const log = () => loadJ(GL, []);
   const draw = () => {
     if (view === 'done') { el.innerHTML = `<div class="k">Saved</div><h3>${HOW[how][1]}</h3>
-      <p>It's in My development.</p><div class="gacts"><button class="btn go" type="button" data-a="next">Pick for your next game</button></div>`; return; }
+      <p>It's in My development.</p><div class="gacts"><button class="btn go" type="button" data-a="next">${icon('target')}Pick for your next game</button></div>`; return; }
     const cur = loadJ(GK, null), ci = cur ? mIdx(cur.lesson) : -1;
     view = ci < 0 ? 'pick' : (view === 'after' ? 'after' : 'set');
     if (view === 'pick') {
@@ -562,18 +562,18 @@ function bindGame() {
         <div class="gsel"><label for="gm" class="small muted">From the lesson</label>
           <select id="gm">${MISSIONS.map((x, i) => `<option value="${i}"${i === mi ? ' selected' : ''}>Clip ${LESSONS[x.lesson].n} · ${x.title}</option>`).join('')}</select></div>
         <ul>${m.items.map((t, j) => `<li><label><input type="radio" name="gi" value="${m.ids[j]}"><span>${t}</span></label></li>`).join('')}</ul>
-        <div class="gacts"><button class="btn go" type="button" data-a="pick" disabled>Make this my mission</button></div>`;
+        <div class="gacts"><button class="btn go" type="button" data-a="pick" disabled>${icon('target')}Make this my mission</button></div>`;
     } else {
       const m = MISSIONS[ci], L = LESSONS[m.lesson], item = itemText(m, cur.item);
       if (view === 'set') el.innerHTML = `<div class="k">Your mission for the next game</div><h3>${item}</h3>
         <p class="gcue">Reminder: <b>${L.cue}</b></p><p class="small">From Clip ${L.n} · ${m.title}</p>
-        <div class="gacts"><button class="btn go" type="button" data-a="after">After the game: how did it go?</button><button class="btn" type="button" data-a="change">Change</button></div>`;
+        <div class="gacts"><button class="btn go" type="button" data-a="after">${icon('notebook-pen')}After the game: how did it go?</button><button class="btn" type="button" data-a="change">${icon('pencil')}Change</button></div>`;
       else if (view === 'after') el.innerHTML = `<div class="k">After the game</div><h3>How did your mission go?</h3><p>${item}</p>
-        <div class="ghow" role="group" aria-label="How did it go?">${HOW.map((h, k) => `<button class="btn${how === k ? ' on' : ''}" type="button" data-how="${k}" aria-pressed="${how === k}">${h[0]}</button>`).join('')}</div>
+        <div class="ghow" role="group" aria-label="How did it go?">${HOW.map((h, k) => `<button class="btn${how === k ? ' on' : ''}" type="button" data-how="${k}" aria-pressed="${how === k}">${how === k ? icon('check') : ''}${h[0]}</button>`).join('')}</div>
         ${how == null ? '' : `<p class="gfb">${HOW[how][1]}</p>
         <div class="gnote"><label for="gn" class="small muted">What did you notice? (optional)</label><input id="gn" maxlength="140" autocomplete="off" value="${esc(note)}"></div>
         <p class="small">For the grown-up: ${m.ask}</p>`}
-        <div class="gacts">${how == null ? '' : `<button class="btn go" type="button" data-a="save">Done</button>`}<button class="reset" type="button" data-a="back">Back</button></div>`;
+        <div class="gacts">${how == null ? '' : `<button class="btn go" type="button" data-a="save">${icon('save')}Done</button>`}<button class="reset" type="button" data-a="back">${icon('arrow-left')}Back</button></div>`;
     }
   };
   el.addEventListener('change', e => {
@@ -684,15 +684,15 @@ function bindWeek() {
     const lastG = ev.filter(e => e[1] === 'g' && e[0] <= t && e[0] >= addDays(t, -6)).pop();
     const nextG = ev.find(e => e[1] === 'g' && e[0] > t), lastP = ev.filter(e => e[1] === 'p' && e[0] <= t && e[0] >= addDays(t, -3)).pop();
     const parts = [], mine = m ? `<p class="gcue">Your mission: <b>${itemText(m, cur.item)}</b></p>` : '';
-    const afterBtn = `<div class="gacts"><button class="btn go" type="button" data-a="after">After the game: how did it go?</button></div>`;
-    const pickBtn = `<div class="gacts"><a class="btn go" href="#game">Pick one thing to try</a></div>`;
+    const afterBtn = `<div class="gacts"><button class="btn go" type="button" data-a="after">${icon('notebook-pen')}After the game: how did it go?</button></div>`;
+    const pickBtn = `<div class="gacts"><a class="btn go" href="#game">${icon('target')}Pick one thing to try</a></div>`;
     if (lastG && lastG[0] === t && !gl.some(g => g.date >= t)) parts.push(`<div class="k">Game today</div>${m ? `<h3>Ready?</h3>${mine}${afterBtn}` : `<h3>Pick your mission</h3>${pickBtn}`}`);
     else if (lastG && m && cur.picked <= lastG[0] && !gl.some(g => g.date >= lastG[0])) parts.push(`<div class="k">After the game</div><h3>How did ${dayWord(lastG[0])}'s game go?</h3>${mine}${afterBtn}`);
     else if (nextG && nextG[0] <= addDays(t, 2)) parts.push(`<div class="k">Game ${dayWord(nextG[0])}</div>${m ? `<h3>You're set</h3>${mine}` : `<h3>Pick your mission</h3>${pickBtn}`}`);
     if (lastP && !pl.some(p => p.date === lastP[0])) parts.push(`<div class="k">Practice ${dayWord(lastP[0])}</div><h3>After practice: how did it go?</h3>
       <div class="gnote"><label for="pw" class="small muted">What did the coach work on?</label><input id="pw" maxlength="140" autocomplete="off"></div>
       <div class="gnote"><label for="pt" class="small muted">One thing you tried</label><input id="pt" maxlength="140" autocomplete="off"></div>
-      <div class="gacts"><button class="btn go" type="button" data-a="psave" data-d="${lastP[0]}">Save</button><button class="reset" type="button" data-a="pskip" data-d="${lastP[0]}">Skip this one</button></div>`);
+      <div class="gacts"><button class="btn go" type="button" data-a="psave" data-d="${lastP[0]}">${icon('save')}Save</button><button class="reset" type="button" data-a="pskip" data-d="${lastP[0]}">Skip this one</button></div>`);
     const soon = ev.filter(e => e[0] > t).slice(0, 3).map(e => `${e[1] === 'g' ? 'game' : 'practice'} ${dayWord(e[0])}`);
     el.innerHTML = (saved ? `<p class="gfb">${saved}</p>` : '') + parts.map(x => `<div class="wpart">${x}</div>`).join('') +
       `<p class="small muted wsoon">${soon.length ? `Coming up: ${soon.join(' · ')}` : `No more dates on the schedule. Import the new one on <a href="${url('parents/#schedule')}">Parent / coach</a>.`}</p>`;
@@ -841,13 +841,13 @@ PAGES.parents = () => `${head('Parent / coach', 'Talk it through', 'Ten minutes 
         <li>Put the file where the iPad can open it, like OneDrive or iCloud Drive.</li>
         <li>Here, tap Import and pick the file. Do it again when the schedule changes.</li></ol>
       <div id="scnow"></div>
-      <div class="gacts bk"><label class="btn go" for="scfile">Import calendar file</label><input type="file" id="scfile" accept=".ics,text/calendar" class="vh">
-        <button class="btn" type="button" id="scdel" hidden>Remove the schedule</button></div>
+      <div class="gacts bk"><label class="btn go" for="scfile">${icon('upload')}Import calendar file</label><input type="file" id="scfile" accept=".ics,text/calendar" class="vh">
+        <button class="btn" type="button" id="scdel" hidden>${icon('trash-2')}Remove the schedule</button></div>
       <p class="note" id="scmsg" aria-live="polite"></p></section>
     <section class="card panelpad" id="backup" aria-labelledby="bkt"><div class="k">Backup</div><h2 id="bkt">Keep a copy</h2>
       <p class="muted" style="margin:0 0 14px">Everything this site saves lives on this device. Save a backup file now and then (on iPad it goes to the Files app), and restore it if Safari clears the site or you change device.</p>
-      <div class="gacts bk"><button class="btn go" type="button" id="bksave">Save a backup</button>
-        <label class="btn" for="bkfile">Restore a backup</label><input type="file" id="bkfile" accept=".json,application/json" class="vh"></div>
+      <div class="gacts bk"><button class="btn go" type="button" id="bksave">${icon('database-backup')}Save a backup</button>
+        <label class="btn" for="bkfile">${icon('upload')}Restore a backup</label><input type="file" id="bkfile" accept=".json,application/json" class="vh"></div>
       <p class="note" id="bkmsg" aria-live="polite"></p></section>
     <section class="card panelpad"><div class="k">Privacy</div><h2>What this site keeps</h2>
       <ul class="qlist">
