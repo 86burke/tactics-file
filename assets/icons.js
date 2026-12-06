@@ -92,3 +92,19 @@ function tfIcon(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
     + 'stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>';
 }
+/* One symbol per learning pathway. */
+var TF_PATHWAY_ICONS = {'01': 'shield-check', '02': 'handshake', '03': 'swords', '04': 'compass', '05': 'chess-knight'};
+/* tfCrest('01'): the pathway crest (shield, double outline, number, symbol) on a 64 x 72 grid.
+   tfCrest('01', true): compact, for small sizes (one thicker outline, bigger symbol, no number).
+   Decorative. Colours and size come from CSS: .crest .o outline, .i inner line, .n number, .s symbol. */
+function tfCrest(n, compact) {
+  var p = TF_ICONS[TF_PATHWAY_ICONS[n]];
+  if (!p) return '';
+  return '<svg class="crest' + (compact ? ' compact' : '') + '" viewBox="0 0 64 72" aria-hidden="true" focusable="false">'
+    + '<path class="o" d="M32 3 58 11.5V34c0 17.5-11 29-26 35C17 63 6 51.5 6 34V11.5z" stroke-width="' + (compact ? 4 : 2.5) + '" stroke-linejoin="round"/>'
+    + (compact ? '<svg x="15" y="18" width="34" height="34" viewBox="0 0 24 24" fill="none" class="s" stroke-width="2.4" '
+      : '<path class="i" d="M32 8.2 53.5 15.2V34c0 14.8-9.2 24.6-21.5 29.8C19.7 58.6 10.5 48.8 10.5 34V15.2z" fill="none" '
+        + 'stroke-width="1.1" stroke-linejoin="round"/><text class="n" x="32" y="21" text-anchor="middle">' + n + '</text>'
+        + '<svg x="20" y="25" width="24" height="24" viewBox="0 0 24 24" fill="none" class="s" stroke-width="1.9" ')
+    + 'stroke-linecap="round" stroke-linejoin="round">' + p + '</svg></svg>';
+}
