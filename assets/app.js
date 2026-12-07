@@ -861,7 +861,8 @@ PAGES.parents = () => `${head('Parent / coach', 'Talk it through', 'Ten minutes 
           <li>the player profile: game format, formation, positions, side, and whether the league has a build-out line;</li>
           <li>the team schedule, if one is imported: only the dates, and whether each is a game or a practice (no places, times or team names);</li>
           <li>practice notes: the date, what the coach worked on, and one thing tried.</li></ul></li>
-        <li>The Decision Lab saves nothing.</li>
+        <li>Decision Lab test pages: for each set played, the day, the set, and for each set-up the spot picked, whether it was open, and the distance (the newest 30). Nothing typed or said.</li>
+        <li>The rest of the Decision Lab saves nothing.</li>
         <li>A backup file holds the same things. It stays wherever you save it.</li>
         <li>No accounts, no sign-in, no names asked for.</li>
         <li>No analytics, no ads, no third-party scripts.</li>
