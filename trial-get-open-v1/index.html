@@ -221,7 +221,7 @@ function tfCrest(n, compact) {
   <nav class="home" aria-label="Where next"><a class="main" href="../trial-get-open-outlet/"><i data-icon="chevron-right"></i>Next: Be the outlet</a><a href="../"><i data-icon="hq"></i>Back to Player HQ</a></nav>
   <script>/* shared icons (tfIcon, from the icon file at the top of the page) where the markup asks for them */
   document.querySelectorAll('i[data-icon]').forEach(e=>{e.outerHTML=window.tfIcon?tfIcon(e.dataset.icon):''})</script>
-  <p class="test" id="test" aria-live="polite">For testing: switch a view or drag to measure.</p>
+  <p class="test" id="test" aria-live="polite" hidden>For testing: switch a view or drag to measure.</p>
 </div>
 <script>
 {
@@ -563,7 +563,7 @@ function showCue(v){const w=words(v),key=v.ok+w.join();if(key===lastCue)return;l
   const c=$('cue');c.className='cue '+(v.ok?'ok':'no');c.querySelector('b').textContent=w[0];c.querySelector('span').textContent=w[1]}
 
 /* ---------- views: the camera glides; nobody moves ---------- */
-const vlabel=$('vlabel'),test=$('test');
+const vlabel=$('vlabel'),test=$('test');test.hidden=!/[?&]test(=|&|$)/.test(location.search);   // measuring line: only with ?test
 const lerpCam=(A,B,u)=>{const L=(x,y)=>x+(y-x)*u;return{p:A.p.map((v,i)=>L(v,B.p[i])),l:A.l.map((v,i)=>L(v,B.l[i])),F:L(A.F,B.F),ox:L(A.ox,B.ox),oy:L(A.oy,B.oy),pov:L(A.pov,B.pov),gk:u<.5?A.gk:B.gk}};
 let anim=0;
 function go(v){const A=Object.assign({},cur),B=VIEWS[v].cam(POS,BALL,side),dur=900,t0=performance.now(),id=++anim,snap=JSON.stringify([POS,BALL]);let frames=0;drawMs=[];view=v;

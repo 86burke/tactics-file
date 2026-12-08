@@ -239,7 +239,7 @@ function tfCrest(n, compact) {
     <p class="note">Kept in this browser only (the newest 30). The site's "Save a backup" includes them. What was said out loud isn't saved.</p>
     <div class="act"><button type="button" id="clear" hidden><i data-icon="trash-2"></i>Delete saved runs</button></div>
   </details>
-  <p class="test" id="test" aria-live="polite">For testing: switch a view or drag to measure.</p>
+  <p class="test" id="test" aria-live="polite" hidden>For testing: switch a view or drag to measure.</p>
 </div>
 <script>
 {
@@ -577,7 +577,7 @@ function words(v,h){
 function showCue(v){const w=words(v,S.h),c=$('cue');c.hidden=false;c.className='cue '+(v.ok?'ok':'no');c.querySelector('b').textContent=w[0];c.querySelector('span').textContent=w[1]}
 
 /* ---------- views: the camera glides; nobody moves ---------- */
-const vlabel=$('vlabel'),test=$('test');
+const vlabel=$('vlabel'),test=$('test');test.hidden=!/[?&]test(=|&|$)/.test(location.search);   // measuring line: only with ?test
 const lerpCam=(A,B,u)=>{const L=(x,y)=>x+(y-x)*u;return{p:A.p.map((v,i)=>L(v,B.p[i])),l:A.l.map((v,i)=>L(v,B.l[i])),F:L(A.F,B.F),ox:L(A.ox,B.ox),oy:L(A.oy,B.oy),pov:L(A.pov,B.pov),gk:u<.5?A.gk:B.gk}};
 function go(v){const A=Object.assign({},cur),B=VIEWS[v].cam(S),dur=900,t0=performance.now(),id=++anim,snap=JSON.stringify([S.pos,S.ball]);let frames=0;drawMs=[];view=v;
   vlabel.textContent=VIEWS[v].name(S);svg.setAttribute('aria-label','7v7 pitch, '+VIEWS[v].name(S).toLowerCase());
