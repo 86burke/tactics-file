@@ -521,7 +521,8 @@ const GK = 'tacticsfile:game:current', GL = 'tacticsfile:game:log';
 const lidOf = m => m.key.split(':')[2];
 const mIdx = lid => MISSIONS.findIndex(m => lidOf(m) === lid);
 const loadJ = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
-const saveJ = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+/* saveJ says whether the browser kept it (false: storage refused), so a "Saved" message can be honest. */
+const saveJ = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 /* The pick and the log name the mission item by ID. Before 2026-12-06 they used its line number: moved here, once. */
@@ -549,18 +550,31 @@ const gameCard = () => `<section class="card mission game" id="game" aria-label=
 function bindGame() {
   const el = $('#game'); if (!el) return;
   let view = 'pick', mi = null, how = null, note = '';
-  const log = () => loadJ(GL, []);
+  const log = () => { const l = loadJ(GL, []); return Array.isArray(l) ? l : []; };
+  /* Tournament days (step 7, 2026-12-08): one mission for the whole day. Each game is logged on its own;
+     "Another game today?" sets today's last mission again and opens "how did it go?". */
+  const todayGames = () => log().filter(g => g && g.date === today());
+  const againOK = () => { const g = todayGames().slice(-1)[0]; return g && mIdx(g.lesson) >= 0 ? g : null; };
+  const againBtn = () => `<button class="btn go" type="button" data-a="again">${icon('notebook-pen')}Another game today? Same mission</button>`;
+  const startAgain = () => { const g = againOK(); if (!g) return false;
+    if (!saveJ(GK, {lesson: g.lesson, item: g.item, picked: today()})) { view = 'fail'; return true; }
+    view = 'after'; how = null; note = ''; DRAWS.forEach(f => f()); return true; };
   const draw = () => {
-    if (view === 'done') { el.innerHTML = `<div class="k">Saved</div><h3>${HOW[how][1]}</h3>
-      <p>It's in My development.</p><div class="gacts"><button class="btn go" type="button" data-a="next">${icon('target')}Pick for your next game</button></div>`; return; }
+    if (view === 'done') { const n = todayGames().length; el.innerHTML = `<div class="k">Saved · game ${n} today</div><h3>${HOW[how][1]}</h3>
+      <p>It's in My development.</p><div class="gacts">${againOK() ? againBtn() : ''}<button class="btn${againOK() ? '' : ' go'}" type="button" data-a="next">${icon('target')}Pick for your next game</button></div>`; return; }
+    if (view === 'fail') { el.innerHTML = `<div class="k" style="color:var(--red)">Not saved</div><h3>This device didn't save it.</h3>
+      <p>Tell a grown-up how it went. Your mission is still here, so you can try again.</p><div class="gacts"><button class="btn go" type="button" data-a="next">OK</button></div>`; return; }
     const cur = loadJ(GK, null), ci = cur ? mIdx(cur.lesson) : -1;
     view = ci < 0 ? 'pick' : (view === 'after' ? 'after' : 'set');
     if (view === 'pick') {
       const last = log().slice(-1)[0];
       if (mi == null) mi = suggestMission(last);
       const m = MISSIONS[mi];
+      const ag = againOK();
       el.innerHTML = `<div class="k">Before the game</div><h3>Pick one thing for your next game</h3>
         <p>${last ? `Last game: “${esc(HOW[last.how][0])}”` : 'Just one. One is plenty.'}</p>
+        ${ag ? `<p class="gcue">Another game today? Keep the same mission: <b>${itemText(MISSIONS[mIdx(ag.lesson)], ag.item)}</b></p>
+        <div class="gacts">${againBtn()}</div><p class="small muted">Or pick a new one:</p>` : ''}
         <div class="gsel"><label for="gm" class="small muted">From the lesson</label>
           <select id="gm">${MISSIONS.map((x, i) => `<option value="${i}"${i === mi ? ' selected' : ''}>Clip ${LESSONS[x.lesson].n} · ${x.title}</option>`).join('')}</select></div>
         <ul>${m.items.map((t, j) => `<li><label><input type="radio" name="gi" value="${m.ids[j]}"><span>${t}</span></label></li>`).join('')}</ul>
@@ -588,30 +602,37 @@ function bindGame() {
     if (b.dataset.how != null) { how = +b.dataset.how; draw(); return; }
     const a = b.dataset.a, cur = loadJ(GK, null);
     if (a === 'pick') { const r = $('input[name=gi]:checked', el); if (!r) return;
-      saveJ(GK, {lesson: lidOf(MISSIONS[mi]), item: r.value, picked: today()}); view = 'set'; }
-    else if (a === 'change') { mi = mIdx(cur.lesson); saveJ(GK, null); view = 'pick'; }
+      saveJ(GK, {lesson: lidOf(MISSIONS[mi]), item: r.value, picked: today()}); view = 'set'; DRAWS.forEach(f => f()); }   // Player HQ's week card follows the pick
+    else if (a === 'change') { mi = mIdx(cur.lesson); saveJ(GK, null); view = 'pick'; DRAWS.forEach(f => f()); }
     else if (a === 'after') { view = 'after'; how = null; note = ''; }
     else if (a === 'back') view = 'set';
     else if (a === 'save' && cur && how != null) {
       const m = MISSIONS[mIdx(cur.lesson)];
-      saveJ(GL, log().concat({date: today(), lesson: cur.lesson, item: cur.item, how, note: note.trim()}).slice(-200));
-      if (how > 0) { const st = load(m.key); st[cur.item] = true; save(m.key, st); }   // tried it: tick it in the checklist too
-      saveJ(GK, null); mi = null; view = 'done'; DRAWS.forEach(f => f());
+      if (!saveJ(GL, log().concat({date: today(), lesson: cur.lesson, item: cur.item, how, note: note.trim()}).slice(-200))) view = 'fail';   // the mission stays, to try again
+      else {
+        if (how > 0) { const st = load(m.key); st[cur.item] = true; save(m.key, st); }   // tried it: tick it in the checklist too
+        saveJ(GK, null); mi = null; view = 'done'; DRAWS.forEach(f => f());
+      }
     }
+    else if (a === 'again') { if (!startAgain()) return; }
     else if (a === 'next') view = 'pick';
     draw(); const f = $('button, select', el); if (a && f && a !== 'pick') f.focus({preventScroll: true});
   });
   openAfter = () => { if (!loadJ(GK, null)) return; view = 'after'; how = null; note = ''; draw();
     el.scrollIntoView({block: 'start'}); const f = $('button', el); if (f) f.focus({preventScroll: true}); };
+  openAgain = () => { if (!startAgain()) return; draw();
+    el.scrollIntoView({block: 'start'}); const f = $('button', el); if (f) f.focus({preventScroll: true}); };
   draw();
 }
 let openAfter = null;   // set by bindGame: opens "how did it go?" (Player HQ's schedule card uses it)
-/* My development: the latest games, newest first */
+let openAgain = null;   // set by bindGame: another game today, same mission
+/* My development: the latest games, newest first. Several games on one day are numbered Game 1, Game 2, ... */
 function gameLog(n) {
-  const L = loadJ(GL, []).slice(-n).reverse();
+  const all = loadJ(GL, []), cnt = {}, num = (Array.isArray(all) ? all : []).map(g => (cnt[g.date] = (cnt[g.date] || 0) + 1));
+  const L = num.map((k, i) => [all[i], k]).slice(-n).reverse();
   if (!L.length) return `<div class="empty">After a game, pick "how did it go?" on your mission. The latest games show here. Nothing leaves this device.</div>`;
-  return L.map(g => { const i = mIdx(g.lesson), m = MISSIONS[i];
-    return `<div class="mrow glog"><span><b>${esc(HOW[g.how][0])}</b><small>${m ? itemText(m, g.item) : ''}${g.note ? ` · “${esc(g.note)}”` : ''}</small></span><span class="muted small">${esc(g.date)}</span></div>`; }).join('');
+  return L.map(([g, k]) => { const i = mIdx(g.lesson), m = MISSIONS[i];
+    return `<div class="mrow glog"><span><b>${esc(HOW[g.how][0])}</b><small>${m ? itemText(m, g.item) : ''}${g.note ? ` · “${esc(g.note)}”` : ''}</small></span><span class="muted small">${esc(g.date)}${cnt[g.date] > 1 ? ` · Game ${k}` : ''}</span></div>`; }).join('');
 }
 /* ---------- team schedule: an imported calendar file, read on this device. Only the date and game / practice are kept. ---------- */
 const SK = 'tacticsfile:schedule', PL = 'tacticsfile:practice:log';
@@ -688,7 +709,10 @@ function bindWeek() {
     const parts = [], mine = m ? `<p class="gcue">Your mission: <b>${itemText(m, cur.item)}</b></p>` : '';
     const afterBtn = `<div class="gacts"><button class="btn go" type="button" data-a="after">${icon('notebook-pen')}After the game: how did it go?</button></div>`;
     const pickBtn = `<div class="gacts"><a class="btn go" href="#game">${icon('target')}Pick one thing to try</a></div>`;
-    if (lastG && lastG[0] === t && !gl.some(g => g.date >= t)) parts.push(`<div class="k">Game today</div>${m ? `<h3>Ready?</h3>${mine}${afterBtn}` : `<h3>Pick your mission</h3>${pickBtn}`}`);
+    const gToday = Array.isArray(gl) ? gl.filter(g => g && g.date === t) : [], gLast = gToday.slice(-1)[0], lm = gLast && MISSIONS[mIdx(gLast.lesson)];
+    if (lastG && lastG[0] === t && gToday.length) parts.push(`<div class="k">Game today · ${gToday.length} logged</div>${m ? `<h3>Ready?</h3>${mine}${afterBtn}` :
+      lm ? `<h3>Another game today?</h3><p class="gcue">Same mission: <b>${itemText(lm, gLast.item)}</b></p><div class="gacts"><button class="btn go" type="button" data-a="again">${icon('notebook-pen')}Another game today? Same mission</button></div>` : `<h3>Pick your mission</h3>${pickBtn}`}`);
+    else if (lastG && lastG[0] === t && !gl.some(g => g.date >= t)) parts.push(`<div class="k">Game today</div>${m ? `<h3>Ready?</h3>${mine}${afterBtn}` : `<h3>Pick your mission</h3>${pickBtn}`}`);
     else if (lastG && m && cur.picked <= lastG[0] && !gl.some(g => g.date >= lastG[0])) parts.push(`<div class="k">After the game</div><h3>How did ${dayWord(lastG[0])}'s game go?</h3>${mine}${afterBtn}`);
     else if (nextG && nextG[0] <= addDays(t, 2)) parts.push(`<div class="k">Game ${dayWord(nextG[0])}</div>${m ? `<h3>You're set</h3>${mine}` : `<h3>Pick your mission</h3>${pickBtn}`}`);
     if (lastP && !pl.some(p => p.date === lastP[0])) parts.push(`<div class="k">Practice ${dayWord(lastP[0])}</div><h3>After practice: how did it go?</h3>
@@ -702,6 +726,7 @@ function bindWeek() {
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.a === 'after' && openAfter) { saved = ''; openAfter(); return; }
+    if (b.dataset.a === 'again' && openAgain) { saved = ''; openAgain(); return; }
     if (b.dataset.a === 'psave' || b.dataset.a === 'pskip') {
       const skip = b.dataset.a === 'pskip', worked = skip ? '' : $('#pw', el).value.trim(), tried = skip ? '' : $('#pt', el).value.trim();
       saveJ(PL, loadJ(PL, []).concat(skip || !(worked || tried) ? {date: b.dataset.d, skip: true} : {date: b.dataset.d, worked, tried}).slice(-200));
