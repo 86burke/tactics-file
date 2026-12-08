@@ -315,3 +315,6 @@ a.lcard:hover{border-color:var(--green);transform:translateY(-2px)}
 .week .wsoon{margin:14px 0 0}.week .wsoon a{color:var(--green)}
 .sclist{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px}
 .sclist li{display:flex;gap:12px;font-size:14px}.sclist b{min-width:72px}
+/* Lesson labs (step 6b): ticked parts of today's session, and the "Lab to do" chip */
+.sess li.done a::before{content:"✓";background:var(--green);color:#071003}
+.chip.todo{border-color:var(--green);color:var(--green)}

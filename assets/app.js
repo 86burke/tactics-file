@@ -719,7 +719,7 @@ function practiceLog(n) {
 }
 const lessonCard = l => l.href
   ? `<a class="card lcard" href="${url(l.href)}" data-cat="${l.cat}" data-ready="1">
-      <div class="th">${l.img ? `<img src="${url(l.img)}" alt="" loading="lazy">` : `<span class="ph">${l.n}</span>`}<span class="num">Clip ${l.n}</span>${WATCHED()[lidL(l)] ? '<span class="badge ready">Watched</span>' : ''}${crest((pathOf(l) || {}).n, true)}</div>
+      <div class="th">${l.img ? `<img src="${url(l.img)}" alt="" loading="lazy">` : `<span class="ph">${l.n}</span>`}<span class="num">Clip ${l.n}</span>${WATCHED()[lidL(l)] ? (labToDo(l) ? '<span class="badge ready">Watched · Lab to do</span>' : '<span class="badge ready">Watched</span>') : ''}${crest((pathOf(l) || {}).n, true)}</div>
       <div class="bd"><span class="k cat">${l.cat} · ${l.dur}</span>${keyFor(l) ? `<span class="fitk">Key for ${ROLES.find(r => r[0] === PROF.main)[2]}</span>` : ''}<h3>${l.t}</h3><p>${l.d}</p>${l.n === '6A' && PROF.buildOut ? `<p class="bonote">${BO_NOTE}</p>` : ''}</div></a>`
   : `<div class="card lcard soon" data-cat="${l.cat}">
       <div class="th"><span class="ph">${l.n}</span><span class="num">Clip ${l.n}</span><span class="badge">Coming soon</span>${crest((pathOf(l) || {}).n, true)}</div>
@@ -734,7 +734,18 @@ const PAGES = {};
 const WATCHED = () => loadJ('tacticsfile:watched', {});
 const lidL = l => l.href.replace(/\/$/, '');
 const pathOf = l => PATHS.find(p => p.ids.includes(l.n));
+/* Lesson labs (answer 16, step 6b): a lesson with labs counts as done only once its labs are done too. Each lab page
+   saves the day it was finished in tacticsfile:labsdone (trying counts, whatever the result). Nothing is locked. */
+const LABS = {'13-get-open': [
+  {id: 'keeper', t: 'Lab: Get open for the keeper', d: 'Two tries: find a spot the keeper can pass to', href: 'trial-get-open-v1/'},
+  {id: 'outlet', t: 'Lab: Be the outlet', d: 'Six set-ups: get free for the midfielder on the ball', href: 'trial-get-open-outlet/'}]};
+const LABS_DONE = () => { const d = loadJ('tacticsfile:labsdone', {}); return d && typeof d === 'object' ? d : {}; };
+const labsOf = l => LABS[lidL(l)] || [];
+const labsLeft = l => { const d = LABS_DONE(); return labsOf(l).filter(x => !d[x.id]); };
+const labToDo = l => !!WATCHED()[lidL(l)] && labsLeft(l).length > 0;
 function nextLesson() {
+  const lab = PATH_ORDER.find(labToDo);
+  if (lab) return {L: lab, review: false};   // watched but its labs aren't done: it stays today's session
   const w = WATCHED(), n = PATH_ORDER.find(l => !w[lidL(l)]);
   if (n) return {L: n, review: false};
   return {L: PATH_ORDER.slice().sort((a, b) => (w[lidL(a)] < w[lidL(b)] ? -1 : w[lidL(a)] > w[lidL(b)] ? 1 : 0))[0], review: true};   // all watched: the one seen longest ago
@@ -748,16 +759,17 @@ PAGES.hq = () => {
   <section class="card mission game week" id="week" aria-label="This week" hidden></section>
   <section class="card feature" aria-labelledby="ft">
     <div class="txt">
-      <span class="chip">${review ? 'Time for a review' : `Today's session`}</span>
+      <span class="chip">${review ? 'Time for a review' : `Today's session`}</span>${labToDo(L) ? ` <span class="chip todo">Lab to do</span>` : ''}
       <div class="k" style="margin-top:18px">Pathway ${P.n} · ${P.t} · Lesson ${P.ids.indexOf(L.n) + 1} of ${P.ids.length}</div>
       <h2 id="ft">${L.t}</h2>
       <p>${L.d}</p>${L.n === '6A' && PROF.buildOut ? `<p class="bonote">${BO_NOTE}</p>` : ''}
       <ol class="sess">
-        <li><a href="${url(L.href)}"><b>Watch the clip</b><small>${L.dur} · it stops ${nDec} times for you to make the call</small></a></li>
+        <li${w[lidL(L)] ? ' class="done"' : ''}><a href="${url(L.href)}"><b>Watch the clip</b><small>${w[lidL(L)] ? 'Done · ' : ''}${L.dur} · it stops ${nDec} times for you to make the call</small></a></li>
+        ${labsOf(L).map(x => { const ok = LABS_DONE()[x.id]; return `<li${ok ? ' class="done"' : ''}><a href="${url(x.href)}"><b>${x.t}</b><small>${ok ? 'Done · ' : ''}${x.d}</small></a></li>`; }).join('')}
         ${dec ? `<li><a href="${url('decisions/#' + dec.id)}"><b>Try it in the Decision Lab</b><small>The same calls, drawn from above</small></a></li>` : ''}
         <li><a href="#game"><b>Pick your game mission</b><small>One thing to try in your next game</small></a></li>
       </ol>
-      <div class="acts"><a class="btn go" href="${url(L.href)}">${icon('circle-play')}Start lesson</a><a class="btn" href="${url('library/')}">Pick a different one</a></div>
+      <div class="acts">${labToDo(L) ? `<a class="btn go" href="${url(labsLeft(L)[0].href)}">${icon('chevron-right')}Do the lab</a>` : `<a class="btn go" href="${url(L.href)}">${icon('circle-play')}Start lesson</a>`}<a class="btn" href="${url('library/')}">Pick a different one</a></div>
     </div>
     ${L.img ? `<div class="pic"><img src="${url(L.img)}" alt=""><span class="chip">Clip ${L.n}</span></div>` : ''}
   </section>
@@ -769,7 +781,7 @@ PAGES.hq = () => {
   <div class="two">
     <section aria-labelledby="pw">
       <div class="row-head"><h2 id="pw">Coming up</h2><a href="${url('library/')}">All lessons →</a></div>
-      <div class="card path">${after.map(l => `<a href="${url(l.href)}"><span class="n">${l.n}</span><span><b>${l.t}</b><small>${w[lidL(l)] ? 'Watched · ' : ''}${l.dur} · ${pathOf(l).t}</small></span><span class="go" aria-hidden="true">→</span></a>`).join('')}</div>
+      <div class="card path">${after.map(l => `<a href="${url(l.href)}"><span class="n">${l.n}</span><span><b>${l.t}</b><small>${w[lidL(l)] ? (labToDo(l) ? 'Watched · Lab to do · ' : 'Watched · ') : ''}${l.dur} · ${pathOf(l).t}</small></span><span class="go" aria-hidden="true">→</span></a>`).join('')}</div>
     </section>
     <section aria-label="Game-day mission">
       <div class="row-head"><h2>Game-day mission</h2><a href="${url('missions/')}">All missions →</a></div>
@@ -861,7 +873,7 @@ PAGES.parents = () => `${head('Parent / coach', 'Talk it through', 'Ten minutes 
           <li>the player profile: game format, formation, positions, side, and whether the league has a build-out line;</li>
           <li>the team schedule, if one is imported: only the dates, and whether each is a game or a practice (no places, times or team names);</li>
           <li>practice notes: the date, what the coach worked on, and one thing tried.</li></ul></li>
-        <li>Decision Lab test pages: for each set played, the day, the set, and for each set-up the spot picked, whether it was open, and the distance (the newest 30). Nothing typed or said.</li>
+        <li>Clip 13's two labs: for each go, the day, the side or set, and for each try the spot picked, whether it was open, and the distance (the newest 30 per lab); and the day each lab was first finished. Nothing typed or said.</li>
         <li>The rest of the Decision Lab saves nothing.</li>
         <li>A backup file holds the same things. It stays wherever you save it.</li>
         <li>No accounts, no sign-in, no names asked for.</li>
